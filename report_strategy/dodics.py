@@ -148,6 +148,8 @@ class NumDodicsEvaluatedRepeatedStrategy(AbsReportStrategy, Dodic):
 
         ax.set_ylabel(Dodic.Y_LABEL)
         plt.title(header[1])
+
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.legend()
 
         fh.autoLabel(rects1, ax, format_val=Dodic.FORMAT_INDV, precision=Dodic.PRECISION_0)
@@ -246,6 +248,7 @@ class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
         ax.axvline(len(x_list_adjusted)-1+width+.1, \
             ls='--', color='r') #current FY line
         ax.set_ylabel(Dodic.Y_LABEL)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         plt.xticks(ind_x, x_list)
         plt.title(header[1])
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
@@ -478,6 +481,7 @@ class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
 
         ax.axvline(len(Dodic.getOnlyPriorFYRange(x_list))-1+width+.1, ls='--', color='r') # draw FY divider
         ax.set_ylabel(Dodic.Y_LABEL)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         # plt.xticks(ind_x, x_list) NOT NEEDED
         plt.title(header[1])
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")

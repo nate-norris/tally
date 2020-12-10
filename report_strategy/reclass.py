@@ -94,6 +94,7 @@ class ReclassAllStrategy(AbsReportStrategy, Reclass):
 
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
         ax.set_ylabel(Reclass.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         plt.xticks(ind_x, x_list)
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0,0,1,.97])
@@ -146,6 +147,7 @@ class ReclassServiceableMaintenanceStrategy(AbsReportStrategy, Reclass):
 
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
         ax.set_ylabel(Reclass.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         plt.xticks(ind_x, x_list)
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0,0,1,.97])
@@ -195,6 +197,7 @@ class ReclassServiceableStrategy(AbsReportStrategy, Reclass):
             
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
         ax.set_ylabel(Reclass.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         plt.xticks(ind_x, x_list)
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0,0,1,.97])
@@ -243,6 +246,7 @@ class ReclassMaintenanceStrategy(AbsReportStrategy, Reclass):
 
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
         ax.set_ylabel(Reclass.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         plt.xticks(ind_x, x_list)
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0,0,1,.97])

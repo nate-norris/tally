@@ -179,6 +179,7 @@ class SLPAllServiceableValueStrategy(AbsReportStrategy, SLP):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())
@@ -231,6 +232,7 @@ class SLPAllTotalValueStrategy(AbsReportStrategy, SLP):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())
@@ -291,6 +293,7 @@ class SLPAllServiceableVsTotalValueStrategy(AbsReportStrategy, SLP):
         plt.subplots_adjust(bottom=0.3)
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
         plt.title(header[1])
         #format legend no repeats
@@ -357,6 +360,7 @@ class SLPProcurementDefermentOriginalStrategy(AbsReportStrategy, SLP):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())
@@ -435,6 +439,7 @@ class SLPProcurementDefermentYearExtensionStrategy(AbsReportStrategy, SLP):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())
@@ -506,6 +511,7 @@ class SLPProcurementDefermentOffAssetsStrategy(AbsReportStrategy, SLP):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())
@@ -550,6 +556,7 @@ class SLPIdentifiedUnhealthyStrategy(AbsReportStrategy, SLP):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())

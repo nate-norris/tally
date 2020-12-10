@@ -213,6 +213,7 @@ class ReportNumberStrategy(AbsReportStrategy, Report):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(Report.Y_LABEL)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         #format legend no repeats
         fh.addLegend(plt)
         # plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
@@ -300,6 +301,7 @@ class ReportTypesStrategy(AbsReportStrategy, Report):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(Report.Y_LABEL)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         #format legend no repeats
         fh.addLegend(plt)
         # plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
@@ -388,6 +390,7 @@ class ReportPlannedVsFundedVsExecutedStrategy(AbsReportStrategy, Report):
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(Report.Y_LABEL)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         #format legend no repeats
         fh.addLegend(plt)
         # plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
