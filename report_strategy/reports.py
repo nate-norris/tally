@@ -203,8 +203,8 @@ class ReportNumberStrategy(AbsReportStrategy, Report):
         fig, ax = plt.subplots()
         ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
         # add all fy data for each subcolumn
-        rect2 = fh.addXYPlot(ax, funded_dict, x_list, colors1, ind_x, sub_column_index=0, sub_column_count=2, space=True)
-        rect3 = fh.addXYPlot(ax, executed_dict, x_list, colors2, ind_x, sub_column_index=1, sub_column_count=2, space=True)
+        rect2 = fh.addXYPlot(ax, funded_dict, x_list, colors1, ind_x, sub_column_index=0, sub_column_count=2)
+        rect3 = fh.addXYPlot(ax, executed_dict, x_list, colors2, ind_x, sub_column_index=1, sub_column_count=2)
         ##assign height labels to top rectangles
         fh.autoLabel(rect2, ax, format_val=Report.FORMAT, totals=funded_dict['Funded'], precision=Report.PRECISION)
         fh.autoLabel(rect3, ax, format_val=Report.FORMAT, totals=executed_dict['Executed'], precision=Report.PRECISION)
@@ -289,8 +289,9 @@ class ReportTypesStrategy(AbsReportStrategy, Report):
         fig, ax = plt.subplots()
         ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
         # add all fy data for each subcolumn
-        rect1 = fh.addXYPlot(ax, funded_dict, x_list, colors, ind_x, sub_column_index=0, sub_column_count=2, space=True)
-        rect2 = fh.addXYPlot(ax, executed_dict, x_list, colors, ind_x, sub_column_index=1, sub_column_count=2, space=True)
+        width = 0.7
+        rect1 = fh.addXYPlot(ax, funded_dict, x_list, colors, ind_x, width=width, sub_column_index=0, sub_column_count=2, space=True)
+        rect2 = fh.addXYPlot(ax, executed_dict, x_list, colors, ind_x, width=width, sub_column_index=1, sub_column_count=2, space=True)
         ##assign height labels to top rectangles
         fh.autoLabel(rect1, ax, format_val=Report.FORMAT, totals=funded_dict['totals'], precision=Report.PRECISION)
         fh.autoLabel(rect2, ax, format_val=Report.FORMAT, totals=executed_dict['totals'], precision=Report.PRECISION)

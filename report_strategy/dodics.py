@@ -235,7 +235,7 @@ class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
 
         fig, ax = plt.subplots()
         ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
-        width = 0.35
+        width = 0.8
         rect1 = fh.addXYPlot(ax, planned_dict, x_list, p_color, ind_x, width=width, sub_column_index=0, sub_column_count=2)
         rect2 = fh.addXYPlot(ax, evaluated_dict, x_list, e_colors, ind_x, width=width, sub_column_index=1, sub_column_count=2)
         # label plots
@@ -432,7 +432,9 @@ class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
         # graph colors
         color_count = 4 if with_additional else 3
         colors = fh.getColorsList(color_count) #evaluated, late, [and additional] (planned takes last index)
-        p_color = colors[color_count-1:color_count] #planned color
+        # p_color = colors[color_count-1:color_count] #planned color
+        p_color = [colors[0],]
+        o_colors = colors[1:len(colors)]
 
         # data for graphs and outputs
         planned_dict, evaluated_dict, y_evaluated, \
@@ -446,9 +448,9 @@ class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
   
         fig, ax = plt.subplots()
         ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
-        width = 0.35
+        width = 0.8
         rect1 = fh.addXYPlot(ax, planned_dict, x_list, p_color, ind_x, width=width, sub_column_index=0, sub_column_count=2)
-        rect2 = fh.addXYPlot(ax, evaluated_dict, x_list, colors, ind_x, width=width, sub_column_index=1, sub_column_count=2)
+        rect2 = fh.addXYPlot(ax, evaluated_dict, x_list, o_colors, ind_x, width=width, sub_column_index=1, sub_column_count=2)
         # add labels to top of graph
         fh.autoLabel(rect1, ax, format_val=Dodic.FORMAT_PERC, precision=Dodic.PRECISION_0, font='x-small')
         fh.autoLabel(rect2, ax, format_val=Dodic.FORMAT_PERC, precision=Dodic.PRECISION_0, totals=evaluated_dict['totals'], font='x-small')
@@ -471,7 +473,7 @@ class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
             plt.plot(x_list, y_evaluated, color='blue', marker='o', linestyle='dashed', \
                 linewidth=0.8, markersize=5, label='Additional')
 
-        table_dict = mergeTableDicts(evaluated_dict, planned_dict)
+        table_dict = mergeTableDicts(planned_dict, evaluated_dict)
         fh.addTable(table_dict, list(table_dict.keys()), x_list, colors, Dodic.FORMAT_PERC, precision=Dodic.PRECISION_2) #table creation
 
         ax.axvline(len(Dodic.getOnlyPriorFYRange(x_list))-1+width+.1, ls='--', color='r') # draw FY divider

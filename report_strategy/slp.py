@@ -167,7 +167,8 @@ class SLPAllServiceableValueStrategy(AbsReportStrategy, SLP):
         ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
         rect1 = fh.addXYPlot(ax, slp_types, x_list, colors, ind_x)
 
-        fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], precision=SLP.PRECISION)#assign height labels to top rectangles
+        fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], \
+            precision=SLP.PRECISION)#assign height labels to top rectangles
         fh.addTable(slp_types, category_keys, x_list, colors, SLP.FORMAT, precision=SLP.PRECISION) #table creation
 
         # ax.set
@@ -220,7 +221,8 @@ class SLPAllTotalValueStrategy(AbsReportStrategy, SLP):
         ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
         rect1 = fh.addXYPlot(ax, slp_types, x_list, colors, ind_x)
 
-        fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], precision=SLP.PRECISION)#assign height labels to top rectangles
+        fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], \
+            precision=SLP.PRECISION)#assign height labels to top rectangles
         fh.addTable(slp_types, category_keys, x_list, colors, SLP.FORMAT, precision=SLP.PRECISION) #table creation
 
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
@@ -275,12 +277,16 @@ class SLPAllServiceableVsTotalValueStrategy(AbsReportStrategy, SLP):
 
         fig, ax = plt.subplots()
         ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
-        width = 0.35
-        rect1 = fh.addXYPlot(ax, slp_serviceable_types, x_list, colors, ind_x, width=width,sub_column_index=0, sub_column_count=2)
-        rect2 = fh.addXYPlot(ax, slp_total_types, x_list, colors, ind_x, width=width, sub_column_index=1, sub_column_count=2)
+        width = 0.7
+        rect1 = fh.addXYPlot(ax, slp_serviceable_types, x_list, colors, ind_x, width=width, \
+            sub_column_index=0, sub_column_count=2, space=True)
+        rect2 = fh.addXYPlot(ax, slp_total_types, x_list, colors, ind_x, width=width, \
+            sub_column_index=1, sub_column_count=2, space=True)
 
-        fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_serviceable_types['totals'], precision=SLP.PRECISION, font='x-small')#assign height labels to top rectangles
-        fh.autoLabel(rect2, ax, format_val=SLP.FORMAT, totals=slp_total_types['totals'], precision=SLP.PRECISION, font='x-small')#assign height labels to top rectangles
+        fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_serviceable_types['totals'], \
+            precision=SLP.PRECISION, font='x-small')#assign height labels to top rectangles
+        fh.autoLabel(rect2, ax, format_val=SLP.FORMAT, totals=slp_total_types['totals'], \
+            precision=SLP.PRECISION, font='x-small')#assign height labels to top rectangles
        
         plt.subplots_adjust(bottom=0.3)
         plt.xticks(ind_x, x_list)
