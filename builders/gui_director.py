@@ -14,10 +14,6 @@ class GuiDirector(object):
     COLUMNS = [100] #add to one hundered percent
     TITLE = 'Tally'
 
-    @staticmethod
-    def somemethod():
-        pass
-
     def __init__(self):
         ''' setup for outer gui '''
         # self.root = tk.Tk()
