@@ -449,30 +449,45 @@ class SLPProcurementDefermentYearExtensionStrategy(AbsReportStrategy, SLP):
 
 
 class SLPProcurementDefermentOffAssetsStrategy(AbsReportStrategy, SLP):
-    ###########################################################################
-    # SLP decision (extend ONLY) and the value of deferred                    #
-    #       procurement cost saved to PM Ammo by extending service life       #
-    #                                                                         #
-    # The procurement value is calculated as follows...                       #
-    #                                                                         #
-    # unit_cost * (serviceable_assets_at_SLPnew_and_older -                   #
-    #   serviceable_assets_at_SLPprior_and_older                              #
-    ###########################################################################
+    #############################################################################
+    # SLP decision (establish and extend) and the value of deferred             #
+    #       procurement cost saved to PM Ammo by applying slp                   #
+    #                                                                           #
+    # The procurement value is calculated as follows...                         #
+    #                                                                           #
+    # YOU HAVE ASSETS WITH NO PREVIOUS SLP (Establish)							#
+	# for assets whose age < slp:												#
+	# 	saved = (unit_cost / age) * (slp - age) * specific_assets				#
+	# for assets whose age >= slp:												#
+	# 	no calculation # these assets will be lost								#
+	#																			#
+	#																			#
+	# YOU HAVE ASSETS WITH PREVIOUS SLP (Extend)								#
+	# for assets whose age is <= than previous slp:								#
+	#	old slp used for cost per year 											#
+	# 	saved = (unit_cost / old_slp) * (slp_new - slp_old) * specific_assets 	#
+	# for assets whose age is > slp_old and <= slp_new: 						#
+	# 	(assets would have dropped off had extend not occured)					#
+	# 	saved = specific_assets * unit_cost										#
+	# for assets whose age is > slp_new:										#
+	# 	no calculation # these assets will be lost								#
+	#																			#
+    #############################################################################
 
     def generate(self, id_, mm, mp, header, x_list):
-        colors = fh.getColorsList(1)
-        category_keys = ['Extend']
+        colors = fh.getColorsList(2)
+        category_keys = ['Establish', 'Extend']
         slp_types = fh.getXInitial(category_keys, x_list, initial=0)
 
+        # data display
         slp = SLP()
         # not viewing serviceable and total assets only specific calculated
         slp.delServiceableAssets()
         slp.delTotalAssets()
-        slp.data['Procurement_Assets'] = list() #new dictionary
-        
+        slp.data['SLP_old'] = list()
+        slp.data['SLP_new'] = list()
    
         # add calculated value for cost here
-
         for _, v in mm.indv.iterrows():
             
             # determine correct row
@@ -482,20 +497,16 @@ class SLPProcurementDefermentOffAssetsStrategy(AbsReportStrategy, SLP):
                 continue #next row if not looking at establish, extend, or included FYs
 
             #add value of correct type to correct year
-            unit_cost = v['Cost_indv']
-            if not pd.isnull(evaluation) and not pd.isnull(unit_cost): #
-
-                #TODO add this column and fill out all data
-                assets = v['SLP_Assets_Affected']
-                calculated = unit_cost * assets
-
+            calculated = v['SLP_Saved']
+            if not pd.isnull(evaluation) and not pd.isnull(calculated):
                 #ADDED 
                 slp_types[evaluation][year] += calculated
                 slp_types['totals'][year] += calculated
 
                 slp.appendData(year, evaluation, v['DODIC'], v['Cost_indv'], \
-                    calculated)
-                slp.data['Procurement_Assets'].append(assets)
+                   calculated)
+                slp.data['SLP_old'].append(v['SLP_Initial'])
+                slp.data['SLP_new'].append(v['SLP'])
 
         
         fig, ax = plt.subplots()

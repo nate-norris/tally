@@ -89,19 +89,23 @@ class TallyReports(object):
             'assets by FY. Cost is calculated as (cost / prior SLP) * '+\
             '(new SLP - prior SLP) * serviceable assets. This equates to cost of assets per year * years extended'+\
             ' * assets affected'}, 
-        14: {'strategy': slp.SLPIdentifiedUnhealthyStrategy(), 
+        14: {'strategy': slp.SLPProcurementDefermentOffAssetsStrategy(), 
+            'title': 'Procurement Deferment (by assets)', 
+            'description': 'SLP: procurement deferement. Establish and extend SLP decisions for serviceable '+\
+            'assets by FY.'},
+        15: {'strategy': slp.SLPIdentifiedUnhealthyStrategy(), 
             'title': 'Unhealthy Assets Identified: Value of Unhealthy Serviceable Assets Revoked', 
             'description': 'SLP: revoked serviceable asset values by FY'}, 
-        15: {'strategy': dodics.NumDodicsEvaluatedRepeatedStrategy(), 
+        16: {'strategy': dodics.NumDodicsEvaluatedRepeatedStrategy(), 
             'title': 'DODICs Evaluated and Repeated', 
             'description': 'Unique and repeated dodics that were evaluated by FY. DODICs that repeat multiple times '+\
             'within a given FY will be counted as well.'}, 
-        16: {'strategy': dodics.DodicsEvaluatedVsPlannedStrategy(), 
+        17: {'strategy': dodics.DodicsEvaluatedVsPlannedStrategy(), 
             'title': 'DODICSs Planned Vs. Evaluated by FY', 
             'description': 'A view on DODIC coverage. this counts dodics evaluated (planned and unplanned). The executed '+\
             'DODICs are compare to planned dodics by FY. DODICs are considered planned based off 3/5 year plan and if they was '+\
             'funding available. Also shows projected planned dodics after current FY.'}, 
-        17: {'strategy': dodics.DodicsPercentageStrategy(), 
+        18: {'strategy': dodics.DodicsPercentageStrategy(), 
             'title': 'DODIC Coverage', 
             'description': 'coverage: percentage of dodics covered out of planned for each FY. Shows dodics '+\
             'covered that were previously planned and later covered. Percentages are based out '+\
@@ -109,7 +113,7 @@ class TallyReports(object):
             '100% is the individual count of all unique DODICs in the selected time frame. '+\
             'Our execution would hit 100% if we hit all unique DODICs at least once in the '+\
             'time frame. Dodics that were covered and not planned are not included in this graph.'}, 
-        18: {'strategy': dodics.DodicsPercentageWithAdditionalStrategy(), 
+        19: {'strategy': dodics.DodicsPercentageWithAdditionalStrategy(), 
             'title': 'DODIC Coverage with Additional', 
             'description': 'coverage: Includes additional dodics that were not in planned dodics. '+\
             '"Additional" is not defined as those executed that were previously planned and not hit. '+\

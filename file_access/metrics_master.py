@@ -12,7 +12,7 @@ class MetricsMaster(object):
             "Type","Phase","Test_Planned_FY","Test_Planned_Qtr","Test_Conducted_FY","Test_Conducted_Qtr","Due","Published","Officer","Lead"]
     INDV_COLUMNS = ["FY_indv","ID_indv","DODIC","Strata","Component", \
             "Serialized","Cost_indv","Serviceable_Assets","Total_Assets","Ro","Ro_Placement","SLP_Initial",\
-            "SLP_Evaluation","SLP","Planned_0T_Samples","Tested_Samples","Sufficient_Samples"]
+            "SLP_Evaluation","SLP_Saved","Planned_0T_Samples","Tested_Samples","Sufficient_Samples"]
     RECLASS_COLUMNS = ["ID_rcl","DODIC_rcl","Cost_rcl","Cost2_rcl", \
             "Initial_CC","Recommended_CC","Assets_Affected","Description"]
 

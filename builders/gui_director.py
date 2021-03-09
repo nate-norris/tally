@@ -2,6 +2,7 @@ import tkinter as tk #row col and window setup
 from ttkthemes import ThemedTk
 
 import utils as ut
+from tally_menu import TallyMenu
 
 class GuiDirector(object):
     ######################################################
@@ -96,6 +97,8 @@ class GuiDirector(object):
         self.root.title(GuiDirector.TITLE)#set title
         p = ut.resource_path('icon.png')
         self.root.iconphoto(False, tk.PhotoImage(file=p))
+
+        TallyMenu(self.root)
 
     @staticmethod
     def _verifyRowsCols():

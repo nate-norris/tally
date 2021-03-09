@@ -77,11 +77,9 @@ class ReportGenerator(object):
         self.hide()
 
     def destroy(self):
-        
         self.top.destroy()
         del self
         # self.last_job = self._cancelRootJob(self.last_job)
-
         # import gc
         # print('in destroy:', self.thread_dots) #TODO determine thread killed = None
         # gc.collect()
