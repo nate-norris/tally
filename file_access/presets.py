@@ -6,12 +6,14 @@ import numpy as np
 class MetricsPresets(object):
     #################################################################
     # all report presets including                                  #
-    #   inclusion, dodic matrix, funding, planned observations      #
+    #   inclusion, dodics planned, funding, planned observations,   #
+    #   required dodics                                             #
     #################################################################
 
     REPORT_PRESET_COLUMNS = ["ID", "Report_Title", "Report_Description", "Start_FY", "End_FY", "Include"]
     FY_PRESET_COLUMNS = ["FY", "Observations", "Funding"]
     FY_COST_COLUMNS = ["DODIC", "Cost"]
+    DODICS_REQUIRED = ['DODIC',]
 
     FIRST_ID = "AAAAAA"
     LAST_ID = "ZZZZZZ"
@@ -23,10 +25,12 @@ class MetricsPresets(object):
         #setup columns
         self._fy_funding = pd.DataFrame(columns=MetricsPresets.FY_PRESET_COLUMNS)
         self._costs = pd.DataFrame(columns=MetricsPresets.FY_COST_COLUMNS)
+        self._dodics_required = pd.DataFrame(columns=MetricsPresets.DODICS_REQUIRED)
 
         # read in data
         self._fy_funding = pd.read_excel(self._path, sheet_name="FY_Funding")
         self._costs = pd.read_excel(self._path, sheet_name="DODIC_Costs")
+        self._dodics_required = pd.read_excel(self._path, sheet_name="DODICs_required")
     
     @property
     def costs(self):
@@ -106,7 +110,7 @@ class MetricsPresets(object):
         pd.set_option('display.max_columns', 500)
         pd.set_option('display.width', 1000)
 
-        #fill in data of dodic matrix for provided FYs
+        #fill in data of dodics planned for provided FYs
         # not included as class attribute since this is dynamic
         five_year_df = pd.DataFrame(columns=x_list)
         five_year_df = pd.read_excel(self._path, sheet_name="Funded_Test_DODICs")
@@ -143,6 +147,13 @@ class MetricsPresets(object):
                     dodics_planned[reporting_fy]['Reporting'].append(reporting_fy)
 
         return dodics_planned
+
+    def getRequiredDodics(self):
+        ''' get all dodics required for testing
+        Returns:
+            (list)
+        '''
+        return self._dodics_required['DODIC'].tolist()
     
     def getPlannedObservationsByFy(self, x_list):
         ''' Returns user specified report planned count for each fy that is provided in x_list

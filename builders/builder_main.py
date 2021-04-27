@@ -93,9 +93,9 @@ class MainBuilder(AbsFrameBuilder):
 		frm1.pack_propagate(False)
 		frm1_1 = tk.Frame(frm1)
 		frm1_1.pack(side=tk.BOTTOM, fill=tk.BOTH, expand=True, pady=5, padx=20)
-		cols = ['Title', 'Description', 'Start FY', 'End FY', 'Include']
-		wts = [.2, .5, .1, .1, .1]
-		widgets = [tk.Label, tk.Label, tk.OptionMenu, tk.OptionMenu, tk.Checkbutton]
+		cols = ['Title', 'Description', 'Start FY', 'End FY', 'Include', 'Split FY']
+		wts = [.2, .4, .1, .1, .1, .1]
+		widgets = [tk.Label, tk.Label, tk.OptionMenu, tk.OptionMenu, tk.Checkbutton, tk.Checkbutton]
 		self.table = ReportsTableScroller(frm1_1, self.width-20-40, self.height, \
 			cols, wts, widgets)
 		self.table.populate()
@@ -161,8 +161,8 @@ class MainBuilder(AbsFrameBuilder):
 
 			return t
 
-		out = dict()
-		# [id_, start, end, end_menu, f4_1, var, title, description]
+		out = list() #all info for creating reports and supporting data
+		# data = [id_, start, end, end_menu, f4_1, var1, var2, title, description]
 		for report_id, data in self.table.selections.items():
 			if data[5].get() == True: #include report
 				
@@ -170,18 +170,24 @@ class MainBuilder(AbsFrameBuilder):
 				start = int(data[1].get()[2:4])
 				end_sel = data[2].get()
 				if end_sel != 'N/A':
-					end = int(end_sel[2:4])
+					end = int(end_sel[2:4]) # going span of fy
 				else:
-					end = start
+					end = start # only covering single year
 
 				fy_list = list()
 				for i in range(start, end+1): #include last FY
 					fy_list.append('FY'+str(i))
 
 				# [id, title, description]
-				header = [report_id, getAlteredTitle(data[6]), data[7]]
+				header = [report_id, getAlteredTitle(data[7]), data[8]]
 
-				out[report_id] = {'fys':fy_list, 'header': header}
+				# split up reports if desired
+				if data[6].get() == True:
+					for fy in fy_list:
+						fl = [fy, ] #list of single fy
+						out.append({'id':report_id, 'fys':fl, 'header':header})
+				else:
+					out.append({'id':report_id, 'fys':fy_list, 'header':header})	
 
 		if self.master_path.get() == '':
 			message = 'Please select the most recent metrics master file.'

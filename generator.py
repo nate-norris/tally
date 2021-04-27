@@ -62,7 +62,6 @@ class ReportGenerator(object):
         self.status_label = tk.Label(frm0_1, bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
             font=fonts.FONT12B, textvariable=self.status)
         self.status_label.pack(side=tk.LEFT, padx=(30,0))
-        # self.status_label.after(500, self._updateLabel)
 
         frm1 = tk.Frame(frm, bg=GuiColors.DARK_GREY)
         frm1.grid(row=1, column=0, sticky='nsew', padx=15)
@@ -97,74 +96,91 @@ class ReportGenerator(object):
         ''' run execution of reports
         Param:
             root - ttk.ThemedTk()
-            master_path - 
-            report_data -
+            master_path - (str) path to master file
+            report_data - (list) containing (dict)
+                contained dict has the following:
+                    keys: 'id', 'fys', 'header'
+                    values: (int), (list), (list) [id, title, description]
         '''
 
-        def setup():
-            mm = MetricsMaster(master_path) #metrics master dataframe
-            mp = MetricsPresets(master_path)
-            # bind report strategy to report id
-            reports_dict = TallyReports.getIdsToStrategies()
-            # execute only reports user desires
-            reports_included = Utils.getDictWithIncludedKeys(reports_dict, list(report_data.keys()))
-        
-            return mm, mp, reports_included
+        def setup(m_p, r_d):
+            ''' initial setup of dataframe objects and gathering what strategies 
+                will be executed
+            Args:
+                m_p - (str) path to master file
+                r_d - (list) of (dict) data
+            Returns:
+                (list) [pandas.Dataframe, pandas.Dataframe, list[report_strategy.AbsReportStrategy]]
 
-        def plots(mm, mp, reports_included):
+            '''
+            mm = MetricsMaster(m_p) #metrics master dataframe
+            mp = MetricsPresets(m_p) #metrics presets dataframe
 
+            # all strategies for tally, confirm which ones needed
+            #   dict: report id (int) to strategy
+            id_2_strategy = TallyReports.getIdsToStrategies()
+
+            return mm, mp, id_2_strategy #, strategies_included
+
+        def costComparison(mm, mp):
+            '''
+            Returns:
+                (dict)
+            '''
             # output items associated to each report
             # report will add 
-            outputs = {'figs':list(), 'headers':list(), 'dfs':list()} #all output items associated to each report
+            outputs = {'count':list(), 'figs':list(), 'headers':list(), 'dfs':list()} #all output items associated to each report
             
             # first sheet of cost comparison
             none, header, df_dict = Graph(CostComparisonStrategy()).generate(None, mm, mp, None, None) #no report id
+            outputs['count'].append(0)
             outputs['figs'].append(none) # will be None and will not create a pdf or jpegs
             outputs['headers'].append(header)
             outputs['dfs'].append(df_dict)
 
-            #all other user generated reports
-            for k, strategy in reports_included.items():
-                # generate report
-                head = report_data[k]['header']
-                fy_list = report_data[k]['fys']
-                fig, header, df_dict = Graph(strategy).generate(k, mm, mp, head, fy_list)
-
-                #store graph objects for outputting
-                outputs['figs'].append(fig)
-                outputs['headers'].append(header)
-                outputs['dfs'].append(df_dict)
-
             return outputs
+
 
         # verify no issues running Tally
         try:
-            # import time
-
-            self.status.set('Setting things up')
-            self.top.update_idletasks()
-            master, presets, data = setup()
-            # time.sleep(2)
-            self.p_val.set(30)
+ 
             self.top.update_idletasks()
 
-            self.status.set('Compiling report data')
-            self.top.update_idletasks()
-
-            outs = plots(master, presets, data)
-            # time.sleep(2)
-            self.p_val.set(60)
-            self.top.update_idletasks()
-            
-
-            self.status.set('Creating your reports')
-            self.top.update_idletasks()
-            # time.sleep(2)
+            #master/presets dataframes, id to strategies dict
+            master, presets, id_strategies = setup(master_path, report_data)
             metric_outputs = MetricOutputs(CurrentFile()) #handle pdf/jpegs/other reports
-            metric_outputs.produceMetricOutputs(outs) #produce all outputs
-            self.p_val.set(100)
+            self.p_val.set(20)
             self.top.update_idletasks()
+
+            # create cost comparison in excel file
+            outs = costComparison(master, presets)
+            metric_outputs.produceMetricOutputs(outs) #cost comparison metric
+            self.p_val.set(25)
+            self.top.update_idletasks()
+
+            self.status.set('Creating your reports...')
+            self.top.update_idletasks()
+
+            # create rest of plots
+            #   handled individually to allow for multiple FY selections
+            percentage_increase = int(70/len(report_data))
+            count = 25
+            for i, d in enumerate(report_data):
+                outputs = {'count':list(), 'figs':list(), 'headers':list(), 'dfs':list()}
+                fig, header, df_dict = Graph(id_strategies[d['id']]).generate(\
+                    d['id'], master, presets, d['header'], d['fys'])
+                outputs['count'].append(i+1)
+                outputs['figs'].append(fig)
+                outputs['headers'].append(header)
+                outputs['dfs'].append(df_dict)
+                metric_outputs.produceMetricOutputs(outputs)
+
+                count += percentage_increase
+                self.p_val.set(count)
+                self.top.update_idletasks()
             
+            metric_outputs.finalizeOutputs()
+            self.p_val.set(100)
             self.status.set('Tally is finished.')
             self.top.update_idletasks()
 

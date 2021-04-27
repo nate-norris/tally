@@ -22,7 +22,7 @@ class GuiDirector(object):
         self.root = ThemedTk(theme='breeze') #arc
         self.root.protocol("WM_DELETE_WINDOW", self.closeWindow)
         # self.root.bind('<Control-c>', self.closeWindow)
-        self.root.bind('<Escape>', self.closeWindow)
+        self.root.bind(sequence='<Escape>', func=self.closeWindow)
 
         self.builders = dict()
 
