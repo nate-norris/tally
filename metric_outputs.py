@@ -26,50 +26,66 @@ class MetricOutputs(object):
         self.path = current_file.path+'\\Reports\\'+Utils.getCurrentDate()+' '+\
             Utils.convertColonPrintable(Utils.getCurrentTime())+'\\'
         self.cf.makeDirectory(self.path) #current day directory
+
         self.excel_file = self.path + 'supporting_data.xlsx'
+        #create excel data workbook and write headers
+        self.cf.deleteExistingPath(self.excel_file) #must delete before recreating
+        # self.workbook = xlsxwriter.Workbook(self.excel_file) #create xlsx workbook
+        self.outputs = {'headers':list(), 'dfs':list()}
+
+        self.pdf = PdfPages(self.path+'metric_report.pdf')
+
+        self._jpg_path = self.path + 'JPEGs\\'
+        self.cf.makeDirectory(self._jpg_path)
 
     def produceMetricOutputs(self, outputs):
         ''' calls internal methods for pdfs, jpegs, and excel outputs
         all output data is passed together as each method has its own implementation of iterating
         Param:
             outputs - (dict) with following key values
+                'count' - (list) of ordered count of figures to be saved
                 'figs' - (list) of matplotlib.figure.Figure
                 'headers' - (list) for report heading [id, title, description]
                 'dfs' - (list)  of (dict) containing titles to pandas.core.frame.DataFrames
         '''
+        self._savePDF(outputs['figs']) #append figures to pdf
+        self._saveJPG(outputs['count'], outputs['figs'], outputs['headers'])
+        # self._saveDataHeaders(outputs['headers'], outputs['dfs'])
+        # self._saveDataFrames(outputs['dfs'], outputs['headers'])
+        plt.close('all') #close plts currently open
 
-        self._savePDF(outputs['figs'])
-        self._saveJPG(outputs['figs'], outputs['headers'])
-        self._saveDataHeaders(outputs['headers'], outputs['dfs'])
-        self._saveDataFrames(outputs['dfs'], outputs['headers'])
-        plt.close('all')
+        self.outputs['headers'] += outputs['headers']
+        self.outputs['dfs'] += outputs['dfs']
+
+    def finalizeOutputs(self):
+        self.pdf.close()
+
+        self._saveDataHeaders(self.outputs['headers'], self.outputs['dfs'])
+        self._saveDataFrames(self.outputs['dfs'], self.outputs['headers'])
 
     def _savePDF(self, figs):
         ''' saves figs as one pdf
         Param: 
             figs - (list) of matplotlib.figure.Figure
         '''
-        pdf = PdfPages(self.path+'metric_report.pdf')
         for fig in figs:
             if fig == None:
                 continue
-            pdf.savefig(fig)
-        pdf.close()
+            self.pdf.savefig(fig) #add figure to pdf
 
-    def _saveJPG(self, figs, headers):
+    def _saveJPG(self, counts, figs, headers):
         ''' saves figs as multiple jpegs: saved as id_name.jpeg
-        Param: 
+        Args: 
             figs - (list) of matplotlib.figure.Figure
+            headers - (list) for report heading [id, title, description]
         '''
-        dirname = self.path + 'JPEGs\\'
-        self.cf.makeDirectory(dirname)
+
         for i in range(0, len(figs)):
-            idr = str(headers[i][0])
             name = headers[i][1]
             fig = figs[i]
             if fig == None:
                 continue
-            fig.savefig(dirname+idr+'_'+name+'.jpg')
+            fig.savefig(self._jpg_path+str(counts[i])+'_'+name+'.jpg')
 
     def _saveDataHeaders(self, headers, dfs):
         ''' saves headers to excel sheets in report output folder
@@ -78,13 +94,11 @@ class MetricOutputs(object):
             headers - (list) of headers [id, name, description]
             dfs - list of (dict) containing titles to dataframe objects to write
         '''
-        #create excel data workbook and write headers
-        self.cf.deleteExistingPath(self.excel_file) #must delete before recreating
+        
         workbook = xlsxwriter.Workbook(self.excel_file) #create xlsx workbook
-
         for i, header in enumerate(headers):
 
-            sheet_name = self._getExcelSheetName(header)
+            sheet_name = self._getExcelSheetName(i+1, header)
             worksheet = workbook.add_worksheet(sheet_name) #create sheet
             #write header
             worksheet.write(0, 0, 'ID')
@@ -178,7 +192,7 @@ class MetricOutputs(object):
 
         # each dataframe list in list
         for i, df_dict in enumerate(dfs):
-            sheet_name = self._getExcelSheetName(headers[i]) #saved sheet name
+            sheet_name = self._getExcelSheetName(i+1, headers[i]) #saved sheet name
             cols = 0
             for title, df in df_dict.items():
             # for df in df_list:
@@ -186,15 +200,18 @@ class MetricOutputs(object):
                     startrow=3, startcol=cols, index=False, na_rep='N/A')
                 cols += len(df.columns) + 1 #next column start for dataframe
 
-    def _getExcelSheetName(self, header):
+    def _getExcelSheetName(self, count, header):
         ''' adds id and shortened name to excel sheet tab
-        Param: header list - [id, name, description]
-        Returns: string of adjusted excel sheet name
+        Args: 
+            count - (int) current count for this figure
+            header (list) - [id, name, description]
+        Returns: 
+            (string) of adjusted excel sheet name
         '''
-        name = header[1]
-        name = str(header[0])+u'\uA789'+name
+        name = str(count)+u'\uA789'+header[1]
+        #allow room for id as excel will remove if too large
         if len(name) > 31:
-            name = name[:28]+'...' #allow room for id:
+            name = name[:28]+'...' 
 
         return  name
 

@@ -19,7 +19,7 @@ class Report(object):
     FORMAT = 'individual'
     PRECISION = '{:.0f}'
     Y_LABEL = '# Reports'
-    TEST_TYPES_APPROVED = ['JST', 'IST', 'DM', 'FMI', 'SI', 'AAT', 'SAR', 'FS', 'IA']
+    TEST_TYPES_APPROVED = ['JST', 'IST', 'DM', 'FMI', 'SI', 'AAT', 'SAR', 'FS', 'IA', 'SSRA']
     OVERWRITE_TEST = 'Ro/SLP'
 
     @staticmethod
@@ -41,43 +41,63 @@ class Report(object):
             (list) of report types to be included
         '''
 
-        # add unique test types (planned and executed) to a set
-        test_types_included = set()
+        test_types_included = set() #planned/executed test types
+
         # add each unique planned test type
         for _, types_dodics_dict in planned_fy_dict.items():
             for test_type in types_dodics_dict['Types']:
+                #only adds each type once to set
                 if test_type in Report.TEST_TYPES_APPROVED:
                     test_types_included.add(test_type)
-                else: #add Ro/SLP if needed
+                else: #add Ro/SLP if needed (unknown type ex. JST/IST, TBD)
                     test_types_included.add(Report.OVERWRITE_TEST)
+
         # add each unique executed test type
         for _, df in executed_fy_df.items():
             for _, row in df.iterrows():
                 test_types_included.add(row['Type'])
 
-        tt = [None] * len(test_types_included) #ordered tests
-        
         # adding Ro/SLP if required and prepare indexes for adding in order
-        modifier = 0 #offset for test types following jst and ist since Ro/SLP may be added
+        tt = [None] * len(test_types_included) #ordered list for tests
+        #offset for test types following jst and ist since Ro/SLP may be added
+        ro_slp_index = -1 # -1 not added
         if Report.OVERWRITE_TEST in test_types_included:
             if 'JST' in test_types_included and 'IST' in test_types_included:
-                index, modifier = 2, 1
+                ro_slp_index = 2
             elif 'JST' in test_types_included or 'IST' in test_types_included:
-                index, modifier = 1, 0
+                ro_slp_index = 1
             else:
-                index, modifier = 0, 1
-            # add Ro/SLP to specified index order
-            tt[index] = Report.OVERWRITE_TEST
+                ro_slp_index = 0
+
+            tt[ro_slp_index] = Report.OVERWRITE_TEST #Ro/SLP type added at specified index
             test_types_included.remove(Report.OVERWRITE_TEST) #remove so not iterated
 
         # add all tests in the approved order with Ro/SLP after JST/IST
-        for i, type_approved in enumerate(Report.TEST_TYPES_APPROVED):
-            for type_included in test_types_included:
-                if type_included == type_approved:
-                    if i > 1: # passed JST and IST so use offset index
-                        tt[i+modifier] = type_included
-                    else:
+        for type_approved in Report.TEST_TYPES_APPROVED: #go in order of approved types
+            for i, type_included in enumerate(test_types_included): # go through all planned/executed to place in order
+                if type_included == type_approved: #setting test type at specified index
+                    if ro_slp_index == -1: # no roslp added add at whatever index i currently at
                         tt[i] = type_included
+                    else: # ro slp was added
+                        if i < ro_slp_index-1: #pre ro/slp
+                            tt[i] = type_included
+                        else: #after ro/slp
+                            tt[i+1] = type_included
+
+
+        # # add all tests in the approved order with Ro/SLP after JST/IST
+        # for i, type_approved in enumerate(Report.TEST_TYPES_APPROVED):
+        #     print('\n', i, type_approved)
+        #     for type_included in test_types_included:
+        #         print(type_included)
+        #         if type_included == type_approved:
+        #             print('same type')
+        #             if i > (index-1): # 1 passed JST and IST so use offset index
+        #                 print('greater than 1', modifier)
+        #                 tt[i+modifier] = type_included
+        #             else:
+        #                 print('other')
+        #                 tt[i] = type_included
         return tt
 
     @staticmethod
@@ -162,7 +182,7 @@ class ReportNumberStrategy(AbsReportStrategy, Report):
     # reports completed by FY against how many reports are planned            #
     # reports completed are broken by type but only overall execution is      #
     #       tracked here                                                      #
-    # planned reports are taken directly from DODIC Matrix by FY              #
+    # planned reports are taken directly from 5 year plan by FY               #
     # if a reports due date is moved it needs to be reflected in the DODIC    #
     #       Matrix. Exceptions are not created for late reports.              # 
     # data output will show planned vs executed reports by type as well as    #
@@ -244,6 +264,7 @@ class ReportTypesStrategy(AbsReportStrategy, Report):
     def generate(self, id_, mm, mp, header, x_list):
 
         #types and dodics by FY
+        
         five_year_reports = mp.getTestsAndDodicsByFY(x_list)
         # dataframes by FY
         executed_FY_reports = mm.getSplitFYMain(x_list)
@@ -296,7 +317,7 @@ class ReportTypesStrategy(AbsReportStrategy, Report):
         ##assign height labels to top rectangles
         fh.autoLabel(rect1, ax, format_val=Report.FORMAT, totals=funded_dict['totals'], precision=Report.PRECISION)
         fh.autoLabel(rect2, ax, format_val=Report.FORMAT, totals=executed_dict['totals'], precision=Report.PRECISION)
-        
+
         plt.subplots_adjust(bottom=0.3)
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
@@ -307,7 +328,6 @@ class ReportTypesStrategy(AbsReportStrategy, Report):
         # plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0,0,1,.97])
         # plt.tight_layout(rect=[0.05,0,1,.97])
-  
         #planned and funded, executed
         summary_df = Report.getSummarizedReportDf(planned_dict, funded_dict, executed_dict)
         five_df = Report.getFiveYearPlanFundDf(x_list, five_year_reports)

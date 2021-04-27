@@ -23,7 +23,18 @@ def getDictValByIndex(dictV, index):
         Returns:
             dictionary value
     '''
+    
     return list(list(dictV.values())[index].values())
+
+def getDictKeyByValue(_dict, value):
+    ''' get key at dictionary by value
+    Args:
+        _dict - (dict) 
+        value - stored value to check for in dictionary
+    Returns:
+        dictionary key
+    '''
+    return list(_dict.keys())[list(_dict.values()).index(value)]
 
 def getDictWithIncludedKeys(orig_dict, keys):
     ''' splits a dictionary by index 

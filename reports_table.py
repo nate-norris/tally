@@ -26,7 +26,7 @@ class ReportsTableScroller(PyTableScroller):
         self.selections = dict() # selections for reports
 
         self.standard_fy = list()
-        start = 14
+        start = 14 #beginning FY
         end = int(Utils.getCurrentFiscalYear()[2:4]) #year after 'FY'
         for i in range(start, end+1+4): #include current year and another four for 5 year plan
             self.standard_fy.append('FY'+str(i))
@@ -89,11 +89,17 @@ class ReportsTableScroller(PyTableScroller):
 
         f5 = tk.Frame(row_frame, bg=self.row_color)
         f5.grid(row=0, column=4, padx=1, sticky='nsew')
-        var = tk.BooleanVar(value=False)
-        tk.Checkbutton(f5, text='', variable=var, bg=self.row_color)\
+        var1 = tk.BooleanVar(value=False)
+        tk.Checkbutton(f5, text='', variable=var1, bg=self.row_color)\
             .pack(expand=True, fill=tk.Y)
 
-        selection = [id_, start, end, end_menu, f4_1, var, \
+        f6 = tk.Frame(row_frame, bg=self.row_color)
+        f6.grid(row=0, column=5, padx=1, sticky='nsew')
+        var2 = tk.BooleanVar(value=False)
+        tk.Checkbutton(f6, text='', variable=var2, bg=self.row_color)\
+            .pack(expand=True, fill=tk.Y)
+
+        selection = [id_, start, end, end_menu, f4_1, var1, var2, \
             title, description]
         self.selections[id_] = selection
 

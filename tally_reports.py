@@ -106,22 +106,34 @@ class TallyReports(object):
             'DODICs are compare to planned dodics by FY. DODICs are considered planned based off 3/5 year plan and if they was '+\
             'funding available. Also shows projected planned dodics after current FY.'}, 
         18: {'strategy': dodics.DodicsPercentageStrategy(), 
-            'title': 'DODIC Coverage', 
+            'title': 'DODIC Coverage (5 year plans)', 
             'description': 'coverage: percentage of dodics covered out of planned for each FY. Shows dodics '+\
             'covered that were previously planned and later covered. Percentages are based out '+\
-            'of unique dodics within selected time frame and are drawn from the DODIC Matrix. '+\
+            'of unique dodics within selected time frame and are drawn from the 5 year plans. '+\
             '100% is the individual count of all unique DODICs in the selected time frame. '+\
             'Our execution would hit 100% if we hit all unique DODICs at least once in the '+\
             'time frame. Dodics that were covered and not planned are not included in this graph.'}, 
         19: {'strategy': dodics.DodicsPercentageWithAdditionalStrategy(), 
-            'title': 'DODIC Coverage with Additional', 
+            'title': 'DODIC Coverage (5 year plans) with Additional', 
             'description': 'coverage: Includes additional dodics that were not in planned dodics. '+\
             '"Additional" is not defined as those executed that were previously planned and not hit. '+\
-            '"Additional" is DODICS that were NEVER planned in the selected time frame and executed.'}
+            '"Additional" is DODICS that were NEVER planned in the selected time frame and executed.'},
+        20: {'strategy': dodics.DodicsPercentageRequiredStrategy(), 
+            'title': 'DODIC Coverage (0T requirements)', 
+            'description': 'coverage: percentage of dodics covered out of required by 0T. Shows unique dodics '+\
+            'covered by FY as they are executed against what is currently required by 0T.'+\
+            'Our execution would hit 100% if we hit all unique DODICs at least once out of '+\
+            'the DODICs required. Dodics that were covered and not required are not included in this graph.'}
     }
 
     @staticmethod
     def getIdsToStrategies():
+        ''' get strategy method applied to a specific strategy id
+        Returns: 
+            (dict)
+                key: int
+                value: report_strategy.AbsReportStrategy
+        '''
         d = dict()
         for k, v in TallyReports.REPORTS.items():
             d[k] = v['strategy']

@@ -173,6 +173,10 @@ def addXYPlot(ax, category_x_dict, x_list, colors, ind_x, width=0.8, sub_column_
     if sub_column_index > sub_column_count - 1:
         raise IndexError
 
+    #TODO figure out how to make this small for single bars
+    if len(x_list) == 1:
+        width = 0.3
+
     # sub column width, make smaller if beyond set column width in width
     width_sub = float('{:.2f}'.format(width / sub_column_count))
     if width_sub * sub_column_count > width:

@@ -83,8 +83,9 @@ class SLPDecisionStrategy(AbsReportStrategy):
             df = mm.indv[mm.indv['FY2_indv'] == fy] #dataframe at fiscal year
             
             #output data for reference
+            #TODO modify if wanting to see reports not using SLP
             for _, v in df.iterrows():
-                if v['SLP_Evaluation']: #not empty evaluation
+                if not pd.isnull(v['SLP_Evaluation']): #not empty evaluation
                     evaluation = v['SLP_Evaluation']
                 else:
                     evaluation = 'N/A'
