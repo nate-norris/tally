@@ -423,6 +423,7 @@ class ProcSaved(object):
 		verifyDodic()
 		# attempt populate strata based off provided report and dodic
 		self._updateStrataOptions()
+		print()
 	
 	def _getLotDateTimeFromAdc(self, lot):
 		''' get manufacturer date from lot based off manufacture date in 
@@ -526,7 +527,6 @@ class ProcSaved(object):
 			self.master_df = None
 			self.m_val.set('')
 			return
-
 
 		# combine data for report id lookup
 		for _, row_series in indv.iterrows():

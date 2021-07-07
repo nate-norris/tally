@@ -271,9 +271,17 @@ def addTable(category_x_dict, category_keys, x_list, colors, format_val, precisi
                 loc='bottom', bbox=[0.1, -0.45, 0.9, 0.3])
 
 def getColorsList(num):
-    ''' dictionary of used colors for individual color access '''
-    colors = {'d_blue': '#567096', 'd_gray': '#737271', 'd_yellow': '#b5a363', 'tope': '#9c8b96', \
-        'l_blue': '#87b0ed', 'l_gray': '#b3b3b3', 'l_yellow': '#e8d484', 'green': '#969c8b', \
-        'magenta': '#c22e78', 'orange': '#cc8533'}
-    
+    ''' dictionary of used colors for individual color access 
+    Returns: (list) of string hex values
+    '''
+    # original color scheme
+    # colors = {'d_blue': '#567096', 'd_gray': '#737271', 'd_yellow': '#b5a363', 'tope': '#9c8b96', \
+    #     'l_blue': '#87b0ed', 'l_gray': '#b3b3b3', 'l_yellow': '#e8d484', 'green': '#969c8b', \
+    #     'magenta': '#c22e78', 'orange': '#cc8533'}
+
+    colors = {'l_blue': '#4e64ba', 'turtle': '#208208', 'banana': '#e3f283', \
+        'barney': '#8c37a1', 'orange': '#cc8533', 'tan': '#b8ab84', \
+        'watermellon': '#d45744', 'barbie': '#e6aaf0', 'd_blue': '#192abd', \
+        'l_green': '#b4f2a9'}
+
     return list(Utils.splitDictByIndex(colors, end=num).values())
