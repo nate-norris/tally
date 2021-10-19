@@ -21,7 +21,7 @@ class SLP(object):
 
     FORMAT = 'millions'
     PRECISION = '{:.1f}'
-    Y_TITLE = 'Value Assets ($M)'
+    Y_TITLE = 'Value of Assets Affected ($M)'
 
     def __init__(self):
         self._data = {'FY':list(), 'SLP_Evaluation':list(), 'DODIC':list(), \
@@ -81,6 +81,7 @@ class SLPDecisionStrategy(AbsReportStrategy):
         slp_explode = {'Establish': 0.1, 'Extend': 0.1, 'Retain': 0, 'Reduce': 0, 'Revoke': 0, 'Inconclusive': 0}
         for fy in x_list:
             df = mm.indv[mm.indv['FY2_indv'] == fy] #dataframe at fiscal year
+
             
             #output data for reference
             #TODO modify if wanting to see reports not using SLP

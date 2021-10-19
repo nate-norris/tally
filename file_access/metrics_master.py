@@ -22,27 +22,41 @@ class MetricsMaster(object):
     def __init__(self, path):
         def cleanDataframes():
             '''removes not needed rows and adds FY column '''
-            #remove first and last not needed rows
+  
+            #remove first and last not needed rows and empty rows (identify by FY nan)
             self._main = self._main[(self._main['ID_main'] != MetricsMaster.FIRST_ID) & \
-                (self._main['ID_main'] != MetricsMaster.LAST_ID)]
+                (self._main['ID_main'] != MetricsMaster.LAST_ID) & \
+                (self._main['FY_main'].notna())]
             self._indv = self._indv[(self._indv['ID_indv'] != MetricsMaster.FIRST_ID) & \
-                (self._indv['ID_indv'] != MetricsMaster.LAST_ID)]
+                (self._indv['ID_indv'] != MetricsMaster.LAST_ID) & \
+                (self._indv['FY_indv'].notna())]
             self._reclass = self._reclass[(self._reclass['ID_rcl'] != MetricsMaster.FIRST_ID) & \
-                (self._reclass['ID_rcl'] != MetricsMaster.LAST_ID)]
+                (self._reclass['ID_rcl'] != MetricsMaster.LAST_ID) & \
+                (self._reclass['FY_rcl'].notna())]
 
+
+            self._main['FY_main'] = self._main['FY_main'].astype(int)
+            self._indv['FY_indv'] = self._indv['FY_indv'].astype(int)
+            self._reclass['FY_rcl'] = self._reclass['FY_rcl'].astype(int)
+      
             #add 'FYXX' to dataframe vs. 20XX
             #main added FYXX
             fym = list()
             for _, v in self._main.iterrows():
-                fynew = "FY" + str(v['FY_main'] % 100)
+                fynew = "FY" + str(v['FY_main'])[-2:]
+                #fynew = "FY" + str(v['FY_main'] % 100) #ISSUE with pandas FY11.0
                 fym.append(fynew)
             self._main['FY2_main'] = fym
+
             #indv added FYXX
             fyi = list()
             for _, v in self._indv.iterrows():
-                fynew = "FY" + str(v['FY_indv'] % 100)
+                #int_FY = int(v['FY_indv'] % 100)
+                fynew = "FY" + str(v['FY_indv'])[-2:]
+                #fynew = "FY" + str(int_FY)
                 fyi.append(fynew)
-            self._indv['FY2_indv'] = fyi
+            self._indv['FY2_indv'] = fyi # ex: FY11 vice 2011
+    
             # reclass added FYXX
             fyr = list()
             for _, v in self._reclass.iterrows():

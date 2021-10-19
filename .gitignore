@@ -5,3 +5,4 @@
 Reports/
 _packaged/
 _data/
+*__pycache__/
