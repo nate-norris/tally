@@ -44,19 +44,19 @@ class TallyReports(object):
             'account. Reclassifications affecting zero assets are not tracked. ' + \
             'maintenance: (M,E,F,G)'}, 
         5: {'strategy': reports.ReportNumberStrategy(), 
-            'title': 'Reports Funded Vs. Executed', 
+            'title': 'Assessments Funded vs. Executed', 
             'description': 'Total reports completed in FY against planned and funded reports for that FY. '+\
             'Reports are considered planned if included in the last 3/5 year plan. ' +\
             'Test type is not taken '+\
             'into account only the total number planned.'}, 
         6: {'strategy': reports.ReportTypesStrategy(), 
-            'title': 'Reports Funded Vs. Executed By Type', 
+            'title': 'Assessments Funded vs. Executed By Type', 
             'description': 'Total reports completed in FY against planned and funded reports for that FY. '+\
             'Reports are considered planned if included in the last 3/5 year plan. ' +\
             'If a type is not labeled as the accepted test types  '+\
             'it will be seen as an Ro/SLP Report.'},  
         7: {'strategy': reports.ReportPlannedVsFundedVsExecutedStrategy(), 
-            'title': 'Reports Planned Vs. Funded Vs. Executed', 
+            'title': 'Assessments Planned vs. Funded vs. Executed', 
             'description': 'Planned reports vs funded reports vs executed reports for an FY. '+\
             'Reports are considered planned if included in the last 3/5 year plan and funded if marked as funded. ' +\
             'If a type is not labeled as the accepted test types  '+\

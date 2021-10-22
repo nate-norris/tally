@@ -435,6 +435,16 @@ class SLPProcurementDefermentYearExtensionStrategy(AbsReportStrategy, SLP):
         fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], precision=SLP.PRECISION)#assign height labels to top rectangles
         fh.addTable(slp_types, category_keys, x_list, colors, SLP.FORMAT, precision=SLP.PRECISION) #table creation
 
+        # add funding to graph
+        funding_by_fy_dict = mp.getFundingByFy(x_list)
+        # funding plot
+        plt.plot(x_list, list(funding_by_fy_dict.values()), color='black', marker='s',  \
+            markersize=5, linewidth=0, label='Funding')
+        # labels for funding
+        for fy, funded in funding_by_fy_dict.items():
+            label = fh.formatMillionsShortened(funded)
+            plt.annotate(label, (fy, funded), textcoords='offset points', xytext=(0,5), ha='center')
+
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0.05,0,1,.97])
         plt.subplots_adjust(bottom=0.3)
@@ -517,6 +527,17 @@ class SLPProcurementDefermentOffAssetsStrategy(AbsReportStrategy, SLP):
 
         fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], precision=SLP.PRECISION)#assign height labels to top rectangles
         fh.addTable(slp_types, category_keys, x_list, colors, SLP.FORMAT, precision=SLP.PRECISION) #table creation
+
+        # add funding to graph
+        funding_by_fy_dict = mp.getFundingByFy(x_list)
+        # funding plot
+        plt.plot(x_list, list(funding_by_fy_dict.values()), color='black', marker='s',  \
+            markersize=5, linewidth=0, label='Funding')
+        # labels for funding
+        for fy, funded in funding_by_fy_dict.items():
+            label = fh.formatMillionsShortened(funded)
+            plt.annotate(label, (fy, funded), textcoords='offset points', xytext=(0,5), ha='center')
+
 
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0.05,0,1,.97])

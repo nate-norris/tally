@@ -45,13 +45,14 @@ class MetricsPresets(object):
             Param: 
                 x_list - (list) of FYs
             Returns:
-                (dict) of FY to funding
+                (dict) 
+                    key: (str) FYXX
+                    value: ()
         '''
-        #TODO not implemented update
         funding = dict()
         for  _, v in self._fy_funding.iterrows():
             if v['FY'] in x_list:
-                funding[v['FY']] = v['Funding']
+                funding[v['FY']] = v['Funding_SLAAT']
         return funding
 
     def getTestsAndDodicsByFY(self, x_list):

@@ -20,12 +20,32 @@ def addLegend(plt):
 def formatMillions(x, pos=None):
     ''' axes format for millions
         data passed by matplotlib.ticker is val
+        Args:
+            x - (int) value to format
+        Kwargs:
+            pos - need for ticker formating
         Returns: 
             (str) dollar string formatted
     '''
     divided = int(x / 1_000_000)
     separated = Utils.addThousandSeparators(divided)
     return '$'+separated
+
+def formatMillionsShortened(x, pos=None):
+    ''' axes format for millions
+        data passed by matplotlib.ticker is val
+        Args:
+            x - (int) value to format
+        Kwargs:
+            pos - need for ticker formating
+        Returns: 
+            (str) dollar string formatted
+    '''
+    shortened = '{:.2f}'.format(x / 1_000_000)
+    #remove last trailing 0 if present
+    if shortened[-1] == '0':
+        shortened = shortened[0:3]
+    return '$'+shortened
 
 def formatPercent(x, pos=None):
     ''' axes format for millions
@@ -282,6 +302,6 @@ def getColorsList(num):
     colors = {'l_blue': '#4e64ba', 'turtle': '#208208', 'banana': '#e3f283', \
         'barney': '#8c37a1', 'orange': '#cc8533', 'tan': '#b8ab84', \
         'watermellon': '#d45744', 'barbie': '#e6aaf0', 'd_blue': '#192abd', \
-        'l_green': '#b4f2a9'}
+        'l_green': '#b4f2a9', 'black': '#ffffff'}
 
     return list(Utils.splitDictByIndex(colors, end=num).values())
