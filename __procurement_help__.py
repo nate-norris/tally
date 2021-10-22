@@ -81,7 +81,7 @@ class ProcurementHelpModal(object):
 
 	COLUMNS_ADC = ['DODIC', 'NSN/FRN', 'SHORT NOMENCLATURE', \
 		'LOT NUMBER', 'NET QUANTITY', 'DATE COMPLETED']
-	COLUMNS_MAIN = ['Published', 'ID', 'DODIC', 'Strata', 'Cost', 'SLP_Old', 'SLP_New']
+	COLUMNS_MAIN = ['Published/Executed', 'ID', 'DODIC', 'Strata', 'Cost', 'SLP_Old', 'SLP_New']
 	
 	# month lot alpha codes
 	ALPHA_CODE = {'A': 1, 'B': 2, 'C': 3, 'D': 4, 'E': 5, 'F': 6, 'G': 7, 'H': 8, \
@@ -400,7 +400,7 @@ class ProcurementHelpModal(object):
 	def _populateOptions(self):
 		''' When user is ready to check for data by provided
 		report, dodic and strata the retrieved values for slp old/new, cost
-		and published date will be overwritten.
+		and published/executed date will be overwritten.
 		When no values are found an alert is displayed.
 		'''
 		report = self._report.get()
@@ -423,7 +423,7 @@ class ProcurementHelpModal(object):
 					(self.master_df['Strata']==strata)].iloc[0]
 
 			# populate options
-			time_stamp = series['Published']
+			time_stamp = series['Published/Executed']
 			self.month.set(time_stamp.month)
 			self.year.set(time_stamp.year)
 			self.day.set(time_stamp.day)
@@ -585,7 +585,8 @@ class ProcurementHelpModal(object):
 			# raises value error if improper excel file
 			self.master_df = pd.DataFrame(columns=ProcurementHelpModal.COLUMNS_MAIN)
 			MAIN_COLUMNS = ["FY_main","ID_main","DODIC(s)","Description","Test_Plan_Published", \
-				"Type","Phase","Test_Planned_FY","Test_Planned_Qtr","Test_Conducted_FY","Test_Conducted_Qtr","Due","Published","Officer","Lead"]
+				"Type","Phase","Test_Planned_FY","Test_Planned_Qtr","Test_Conducted_FY", \
+				"Test_Conducted_Qtr","Due","Published/Executed","Officer","Lead"]
 			INDV_COLUMNS = ["FY_indv","ID_indv","DODIC","Strata","Component", \
 				"Serialized","Cost_indv","Serviceable_Assets","Total_Assets","Ro","Ro_Placement","SLP_Initial",\
 				"SLP_Evaluation","SLP_Saved","Planned_0T_Samples","Tested_Samples","Sufficient_Samples"]
@@ -624,7 +625,7 @@ class ProcurementHelpModal(object):
 					else:
 						s = None
 					# publish date for id retrieved from main dataframe
-					_dtime = main[main['ID_main'] == _id].iloc[0]['Published']
+					_dtime = main[main['ID_main'] == _id].iloc[0]['Published/Executed']
 
 					cost = row_series['Cost_indv']
 
