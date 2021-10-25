@@ -3,6 +3,7 @@ from collections import OrderedDict
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
+from matplotlib.patches import Patch
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
@@ -435,23 +436,31 @@ class SLPProcurementDefermentYearExtensionStrategy(AbsReportStrategy, SLP):
         fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], precision=SLP.PRECISION)#assign height labels to top rectangles
         fh.addTable(slp_types, category_keys, x_list, colors, SLP.FORMAT, precision=SLP.PRECISION) #table creation
 
-        # add funding to graph
-        funding_by_fy_dict = mp.getFundingByFy(x_list)
-        # funding plot
-        plt.plot(x_list, list(funding_by_fy_dict.values()), color='black', marker='s',  \
-            markersize=5, linewidth=0, label='Funding')
-        # labels for funding
-        for fy, funded in funding_by_fy_dict.items():
-            label = fh.formatMillionsShortened(funded)
-            plt.annotate(label, (fy, funded), textcoords='offset points', xytext=(0,5), ha='center')
+        # display funding by FY
+        funding_y_lim = ax.get_ylim()[1] + ax.get_ylim()[1] * .1 #placement of funding
+        funding_by_fy_dict = mp.getFundingByFy(x_list) #fy:funding dollars
+        # annotate labels
+        for i, v in enumerate(funding_by_fy_dict.items()):
+            plt.annotate(fh.formatMillionsShortened(v[1]), (i, funding_y_lim), \
+                textcoords='offset points', xytext=(0,0), ha='center', \
+                backgroundcolor='white', bbox={'facecolor':'white', \
+                'edgecolor':'black', 'boxstyle':'round'})
 
-        plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
+        # add funding to legend
+        handles, labels = plt.gca().get_legend_handles_labels()
+        funding_box = Patch(facecolor='white', edgecolor='black')
+        handles.append(funding_box)
+        labels.append('Funding')
+        by_label = OrderedDict(zip(labels, handles))
+        plt.legend(by_label.values(), by_label.keys(), bbox_to_anchor=(1.04,1), loc="upper left")
+
         plt.tight_layout(rect=[0.05,0,1,.97])
         plt.subplots_adjust(bottom=0.3)
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
-        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
+        # extra padding added for funding
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.17+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())
@@ -528,24 +537,32 @@ class SLPProcurementDefermentOffAssetsStrategy(AbsReportStrategy, SLP):
         fh.autoLabel(rect1, ax, format_val=SLP.FORMAT, totals=slp_types['totals'], precision=SLP.PRECISION)#assign height labels to top rectangles
         fh.addTable(slp_types, category_keys, x_list, colors, SLP.FORMAT, precision=SLP.PRECISION) #table creation
 
-        # add funding to graph
-        funding_by_fy_dict = mp.getFundingByFy(x_list)
-        # funding plot
-        plt.plot(x_list, list(funding_by_fy_dict.values()), color='black', marker='s',  \
-            markersize=5, linewidth=0, label='Funding')
-        # labels for funding
-        for fy, funded in funding_by_fy_dict.items():
-            label = fh.formatMillionsShortened(funded)
-            plt.annotate(label, (fy, funded), textcoords='offset points', xytext=(0,5), ha='center')
+
+        # display funding by FY
+        funding_y_lim = ax.get_ylim()[1] + ax.get_ylim()[1] * .1 #placement of funding
+        funding_by_fy_dict = mp.getFundingByFy(x_list) #fy:funding dollars
+        # annotate labels
+        for i, v in enumerate(funding_by_fy_dict.items()):
+            plt.annotate(fh.formatMillionsShortened(v[1]), (i, funding_y_lim), \
+                textcoords='offset points', xytext=(0,0), ha='center', \
+                backgroundcolor='white', bbox={'facecolor':'white', \
+                'edgecolor':'black', 'boxstyle':'round'})
+
+        # add funding to legend
+        handles, labels = plt.gca().get_legend_handles_labels()
+        funding_box = Patch(facecolor='white', edgecolor='black')
+        handles.append(funding_box)
+        labels.append('Funding')
+        by_label = OrderedDict(zip(labels, handles))
+        plt.legend(by_label.values(), by_label.keys(), bbox_to_anchor=(1.04,1), loc="upper left")
 
 
-        plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0.05,0,1,.97])
         plt.subplots_adjust(bottom=0.3)
         plt.title(header[1])
         plt.xticks(ind_x, x_list)
         ax.set_ylabel(SLP.Y_TITLE)
-        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.17+ax.get_ylim()[1]))
         ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
 
         output_df = pd.DataFrame(slp.data, columns=slp.data.keys())
