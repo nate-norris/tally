@@ -122,15 +122,15 @@ class MetricOutputs(object):
             dfs - list of (dict) containing titles to dataframe objects to write
             headers - list of header tuples (id, name, description)
         '''
-        def appendDfToExcel(filename, title, df, sheet_name='Sheet1', startrow=None,
+        def appendDfToExcel(fileName, title, df, sheet_name='Sheet1', startrow=None,
             truncate_sheet=False, **to_excel_kwargs):
             """
-            Append a DataFrame [df] to existing Excel file [filename]
+            Append a DataFrame [df] to existing Excel file [fileName]
             into [sheet_name] Sheet.
-            If [filename] doesn't exist, then this function will create it.
+            If [fileName] doesn't exist, then this function will create it.
 
             Parameters:
-                filename : File path or existing ExcelWriter
+                fileName : File path or existing ExcelWriter
                             (Example: '/path/to/file.xlsx')
                 title - (str) title for above dataframe
                 df : dataframe to save to workbook
@@ -150,7 +150,7 @@ class MetricOutputs(object):
             if 'engine' in to_excel_kwargs:
                 to_excel_kwargs.pop('engine')
 
-            writer = pd.ExcelWriter(filename, engine='openpyxl')
+            
 
             # Python 2.x: define [FileNotFoundError] exception if it doesn't exist 
             try:
@@ -160,7 +160,9 @@ class MetricOutputs(object):
 
             try:
                 # try to open an existing workbook
-                writer.book = load_workbook(filename)
+                wb = load_workbook(filename=fileName)
+                writer = pd.ExcelWriter(fileName, engine='openpyxl')
+                writer.book = wb
 
                 # get the last row in the existing Excel sheet
                 # if it was not specified explicitly
