@@ -84,9 +84,9 @@ class ProcurementHelpModal(object):
 		"DODAAC", "RIC", "Region", "Record Source", "Record Date", \
 		"Nomenclature", "UnitIssue", "Price", "Defect Code", "MCPD Load Date"]
 
+	# Go to CORP and not MHP WARP since these columns align to CORP ADC
 	COLUMNS_ADC = ['DODIC', 'NSN/FRN', 'SHORT NOMENCLATURE', \
-		'LOT NUMBER', 'NET QUANTITY', 'DATE COMPLETED'] # short nomenclautre, net quantity
-		# ['Lot Number', 'DODIC', 'NSN/FRN', 'Noun', 'Model', 'LATR', 'Status', 'Weapon System', 'Serial Numbers'] 
+		'LOT NUMBER', 'NET QUANTITY', 'DATE COMPLETED'] 
 	COLUMNS_MAIN = ['Published/Executed', 'ID', 'DODIC', 'Strata', 'Cost', 'SLP_Old', 'SLP_New']
 	
 	# month lot alpha codes
@@ -822,23 +822,15 @@ class ProcurementHelpModal(object):
 		try:
 			self.adc_df = pd.DataFrame(columns=ProcurementHelpModal.COLUMNS_ADC)
 			# read in data, first row is not needed
-			self.adc_df = pd.read_excel(self._adc_path, sheet_name="Query ADC", skiprows=[0,1,2,3])
+			self.adc_df = pd.read_excel(self._adc_path, sheet_name="EndItemLots", skiprows=[0,1])
 			# remove unneeded columns
 			self.adc_df = self.adc_df.drop(columns=['NSN/FRN', 'SHORT NOMENCLATURE', \
 				'NET QUANTITY'])
 
-
-			'''
 			# remove pdf they attached to lot value
 			self.adc_df['LOT NUMBER'] = self.adc_df['LOT NUMBER'].map(lambda x: x.lstrip().rstrip(' (PDF)'))
 			# remove trailing space
 			self.adc_df['LOT NUMBER'] = self.adc_df['LOT NUMBER'].map(lambda x: x.strip())
-			'''
-
-			# remove pdf they attached to lot value
-			self.adc_df['Lot Number'] = self.adc_df['Lot Number'].map(lambda x: x.lstrip().rstrip(' (PDF)'))
-			# remove trailing space
-			self.adc_df['Lot Number'] = self.adc_df['Lot Number'].map(lambda x: x.strip())
 
 		except Exception as e: #any issue with file or data layout
 			print(e)
