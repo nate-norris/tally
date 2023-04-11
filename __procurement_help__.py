@@ -79,6 +79,7 @@ class ProcurementHelpModal(object):
 		"DODAAC", "RIC", "Region", "Record Source", "Record Date", \
 		"Nomenclature", "UnitIssue", "Price", "Defect Code", "MCPD Load Date"]
 
+	# Go to CORP and not MHP WARP since these columns align to CORP ADC
 	COLUMNS_ADC = ['DODIC', 'NSN/FRN', 'SHORT NOMENCLATURE', \
 		'LOT NUMBER', 'NET QUANTITY', 'DATE COMPLETED']
 	COLUMNS_MAIN = ['Published/Executed', 'ID', 'DODIC', 'Strata', 'Cost', 'SLP_Old', 'SLP_New']
@@ -89,9 +90,7 @@ class ProcurementHelpModal(object):
 	# average expected increase to use with establish (no previous slp as reference)
 	AVG_ESTABLISH_EXTENSION = .2 #.18694 calculated avg increase of all extensions
 
-
 	def __init__(self):
-		#TODO remove when placing back in modal and inherit from root
 		root = tk.Tk()
 		self.fonts = GuiFonts(root)
 
@@ -119,9 +118,7 @@ class ProcurementHelpModal(object):
 		self.skipped_lots = list()
 		
 		self._makeGui()
-
 		root.mainloop()
-
 
 	def _makeGui(self):
 		''' populate gui '''
@@ -521,7 +518,8 @@ class ProcurementHelpModal(object):
 
 		for _, row_series in self.adc_df.iterrows():
 			try:
-				if row_series['LOT NUMBER'] == lot:
+				if row_series['LOT NUMBER'] == lot: # changed from 'Lot Number'
+					#TODO there is no longer DATE completed column in ADC
 					m, d, y =  row_series['DATE COMPLETED'].split('/')
 					return datetime.datetime(year=int(y), month=int(m), day=int(d))
 			except Exception: # any errors in excel format
@@ -709,12 +707,18 @@ class ProcurementHelpModal(object):
 				title='Select the ADC excel sheet for DODIC.', multiple=True)[0]
 			# raises value error if improper excel file
 			self._resetAdc()
+
 			# display excel file used
 			self.adc_val.set(os.path.basename(self._adc_path))
-		except (IndexError, ValueError): #any issue with file or data layout
+		except (IndexError, ValueError) as e: #any issue with file or data layout
 			self._adc_path = None
 			self.adc_df = None
 			self.adc_val.set('')
+			print(repr(e))
+
+			s = 'Error uploading ADC'
+			tkMessageBox.showwarning(title='ADC error', message=s, parent=self.top)
+			return
 
 	def _resetCalculatedValues(self):
 		''' reset calculated values to zero assets and dollars saved '''
@@ -825,23 +829,26 @@ class ProcurementHelpModal(object):
 			# remove trailing space
 			self.adc_df['LOT NUMBER'] = self.adc_df['LOT NUMBER'].map(lambda x: x.strip())
 
-		except Exception: #any issue with file or data layout
+		except Exception as e: #any issue with file or data layout
+			print(e)
 			raise ValueError
 
 	def getUserEntries(self):
 		''' get selections for calculation
 		Returns:
 			(dict) if proper entries containing...
-				target date (datetime.datetime), slp old (int or None), slp new (int), cost (float)
+				target date (datetime.datetime), slp old (int or None), slp new (int), cost (float), notEstablished (bool)
 			(None) if improper entries
 		'''
 		# ensure entries correct before proceeding
 		try:
+
 			# get new slp
 			slp_new = int(self.new.get())
 
 			# get old slp
-			slp_old = self.old.get()
+			is_not_establishExtend = False
+			slp_old = self.old.get() # know to not calculate cost saved but still provide assets
 			if slp_old == '': # no previous slp, leave slp_old as None
 				slp_old = None
 			else: #value entered, attempt convert int
@@ -849,7 +856,8 @@ class ProcurementHelpModal(object):
 
 				# old slp cannot be greater than new
 				if slp_old >= slp_new:
-					raise ValueError
+					is_not_establishExtend = True
+					# raise ValueError do not raise error simply notify
 
 			# excel files uploaded and dataframe correct
 			# at least either age charts or archive should be uploaded
@@ -869,8 +877,8 @@ class ProcurementHelpModal(object):
 				raise ValueError
 			cost = float(cost) #set cost as float
 
-			return {'date': comp_date, 'old': slp_old, 'new': slp_new, 'cost': cost}
-		except ValueError:
+			return {'date': comp_date, 'old': slp_old, 'new': slp_new, 'cost': cost, 'notEstablishExtend':is_not_establishExtend}
+		except ValueError as e:
 			return None
 
 	def _calculate(self):
@@ -1007,10 +1015,17 @@ class ProcurementHelpModal(object):
 					saved = row_series['Qty'] * unit_cost
 					self.calculating_df.at[row_index, 'Cost_Saved'] = saved
 
+		def calculateNotEstablishExtend():
+			''' no cost saved however will still accurately allow for asset calculation
+			'''
+			for row_index, row_series in self.calculating_df.iterrows():
+				self.calculating_df.at[row_index, 'Cost_Saved'] = 0.0 #can't save money on retain/inconclusive/etc
+
 		# no excel file selected, will be reset after calculating
 		selection_dict = self.getUserEntries()
 		if selection_dict is None:
 			print('FIX SELECTIONS')
+			tkMessageBox.showwarning(title='Fix selections', message='incorrect entries provided', parent=self.top)
 			return 'break' # incorrect value entered, reset button
 		
 		# entries required for calculation
@@ -1018,6 +1033,7 @@ class ProcurementHelpModal(object):
 		slp_old = selection_dict['old']
 		slp_new = selection_dict['new']
 		cost = selection_dict['cost']
+		not_establish_extend = selection_dict['notEstablishExtend']
 
 
 		# set appropriate dataframe to be used
@@ -1031,10 +1047,12 @@ class ProcurementHelpModal(object):
 		# getLotDateDuplicateIndexes iterates calculating_df
 		self.calculating_df = self.calculating_df.drop(self._getLotDateDuplicateIndexes(comp_date))
 
-		if slp_old is None: # establish
+		if slp_old is None and not not_establish_extend: # establish
 			calculateEstablish(comp_date, slp_new, cost)
-		else:
+		elif not not_establish_extend: #extend
 			calculateExtend(comp_date, slp_old, slp_new, cost)
+		else: #not establish or extend
+			calculateNotEstablishExtend()
 
 		# total assets, serviceable and unserviceable
 		total_assets_count = self.calculating_df['Qty'].sum()
@@ -1141,6 +1159,12 @@ class ProcurementHelpModal(object):
 					# get recorded date of assets
 					 # Rec date formated different for agechart vs archive
 					unprocessed_date = series['Rec Date']
+
+					#skip past row if blank since no reference data
+					# this will ensure row is not added to keep_indexes and thus removed
+					if str(unprocessed_date).strip() == '':
+						continue
+
 					if self.is_current_used.get():
 						d = str(unprocessed_date).split(' ') #date in first index
 						d2 = [int(x) for x in d[0].split('-')]
