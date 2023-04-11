@@ -12,11 +12,6 @@ import numpy as np
 
 from gui_customization import GuiColors, GuiFonts
 
-
-
-	
-
-
 class ProcurementHelpModal(object):
 	#############################################################################
 	# Calculated cost saved on assets whose slp decision on them resulted in an	#
@@ -96,7 +91,6 @@ class ProcurementHelpModal(object):
 	AVG_ESTABLISH_EXTENSION = .2 #.18694 calculated avg increase of all extensions
 
 	def __init__(self, root):
-
 		self.fonts = GuiFonts(root)
 
 		self.top = tk.Toplevel(root)
@@ -522,7 +516,7 @@ class ProcurementHelpModal(object):
 
 		for _, row_series in self.adc_df.iterrows():
 			try:
-				if row_series['Lot Number'] == lot:
+				if row_series['Lot Number'] == lot: # changed from 'Lot Number'
 					#TODO there is no longer DATE completed column in ADC
 					m, d, y =  row_series['DATE COMPLETED'].split('/')
 					return datetime.datetime(year=int(y), month=int(m), day=int(d))
@@ -587,7 +581,8 @@ class ProcurementHelpModal(object):
 			# raises value error if improper excel file
 			self.master_df = pd.DataFrame(columns=ProcurementHelpModal.COLUMNS_MAIN)
 			MAIN_COLUMNS = ["FY_main","ID_main","DODIC(s)","Description","Test_Plan_Published", \
-				"Type","Phase","Test_Planned_FY","Test_Planned_Qtr","Test_Conducted_FY","Test_Conducted_Qtr","Due","Published/Executed","Officer","Lead"]
+				"Type","Phase","Test_Planned_FY","Test_Planned_Qtr","Test_Conducted_FY", \
+				"Test_Conducted_Qtr","Due","Published/Executed","Officer","Lead"]
 			INDV_COLUMNS = ["FY_indv","ID_indv","DODIC","Strata","Component", \
 				"Serialized","Cost_indv","Serviceable_Assets","Total_Assets","Ro","Ro_Placement","SLP_Initial",\
 				"SLP_Evaluation","SLP_Saved","Planned_0T_Samples","Tested_Samples","Sufficient_Samples"]
