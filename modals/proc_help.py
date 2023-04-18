@@ -164,7 +164,7 @@ class ProcurementHelpModal(object):
 			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT12B)
 		self.archive_button.grid(row=0, column=1)
 		self.archive_button.configure(state=tk.DISABLED)
-		tk.Button(file_frame, text='ADC', command=self.setAdc, \
+		tk.Button(file_frame, text='CORP ADC', command=self.setAdc, \
 			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT12B)\
 			.grid(row=0, column=2)
 		# display file names
