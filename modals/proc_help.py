@@ -825,7 +825,7 @@ class ProcurementHelpModal(object):
 			# remove pdf they attached to lot value
 			self.adc_df['LOT NUMBER'] = self.adc_df['LOT NUMBER'].map(lambda x: str(x).lstrip().rstrip(' (PDF)'))
 			# remove trailing space
-			self.adc_df['LOT NUMBER'] = self.adc_df['LOT NUMBER'].map(lambda x: x.strip())
+			self.adc_df['LOT NUMBER'] = self.adc_df['LOT NUMBER'].map(lambda x: str(x).strip())
 
 		except Exception as e: #any issue with file or data layout
 			print(e)
