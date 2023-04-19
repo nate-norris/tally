@@ -514,11 +514,9 @@ class ProcurementHelpModal(object):
 		if self.adc_df is None:
 			return None
 
-
 		for _, row_series in self.adc_df.iterrows():
 			try:
 				if row_series['Lot Number'] == lot: # changed from 'Lot Number'
-					#TODO there is no longer DATE completed column in ADC
 					m, d, y =  row_series['DATE COMPLETED'].split('/')
 					return datetime.datetime(year=int(y), month=int(m), day=int(d))
 			except Exception: # any errors in excel format
@@ -733,7 +731,7 @@ class ProcurementHelpModal(object):
 			slp ranges this will prep dataframe to do so
 		ends with dataframe with columns: Activity, DODIC, NSN, Cog, Lot, 
 			Age (years), CC, Qty, DLSCog0TCondCode, Rec Date, Cost_Saved, 
-			Age, Age_Lot, Age_ADC
+			Age, Age_Lot, Age_ADC, Age_Chart
 		'''
 		
 		if self._agechart_path is None:
@@ -765,6 +763,7 @@ class ProcurementHelpModal(object):
 			self.agechart_df['Age'] = 0 # Age (years) still present column
 			self.agechart_df['Age_Lot'] = None #'Jan, 01 1900 00:00:00'
 			self.agechart_df['Age_ADC'] = None
+			self.agechart_df['Age_Chart'] = None
 
 		except Exception as e: #any issue with file or data layout
 			print('error reset')
@@ -778,7 +777,7 @@ class ProcurementHelpModal(object):
 			slp ranges this will prep dataframe to do so
 		ends with dataframe with columns: DODIC, NSN, Cog, Lot, CC, Qty, 
 			DLSCog0TCondCode, Activity, Rec Date, Cost_Saved, 
-			Age, Age_Lot, Age_ADC
+			Age, Age_Lot, Age_ADC, Age_Chart
 		'''
 
 		if self._archive_path is None:
@@ -801,6 +800,7 @@ class ProcurementHelpModal(object):
 			self.archive_df['Age'] = 0
 			self.archive_df['Age_Lot'] = None #'Jan, 01 1900 00:00:00'
 			self.archive_df['Age_ADC'] = None
+			self.archive_df['Age_Chart'] = None
 
 		except Exception as e: #any issue with file or data layout
 			print('error reset')
@@ -895,44 +895,40 @@ class ProcurementHelpModal(object):
 			Returns:
 				(int) of age or (None)
 			'''
-			#TODO add in getting age just from columns in agechart
-			#	None can be returned
-			age_from_agechart = None
-			if 'Age (years)' in self.calculating_df.columns:
-				age_from_agechart = self.calculating_df.at[index, 'Age (years)']
+
+			# initialize empty value for all three age resources
+			age_agechart, age_lot, age_adc = None, None, None
+			# dates from adc/lot but no age caluclation
+			#	can return None
 			manf_date_adc = self._getLotDateTimeFromAdc(lot)
 			manf_date_lot = ProcurementHelpModal.getLotDateTimeFromLot(lot, date=target_date)
 
-			# no 'best' age calculation available
-			if manf_date_adc is None and manf_date_lot is None and age_from_agechart is None:
-				self.skipped_lots.append(lot)
-				return None
-
-			# calculate age from lots
-			age_l, age_adc = None, None
+			# calculate age for each method
+			if 'Age (years)' in self.calculating_df.columns:
+				age_agechart = self.calculating_df.at[index, 'Age (years)']
 			if manf_date_lot is not None:
 				# target date always > manufacturer date
-				delta_pos = target_date - manf_date_lot
 				# age of the lot at time of reporting
-				age_l = int(delta_pos.days / 365)
+				age_lot = int((target_date - manf_date_lot).days / 365)
 			if manf_date_adc is not None:
 				# target date always > manufacturer date
-				delta_pos = target_date -  manf_date_adc
 				# age of the lot at time of reporting
-				age_adc = int(delta_pos.days / 365)
-
-			# get oldest age available
-			comp = [age_from_agechart, age_l, age_adc] #assign list
+				age_adc = int((target_date -  manf_date_adc).days / 365)
+			comp = [age_agechart, age_lot, age_adc] #assign list for comparision
 			valid = [x for x in comp if x is not None] #remove None
-			age_years = max(valid) #get oldest age
-
-
-			# update dataframe values
-			if index is not None:
-				self.calculating_df.at[index, 'Age_Lot'] = age_l
-				self.calculating_df.at[index, 'Age_ADC'] = age_adc
 			
-			return age_years
+
+			# None returned if no valid age, otherwise send max age available
+			if len(valid) == 0:
+				return None
+			else: 
+				# update dataframe values
+				if index is not None:
+					self.calculating_df.at[index, 'Age_Chart'] = age_agechart
+					self.calculating_df.at[index, 'Age_Lot'] = age_lot
+					self.calculating_df.at[index, 'Age_ADC'] = age_adc
+				
+				return max(valid) #get oldest age
 
 
 		def calculateEstablish(target_date, establish_slp, unit_cost):
@@ -951,27 +947,30 @@ class ProcurementHelpModal(object):
 			Returns:
 			
 			'''
+			# PREVIOUS METHOD: of CC A,B,C,DN set orig SLP to oldest lot
+			# serviceable_cc = self.archive_df[(self.archive_df['CC'] == 'A') | (self.archive_df['CC'] == 'B') \
+			# 	| (self.archive_df['CC'] == 'C') | (self.archive_df['CC'] == 'D') | (self.archive_df['CC'] == 'N')]
+			# fake_orig_slp = serviceable_cc['Age'].max() #oldest serviceable lot
 			
+			# CURRENT METHOD: slp fake extension is 80 percent of establish 
+			fake_orig_slp = establish_slp - (establish_slp*ProcurementHelpModal.AVG_ESTABLISH_EXTENSION)
+			self.calculating_df['Fake_Orig_SLP'] = fake_orig_slp # add colummn to view selected
+
+
 			# set the age of all lots
 			for row_index, row_series in self.calculating_df.iterrows():
 				age_years = getAgeLot(row_series['Lot'], target_date, index=row_index)
 	
 				if age_years is not None and not np.isnan(age_years):
 					self.calculating_df.at[row_index, 'Age'] = age_years
-			
-			#PREVIOUS WAY OF CALCULATING DROP OFF AGE BASED OFF OLDEST ASSETS IN 0T
-			# assume assets would have expired at oldest asset that are serviceable
-			# serviceable_cc = self.archive_df[(self.archive_df['CC'] == 'A') | (self.archive_df['CC'] == 'B') \
-			# 	| (self.archive_df['CC'] == 'C') | (self.archive_df['CC'] == 'D') | (self.archive_df['CC'] == 'N')]
-			# fake_orig_slp = serviceable_cc['Age'].max() #oldest serviceable lot
 
-			fake_orig_slp = establish_slp - (establish_slp*ProcurementHelpModal.AVG_ESTABLISH_EXTENSION)
-			self.calculating_df['Fake_Orig_SLP'] = fake_orig_slp # add colummn to view selected
-			
-			for row_index, row_series in self.calculating_df.iterrows():
-				if row_series['Age'] <= establish_slp:
-					saved = (unit_cost/fake_orig_slp) * (establish_slp-fake_orig_slp)*row_series['Qty']
-					self.calculating_df.at[row_index, 'Cost_Saved'] = saved
+					# update cost saved if applicable
+					if age_years <= establish_slp:
+						saved = (unit_cost/fake_orig_slp) * (establish_slp-fake_orig_slp)*row_series['Qty']
+						self.calculating_df.at[row_index, 'Cost_Saved'] = saved
+
+				else:
+					self.skipped_lots.append(row_series['Lot'])
 
 		def calculateExtend(target_date, original_slp, extend_slp, unit_cost):
 			''' calculate cost saved for each lot/activity/cc row for extend slp only
@@ -991,31 +990,25 @@ class ProcurementHelpModal(object):
 
 			for row_index, row_series in self.calculating_df.iterrows():
 
-				manf_date = self._getLotDateTimeFromAdc(row_series['Lot'])
-				# if no lookup adc check based off lot
-				#	continue if no date for either
-				if manf_date is None:
-					manf_date = ProcurementHelpModal.\
-						getLotDateTimeFromLot(row_series['Lot'], date=target_date)
-					if manf_date is None:
-						self.skipped_lots.append(row_series['Lot'])
-						continue
+				age_years = getAgeLot(row_series['Lot'], target_date, index=row_index)
+				if age_years is not None and not np.isnan(age_years):
+					self.calculating_df.at[row_index, 'Age'] = age_years
 
-				# target date always > manufacturer date
-				# age of the lot at time of reporting
-				age_years = int((target_date - manf_date).days / 365)
-				self.calculating_df.at[row_index, 'Age'] = age_years
+					# update cost saved as applicable
+					if age_years <= original_slp and age_years > 0:
+						saved = (unit_cost / original_slp) * \
+							(extend_slp - original_slp) * row_series['Qty']
+						self.calculating_df.at[row_index, 'Cost_Saved'] = saved
+					elif age_years > original_slp and age_years <= extend_slp and age_years > 0:
+						saved = row_series['Qty'] * unit_cost
+						self.calculating_df.at[row_index, 'Cost_Saved'] = saved
+				else:
+					self.skipped_lots.append(row_series['Lot'])
 
-				if age_years <= original_slp and age_years > 0:
-					saved = (unit_cost / original_slp) * \
-						(extend_slp - original_slp) * row_series['Qty']
-					self.calculating_df.at[row_index, 'Cost_Saved'] = saved
-				elif age_years > original_slp and age_years <= extend_slp and age_years > 0:
-					saved = row_series['Qty'] * unit_cost
-					self.calculating_df.at[row_index, 'Cost_Saved'] = saved
 
 		def calculateNotEstablishExtend():
 			''' no cost saved however will still accurately allow for asset calculation
+			set all Cost_Saved column to float 0.0 to allow outputs to proceed
 			'''
 			for row_index, row_series in self.calculating_df.iterrows():
 				self.calculating_df.at[row_index, 'Cost_Saved'] = 0.0 #can't save money on retain/inconclusive/etc
