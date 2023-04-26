@@ -95,7 +95,7 @@ class MetricsPresets(object):
                 i += 1
             # True or False if planned project was funded
             funded = list()
-            for v in funded_series.iteritems():
+            for v in funded_series.items():
                 if v[1] == 'YES':
                     funded.append(True)
                 elif v[1] == 'NO':

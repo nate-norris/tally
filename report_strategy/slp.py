@@ -98,7 +98,7 @@ class SLPDecisionStrategy(AbsReportStrategy):
 
             #pie chart data
             slp = df['SLP_Evaluation'].value_counts(dropna=False) #slp decisions breakdown at FY
-            for i, v in slp.iteritems(): #sum up slp decisions
+            for i, v in slp.items(): #sum up slp decisions
                 if not isinstance(i, float): #not NA
                     slp_dict[i] += int(v)
 
