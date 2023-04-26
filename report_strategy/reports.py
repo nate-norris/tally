@@ -19,7 +19,7 @@ class Report(object):
     FORMAT = 'individual'
     PRECISION = '{:.0f}'
     Y_LABEL = '# Reports'
-    TEST_TYPES_APPROVED = ['JST', 'IST', 'DM', 'FMI', 'SI', 'AAT', 'SAR', 'FS', 'IA', 'SSRA', 'CO']
+    TEST_TYPES_APPROVED = ['JST', 'IST', 'DM', 'FMI', 'SI', 'AAT', 'SAR', 'HS', 'IA', 'SSRA', 'CO']
     OVERWRITE_TEST = 'Ro/SLP'
 
     @staticmethod
