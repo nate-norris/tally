@@ -78,7 +78,7 @@ class MetricsMaster(object):
         self._reclass = pd.read_excel(self._path,sheet_name="Reclass")
 
         # prepare dataframes
-        cleanDataframes() 
+        cleanDataframes()
 
     @property
     def main(self):
