@@ -6,3 +6,6 @@ Reports/
 _packaged/
 _packaged_base/
 *__pycache__/
+_data/
+.gitignore
+.vs
