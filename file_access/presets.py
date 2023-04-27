@@ -1,7 +1,7 @@
-from os import path
-import report_strategy._utils as Utils
 import pandas as pd
 import numpy as np
+
+import report_strategy._utils as Utils
 
 class MetricsPresets(object):
     #################################################################
