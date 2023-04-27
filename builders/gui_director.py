@@ -95,8 +95,9 @@ class GuiDirector(object):
         ''' set title bar title and image '''
         self.root.title(GuiDirector.TITLE)#set title
         p = ut.resource_path('icon.png')
-        self.root.iconphoto(False, tk.PhotoImage(file=p))
-
+        self.root.iconphoto(True, tk.PhotoImage(file=p))
+        #TODO determine if pyinstaller packages app with icon on app
+        #self.root.iconbitmap(default=ut.resource_path('icon.ico'))
         TallyMenu(self.root)
 
     @staticmethod
