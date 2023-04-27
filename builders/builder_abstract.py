@@ -85,17 +85,6 @@ class AbsFrameBuilder(object):
             builders.append(builder)#add to list
         
         return tuple(builders) #return builders
-    
-    def update(self, additional=False):
-        ''' attempt to update root or other widgets
-        Param - additional (Widget) that can be updated
-        '''
-        self.root.update()
-        self.root.update_idletasks()
-
-        if additional:
-            additional.update()
-            additional.update_idletasks()
 
     def _getFrameDimensions(self, height, width, r_weights, c_weights, r, c, rs, cs):
         ''' calculates window frames added at rows and columns based off weighting and desktop

@@ -52,7 +52,6 @@ class GuiDirector(object):
         builder.frameLayout() # widget layout management
 
         self.builders[name] = builder
-        # builder.update() #update root after layout
 
     def loop(self):
         ''' calls tkinter root.mainloop method '''
