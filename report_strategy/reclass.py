@@ -53,6 +53,7 @@ class ReclassAllStrategy(AbsReportStrategy, Reclass):
     ###########################################################################
     
     def generate(self, id_, mm, mp, header, x_list):
+        
         colors = fh.getColorsList(4)
         category_keys = ['serviceable', 'unserviceable', 'inspection', 'maintenance']
         reclassTypes = fh.getXInitial(category_keys, x_list, initial=0) #initial plotting data
