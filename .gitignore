@@ -6,4 +6,4 @@ Reports/
 _packaged/
 *__pycache__/
 .gitignore
-settings.json
+.vscode/
