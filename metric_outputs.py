@@ -5,8 +5,6 @@ import matplotlib.pyplot as plt
 from openpyxl import load_workbook
 import xlsxwriter
 import pandas as pd
-import re
-
 
 class MetricOutputs(object):
     #################################################################
@@ -50,8 +48,6 @@ class MetricOutputs(object):
         '''
         self._savePDF(outputs['figs']) #append figures to pdf
         self._saveJPG(outputs['count'], outputs['figs'], outputs['headers'])
-        # self._saveDataHeaders(outputs['headers'], outputs['dfs'])
-        # self._saveDataFrames(outputs['dfs'], outputs['headers'])
         plt.close('all') #close plts currently open
 
         self.outputs['headers'] += outputs['headers']
@@ -160,26 +156,27 @@ class MetricOutputs(object):
 
             try:
                 # try to open an existing workbook
+                #   open pyxl load workbook
                 wb = load_workbook(filename=fileName)
-                writer = pd.ExcelWriter(fileName, engine='openpyxl')
-                writer.book = wb
+                writer = pd.ExcelWriter(fileName, engine='openpyxl', mode='a', if_sheet_exists='overlay')
+                writer.workbook = wb
 
                 # get the last row in the existing Excel sheet
                 # if it was not specified explicitly
-                if startrow is None and sheet_name in writer.book.sheetnames:
-                    startrow = writer.book[sheet_name].max_row
+                if startrow is None and sheet_name in writer.workbook.sheetnames:
+                    startrow = writer.workbook[sheet_name].max_rowwr
 
                 # truncate sheet
-                if truncate_sheet and sheet_name in writer.book.sheetnames:
+                if truncate_sheet and sheet_name in writer.workbook.sheetnames:
                     # index of [sheet_name] sheet
-                    idx = writer.book.sheetnames.index(sheet_name)
+                    idx = writer.workbook.sheetnames.index(sheet_name)
                     # remove [sheet_name]
-                    writer.book.remove(writer.book.worksheets[idx])
+                    writer.workbook.remove(writer.book.worksheets[idx])
                     # create an empty sheet [sheet_name] using old index
-                    writer.book.create_sheet(sheet_name, idx)
+                    writer.workbook.create_sheet(sheet_name, idx)
 
                 # copy existing sheets
-                writer.sheets = {ws.title:ws for ws in writer.book.worksheets}
+                writer.worksheets = {ws.title:ws for ws in writer.workbook.worksheets}
             except FileNotFoundError:
                 pass # file does not exist yet, we will create it
 
@@ -189,7 +186,8 @@ class MetricOutputs(object):
 
             # write out the new sheet
             df.to_excel(writer, sheet_name, startrow=startrow+1, **to_excel_kwargs)
-            writer.save() # save the workbook
+            writer.close()
+            wb.close()
 
 
         # each dataframe list in list
