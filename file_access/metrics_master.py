@@ -1,6 +1,5 @@
 
 import pandas as pd
-import report_strategy._utils as Utils
 
 class MetricsMaster(object):
     #################################################################
@@ -129,8 +128,11 @@ class MetricsMaster(object):
         executed_dict = dict()
 
         #NOTE implement if wanting to not get data at current fy
+        # import report_strategy._utils as Utils
         # fy_now = Utils.getCurrentFiscalYear() #current fiscal year for current FY line
+        #   replaces df_split of call below
         # df_split = self.getSplitFYMain(x_list, stop_fy=fy_now) #key is FY, value is dataframe of main,
+
         df_split = self.getSplitFYMain(x_list)
         for year, df in df_split.items():
             if year not in x_list: 
