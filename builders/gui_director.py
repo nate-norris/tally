@@ -64,8 +64,7 @@ class GuiDirector(object):
 
         for _, builder in self.builders.items():
             builder.cleanup()
-        
-        # self.root.destroy() #throws error command for "WM_DELETE_WINDOW" window manager protocol)
+            
         exit(0)
 
     def _windowSetup(self):
