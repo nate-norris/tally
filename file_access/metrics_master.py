@@ -100,20 +100,15 @@ class MetricsMaster(object):
     def reclass(self, var):
         self._reclass = var
 
-    def getSplitFYMain(self, x_list, stop_fy=None):
-        ''' access FY data up to a stopping point FY
-        used primarily for getting data by FY up to a point of execution and not beyond
-        Params:
+    def getSplitFYMain(self, x_list):
+        ''' access FY data dataframe within master
+        Args:
                 x_list: (list) of fy values
-                stop_fy: (str)
-                    current fy to stop adding after previously finished FY
             Returns:
-                (dict) split by FY 
+                (dict) FY key to dataframe value
         '''
         fySplitDict = dict()#holds split dataframe by year
         for fy in x_list:
-            if fy == stop_fy:
-                break
             fySplitDict[fy] = self._main[self._main['FY2_main'] == fy]
 
         return fySplitDict
@@ -125,14 +120,8 @@ class MetricsMaster(object):
         Returns:
             dictionary with planned dodics and test types for each FY
         '''
+
         executed_dict = dict()
-
-        #NOTE implement if wanting to not get data at current fy
-        # import report_strategy._utils as Utils
-        # fy_now = Utils.getCurrentFiscalYear() #current fiscal year for current FY line
-        #   replaces df_split of call below
-        # df_split = self.getSplitFYMain(x_list, stop_fy=fy_now) #key is FY, value is dataframe of main,
-
         df_split = self.getSplitFYMain(x_list)
         for year, df in df_split.items():
             if year not in x_list: 
