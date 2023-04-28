@@ -64,7 +64,8 @@ class AbsFrameBuilder(object):
         return frame
 
     def addInternalBuilder(self, root, builder_name_dict, height, width):
-        ''' implement when using internal builders within a builder ie notebooks
+        ''' NOTE implemented when using embedded builders
+        implement when using internal builders within a builder ie notebooks
         Param: 
             root - parent root for variable frame binding
             builder_name_dict - (Dict) name is key builder object is value
@@ -72,6 +73,7 @@ class AbsFrameBuilder(object):
             width - (int) pixels width
         Returns: builders (list) of all builder objects created
         '''
+        
         builders = list()
         for name, builder_obj in builder_name_dict.items():
 
@@ -87,7 +89,8 @@ class AbsFrameBuilder(object):
         return tuple(builders) #return builders
 
     def _getFrameDimensions(self, height, width, r_weights, c_weights, r, c, rs, cs):
-        ''' calculates window frames added at rows and columns based off weighting and desktop
+        ''' NOTE implemented when using embedded builders
+        calculates window frames added at rows and columns based off weighting and desktop
         Param:
             height - screen height
             width - screen width
@@ -96,6 +99,7 @@ class AbsFrameBuilder(object):
             rs - row spans for the individual builder frame
             cs - column sapn for the individual builder frame
         '''
+        
         #height calculation
         frame_height = 0
         add_count = 0
