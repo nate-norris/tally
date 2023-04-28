@@ -48,6 +48,7 @@ class MetricOutputs(object):
         '''
         self._savePDF(outputs['figs']) #append figures to pdf
         self._saveJPG(outputs['count'], outputs['figs'], outputs['headers'])
+        # plt.close(matplotlib.figure.Figure) for individual close
         plt.close('all') #close plts currently open
 
         self.outputs['headers'] += outputs['headers']
@@ -145,7 +146,6 @@ class MetricOutputs(object):
             # ignore [engine] parameter if it was passed
             if 'engine' in to_excel_kwargs:
                 to_excel_kwargs.pop('engine')
-
             
 
             # Python 2.x: define [FileNotFoundError] exception if it doesn't exist 
@@ -214,18 +214,3 @@ class MetricOutputs(object):
             name = name[:28]+'...' 
 
         return  name
-
-    def _deleteFigures(self, figures_list):
-        ''' delete all figures after reports are created. 
-        When not deleted Matplotlib shows the following error:
-            RuntimeWarning: More than 20 figures have been opened. Figures created through 
-            the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly 
-            closed and may consume too much memory.
-        Param:
-            figures_list - (list) of matplotlib.figure.Figure
-        '''
-        #TODO implement if showing figures one at a time, between new figure creations
-        # this can either close each figure or all
-        for figure in figures_list:
-            plt.close(figure)
-        # plt.close('all')
