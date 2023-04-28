@@ -33,7 +33,7 @@ class TallyMenu(object):
 		tools_menu = tk.Menu(self.root, tearoff=False)
 		tools_menu.add_command(label='Procurement Calculator', \
 			command=partial(ProcurementHelpModal, self.root))
-		tools_menu.add_command(label='Planned Assessments Analyzer' \
+		tools_menu.add_command(label='Planned Assessments Analyzer', \
 			 command=partial(PlannedErrorsModal, self.root))
 		menu.add_cascade(label='Tools', menu=tools_menu)
 
