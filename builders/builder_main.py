@@ -40,7 +40,8 @@ class MainBuilder(AbsFrameBuilder):
         self.frame.configure(bg=GuiColors.DARK_GREY)
 
     def frameLogic(self, logic):
-        pass
+        # not passing universal logic class to internal builders
+        raise NotImplementedError
 
     def frameWidgets(self) -> None:
         # NOTE fonts not created until after initializing abstract builder
@@ -173,7 +174,10 @@ class MainBuilder(AbsFrameBuilder):
         generate_button.pack(side=tk.RIGHT, anchor="s", padx=(0, 20))
 
     def _setMasterFile(self):
-        """overwrite metrics master path"""
+        """overwrite metrics master path 
+        if user makes no selection the previous selection is left unaffected
+        """
+        # string path to excel file
         master = askopenfilename(
             parent=self.root, title="Select the most recent metrics master file."
         )
