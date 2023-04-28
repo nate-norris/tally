@@ -7,3 +7,4 @@ _packaged/
 *__pycache__/
 .gitignore
 .vscode/
+.coverage
