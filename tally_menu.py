@@ -3,6 +3,7 @@ from functools import partial
 import tkinter as tk
 
 from modals.proc_help import ProcurementHelpModal
+from modals.planned_errors import PlannedErrorsModal
 
 class TallyMenu(object):
 	#########################################################################	
@@ -32,6 +33,8 @@ class TallyMenu(object):
 		tools_menu = tk.Menu(self.root, tearoff=False)
 		tools_menu.add_command(label='Procurement Calculator', \
 			command=partial(ProcurementHelpModal, self.root))
+		tools_menu.add_command(label='Planned Assessments Analyzer' \
+			 command=partial(PlannedErrorsModal, self.root))
 		menu.add_cascade(label='Tools', menu=tools_menu)
 
 		# return completed tk.Menu
