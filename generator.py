@@ -1,5 +1,3 @@
-# import threading as worker
-
 import tkinter as tk
 from tkinter import ttk as ttk
 
@@ -191,56 +189,6 @@ class ReportGenerator(object):
             tk.messagebox.showerror(title="Error", message=message, parent=self.root)
             self.hide()
             return
-
-    # def _updateLabel(self):
-    #     ''' recursive method to update number of periods displayed
-    #     after status label '''
-    #     self.top.after(500, self._updateLabel)
-    #     orig = self.status.get() #current label value
-
-    #     # dots are how many in split aside from base text
-    #     dot_count = len(orig.split('.'))-1
-    #     if dot_count == 4: #reset periods
-    #         dot_count = 0
-    #     else:
-    #         dot_count += 1 #increment periods
-
-    #     # update label string
-    #     new_val = orig.replace('.', '')+'.'*dot_count
-    #     self.status.set(new_val)
-    #     self.top.update()
-    #     self.top.update_idletasks()
-
-    # def _cancelRootJob(self, job_id):
-    #     ''' cancels root method jobs by last id call 
-    #     takes job_id in order to remain flexible
-    #     only overwrites job id if exists
-    #     Param:
-    #         job_id - root.after id
-    #     Returns:
-    #         cancelled job id (None)
-    #     '''
-    #     if job_id: #not None
-    #         try:
-    #             self.top.after_cancel(job_id)#cancel next job
-    #         except IndexError:
-    #             pass #not last method id called
-    #         job_id = None
-    #     return job_id
-
-    #____def runThread(self, *args):
-    # ''' '''
-    # #dont release until task complete
-    # with worker.Lock():
-    #     print('\ncalled')
-
-    #     print(args[0])
-    #     orig = args[0].get() #current label value
-    #     print(orig)
-
-    #     self.thread_dots = worker.Timer(0.5, self.runThread, args=(self.status,), daemon=True)
-    #     self.thread_dots.start()
-    #     print('finished it out')  
 
 
 
