@@ -71,8 +71,8 @@ class MetricsPresets(object):
         '''
         def getTestDodicFundedReportingLists(dodic_coverage_df, column_id):
             ''' get separate lists for 5 year outlook series at provided column index
-            this is mean to be applied to a single series at index
-            Params:
+            this is meant to be applied to a single series at index
+            Args:
                 dodic_coverage_df - (pandas.DataFrame) of five year plan
                 column_id = (int)
             Returns: (tuple) of (list) including ...
@@ -155,17 +155,3 @@ class MetricsPresets(object):
             (list)
         '''
         return self._dodics_required['DODIC'].tolist()
-    
-    def getPlannedObservationsByFy(self, x_list):
-        ''' Returns user specified report planned count for each fy that is provided in x_list
-            Param: 
-                x_list - list of FYs
-            Returns:
-                dict of FY to planned reports
-        '''
-        #TODO not implemented update
-        obs = dict()
-        for _, v in self._fy_funding.iterrows():
-            if v['FY'] in x_list:
-                obs[v['FY']] = v['Observations']
-        return obs
