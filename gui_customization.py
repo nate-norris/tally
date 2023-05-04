@@ -36,7 +36,7 @@ class GuiFonts(object):
     def __init__(self, root):
         self._root = root #fonts cannot be created without tkinter root
 
-        self.FONTXB = tkFont.tkFont(family='Helvetica',size=30, weight='bold')
+        self.FONTXB = tkFont.Font(family='Helvetica',size=30, weight='bold')
         self.FONT14B = tkFont.Font(family='Helvetica',size=14, weight='bold')
         self.FONT14 = tkFont.Font(family='Helvetica',size=14)
         self.FONT13 = tkFont.Font(family='Helvetica',size=13)
