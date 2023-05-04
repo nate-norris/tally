@@ -9,6 +9,7 @@ class GuiColors(object):
     # commonly used GUI colors
     ######################################################
     AMBER = '#ffbf00'
+    ORANGE = '#d97b34'
     WHITE = '#fbfbf8' #off white
     BLACK = '#1b1e23'
 
@@ -25,6 +26,7 @@ class GuiColors(object):
     DARK_RED = '#ae1b06'
     
     GREEN = '#bce5c6'
+    MATRIX_GREEN = '#2d752f'
 
 class GuiFonts(object):
 	#############################################################################
