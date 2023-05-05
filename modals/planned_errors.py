@@ -246,9 +246,9 @@ class PlannedErrorsModal(object):
 			self._m_val.set(os.path.basename(self._master_path))
 			
 			# fy_range_selection will always be provided correctly
-			mp = MetricsPresets(self._master_path)
-			self._assessmentsRange = mp.getTestsAndDodicsByFY(self._fy_range_selection)
-			self._assessmentsConsecutive = mp.getTestsAndDodicsByFY(self._fy_consec_selection)
+			self._mp = MetricsPresets(self._master_path)
+			self._assessmentsRange = self._mp.getTestsAndDodicsByFY(self._fy_range_selection)
+			self._assessmentsConsecutive = self._mp.getTestsAndDodicsByFY(self._fy_consec_selection)
 			
 			# allow for function calculation
 			self._r_button.config(state=tk.NORMAL)
@@ -274,13 +274,16 @@ class PlannedErrorsModal(object):
 			return
 		else:
 			self._error_consec_var.set('')
-			
+
 		self._fy_consec_selection = list()
 		for fy in range(up_to, base+1):
 			self._fy_consec_selection.append('FY'+str(fy))
 		# display new selections to user
 		self._consec_var.set(self._fy_consec_selection[len(self._fy_consec_selection)-1]+\
 			' - '+self._fy_consec_selection[0])
+		# update dict from presets
+		self._assessmentsConsecutive = self._mp.getTestsAndDodicsByFY(self._fy_consec_selection)
+			
 		
 	def _confirmFYsRange(self):
 		'''set the fiscal year range for checking
@@ -302,6 +305,8 @@ class PlannedErrorsModal(object):
 			self._fy_range_selection.append('FY'+str(fy))
 		# display new selections to user
 		self._range_var.set(self._fy_range_selection[0]+' - '+self._fy_range_selection[len(self._fy_range_selection)-1])
+		# update dict from metrics presets
+		self._assessmentsRange = self._mp.getTestsAndDodicsByFY(self._fy_range_selection)
 
 	def _displayPossibleRepeatsByReportingFY(self):
 		''' 
@@ -317,7 +322,7 @@ class PlannedErrorsModal(object):
 		'''
 		
 		# go from last FY range to first to limit cross findings by reporting FY
-		fys = self._fy_range_selection
+		fys = copy.deepcopy(self._fy_range_selection)
 		fys.reverse() #reverse in place
 	
 		# create reporting dict
@@ -402,8 +407,9 @@ class PlannedErrorsModal(object):
 		Args:
 			None
 		'''
-		base_fy = self._fy_consec_selection[len(self._fy_consec_selection)-1]
-		fy_checks = self._fy_consec_selection
+		
+		fy_checks = copy.deepcopy(self._fy_consec_selection)
+		base_fy = fy_checks[len(fy_checks)-1]
 		fy_checks.reverse()
 		
 		# create a dict of lists containing fy: list of assessment keys
