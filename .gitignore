@@ -3,8 +3,6 @@
 *.pyc
 
 Reports/
-**_packaged/
-*/Tally.exe
 *__pycache__/
 .gitignore
 .vscode/
