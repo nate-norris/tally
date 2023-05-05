@@ -3,7 +3,6 @@
 *.pyc
 
 Reports/
-_packaged/**
 *__pycache__/
 .gitignore
 .vscode/
