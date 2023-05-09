@@ -13,7 +13,7 @@ from tally_reports import TallyReports
 # report creation
 from metric_outputs import MetricOutputs
 # window
-from gui_customization import GuiColors
+from builders.gui_customization import GuiColors
 
 class ReportGenerator(object):
     #############################################################################

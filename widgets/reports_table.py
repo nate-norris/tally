@@ -3,7 +3,7 @@ from tkinter import ttk as ttk
 from functools import partial
 
 from widgets.py_table_scroller import PyTableScroller
-from gui_customization import GuiColors
+from builders.gui_customization import GuiColors
 from tally_reports import TallyReports
 import report_strategy._utils as Utils
 

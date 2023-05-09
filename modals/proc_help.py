@@ -10,7 +10,7 @@ import re
 import pandas as pd
 import numpy as np
 
-from gui_customization import GuiColors, GuiFonts
+from builders.gui_customization import GuiColors, GuiFonts
 from file_access.current_file import CurrentFile
 
 class ProcurementHelpModal(object):

@@ -2,7 +2,7 @@ import abc
 from tkinter import ttk as ttk
 import tkinter as tk
 
-from gui_customization import GuiFonts
+from builders.gui_customization import GuiFonts
 
 class AbsFrameBuilder(object):
     ######################################################

@@ -6,7 +6,7 @@ import tkinter as tk
 from tkinter import ttk as ttk
 import pandas as pd
 
-from gui_customization import GuiColors, GuiFonts
+from builders.gui_customization import GuiColors, GuiFonts
 from file_access.presets import MetricsPresets
 import report_strategy._utils as ReportUtils
 from widgets.py_logger import PyLogger

@@ -7,7 +7,7 @@ from PIL import ImageTk as PILImageTk
 
 from builders.builder_abstract import AbsFrameBuilder
 from widgets.reports_table import ReportsTableScroller
-from gui_customization import GuiColors
+from builders.gui_customization import GuiColors
 from generator import ReportGenerator
 
 from file_access.current_file import CurrentFile
