@@ -100,7 +100,6 @@ class TallyExecutable(object):
 		ex3 = wd+'\\.vscode\\*'
 		ex4 = wd+'\\Reports\\*'
 		ex5 = wd+'\\__create_tally__.py'
-		ex6 = wd+'\\__run_tally__.py'
 		ex7 = wd+'\\.coverage'
 		ex8 = wd+'\\.gitignore'
 		ex9 = wd+'\\icon.png'
@@ -124,7 +123,6 @@ class TallyExecutable(object):
 			'--exclude-module=%s' % ex3,
 			'--exclude-module=%s' % ex4,
 			'--exclude-module=%s' % ex5,
-			'--exclude-module=%s' % ex6,
 			'--exclude-module=%s' % ex7,
 			'--exclude-module=%s' % ex8,
 			'--exclude-module=%s' % ex9,
@@ -138,7 +136,7 @@ class TallyExecutable(object):
 	def _getArgsSubprocess(self):
 		wd = os.getcwd()
 		package_name = 'Tally' #application name
-		scriptname = '__run_tally__.py' # source of project execution __name__ == '__main__'
+		scriptname = wd+'\\_packaged\\'+'__run_tally__.py' # source of project execution __name__ == '__main__'
 		icon_dir = wd+'\\_packaged\\icon.ico'     #
 		png_dir = wd+'\\_packaged\\icon.png'
 
