@@ -1,3 +1,8 @@
+import tkinter as tk
+from tkinter import ttk as ttk
+
+from gui_customization import GuiColors
+
 class PyLogger(object):
 	#############################################################################
 	# widget to outputs of assessment logs			                            #
