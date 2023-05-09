@@ -7,8 +7,8 @@ class CurrentFile(object):
 	# input and outputs in need directory path                      #
 	#################################################################
 
-	def __init__(self):
-		path = os.getcwd()
+	def __init__(self, alt_path=None):
+		path = alt_path if alt_path != None else os.getcwd()
 		self.path = path if os.path.exists(path) else None
 
 	def deleteExistingPath(self, path):
