@@ -137,7 +137,8 @@ class ReportGenerator(object):
 
         # verify no issues running Tally
         try:
- 
+            self.p_val.set(0)
+            self.status.set('Creating your reports...') # update user
             self.top.update_idletasks()
 
             #master/presets dataframes, id to strategies dict
@@ -150,20 +151,15 @@ class ReportGenerator(object):
                 #self.destroy()
                 self.hide() #hide the modal for next selection
                 return
-                
             metric_outputs = MetricOutputs(CurrentFile(alt_path=savepath)) #handle pdf/jpegs/other reports
             
             self.p_val.set(20)
-            self.status.set('Generating cost comparison...') # update user
             self.top.update_idletasks()
 
             # create cost comparison in excel file
             outs = costComparison(master, presets)
             metric_outputs.produceMetricOutputs(outs) #cost comparison metric
             self.p_val.set(25)
-            self.top.update_idletasks()
-
-            self.status.set('Creating your reports...')
             self.top.update_idletasks()
 
             # create rest of plots
