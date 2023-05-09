@@ -6,7 +6,7 @@ from PIL import Image as PILImage
 from PIL import ImageTk as PILImageTk
 
 from builders.builder_abstract import AbsFrameBuilder
-from reports_table import ReportsTableScroller
+from widgets.reports_table import ReportsTableScroller
 from gui_customization import GuiColors
 from generator import ReportGenerator
 

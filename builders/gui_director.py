@@ -2,7 +2,7 @@ import tkinter as tk #row col and window setup
 from ttkthemes import ThemedTk
 
 from file_access.current_file import CurrentFile
-from tally_menu import TallyMenu
+from widgets.tally_menu import TallyMenu
 
 class GuiDirector(object):
     ######################################################
