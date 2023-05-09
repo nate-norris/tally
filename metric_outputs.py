@@ -21,7 +21,7 @@ class MetricOutputs(object):
             current_file - current working directory in Tally
         '''
         self.cf = current_file
-        self.path = current_file.path+'\\Reports\\'+Utils.getCurrentDate()+' '+\
+        self.path = current_file.path+'\\TallyReports\\'+Utils.getCurrentDate()+' '+\
             Utils.convertColonPrintable(Utils.getCurrentTime())+'\\'
         self.cf.makeDirectory(self.path) #current day directory
 
