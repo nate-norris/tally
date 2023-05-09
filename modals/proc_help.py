@@ -11,7 +11,7 @@ import pandas as pd
 import numpy as np
 
 from gui_customization import GuiColors, GuiFonts
-import utils
+from file_access.current_file import CurrentFile
 
 class ProcurementHelpModal(object):
 	#############################################################################
@@ -1063,7 +1063,7 @@ class ProcurementHelpModal(object):
 		self.serviceable_0t.set(serviceable_ot['Qty'].sum())
 		self.saved_0t.set('{:.2f}'.format(serviceable_ot['Cost_Saved'].sum()))
 		
-		with pd.ExcelWriter(os.path.join(utils.desktop_path(), 'procurement_output.xlsx'), engine='openpyxl', mode='w') as writer:
+		with pd.ExcelWriter(os.path.join(CurrentFile.desktop_path(), 'procurement_output.xlsx'), engine='openpyxl', mode='w') as writer:
 			self.calculating_df.to_excel(writer)
 		
 
