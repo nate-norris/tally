@@ -1,12 +1,12 @@
 import tkinter as tk
 from tkinter import ttk as ttk
+from tkinter.filedialog import askdirectory
 
 # report
 from file_access.metrics_master import MetricsMaster
 from file_access.presets import MetricsPresets
 from file_access.current_file import CurrentFile
 # generating reports
-import report_strategy._utils as Utils
 from report_strategy._graph import Graph
 from report_strategy.cost import CostComparisonStrategy
 from tally_reports import TallyReports
@@ -142,8 +142,19 @@ class ReportGenerator(object):
 
             #master/presets dataframes, id to strategies dict
             master, presets, id_strategies = setup(master_path, report_data)
-            metric_outputs = MetricOutputs(CurrentFile()) #handle pdf/jpegs/other reports
+            # display pop up to ask for file save location
+            #   default save will be user dekstop
+            #   clicking cancel will return empty string and this process is aborted
+            savepath = askdirectory(parent=self.top, title='Save metric outputs to?', mustexist=True, initialdir=CurrentFile.desktop_path())
+            if savepath == '': # abort generating outputs
+                #self.destroy()
+                self.hide() #hide the modal for next selection
+                return
+                
+            metric_outputs = MetricOutputs(CurrentFile(alt_path=savepath)) #handle pdf/jpegs/other reports
+            
             self.p_val.set(20)
+            self.status.set('Generating cost comparison...') # update user
             self.top.update_idletasks()
 
             # create cost comparison in excel file
@@ -157,6 +168,7 @@ class ReportGenerator(object):
 
             # create rest of plots
             #   handled individually to allow for multiple FY selections
+            #   70 percent left in load bar so divide by number of reports to output
             percentage_increase = int(70/len(report_data))
             count = 25
             for i, d in enumerate(report_data):
