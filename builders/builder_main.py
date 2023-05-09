@@ -10,7 +10,7 @@ from reports_table import ReportsTableScroller
 from gui_customization import GuiColors
 from generator import ReportGenerator
 
-import utils as ut
+from file_access.current_file import CurrentFile
 
 
 class MainBuilder(AbsFrameBuilder):
@@ -90,7 +90,7 @@ class MainBuilder(AbsFrameBuilder):
             relief="ridge",
         )
         canvas.pack()
-        pil = PILImage.open(ut.resource_path("icon.png"))
+        pil = PILImage.open(CurrentFile.resource_path("icon.png"))
         pil = pil.resize((tally_height, tally_height))  # 70, 70
         self.img = PILImageTk.PhotoImage(pil)
         canvas.create_image(
