@@ -579,9 +579,8 @@ class ProcurementHelpModal(object):
 				title='Select metrics master.', multiple=True)[0]
 			# raises value error if improper excel file
 			self.master_df = pd.DataFrame(columns=ProcurementHelpModal.COLUMNS_MAIN)
-			MAIN_COLUMNS = ["FY_main","ID_main","DODIC(s)","Description","Test_Plan_Published", \
-				"Type","Phase","Test_Planned_FY","Test_Planned_Qtr","Test_Conducted_FY", \
-				"Test_Conducted_Qtr","Due","Published/Executed","Officer","Lead"]
+			MAIN_COLUMNS = ["FY_main","ID_main","DODIC(s)","Description", \
+				"Type","Phase","Due","Published/Executed"]
 			INDV_COLUMNS = ["FY_indv","ID_indv","DODIC","Strata","Component", \
 				"Serialized","Cost_indv","Serviceable_Assets","Total_Assets","Ro","Ro_Placement","SLP_Initial",\
 				"SLP_Evaluation","SLP_Saved","Planned_0T_Samples","Tested_Samples","Sufficient_Samples"]
