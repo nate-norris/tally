@@ -1,7 +1,7 @@
 """
 Collection of excel sheet layout constants used for metrics calculations.
 Use of Enum for immutable sheet and column values.
-See TODO for extending for use of handling sheet data.
+See file_access.excel_df for handling of the files
 
 Created on 16 Jan 2024
 
