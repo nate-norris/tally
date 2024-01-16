@@ -29,7 +29,7 @@ class MetricsPresets(object):
         self._dodics_required = pd.DataFrame(columns=MetricsPresets.DODICS_REQUIRED)
 
         # read in data
-        self._fy_funding = pd.read_excel(self._path, sheet_name="FY_Funding")
+        self._fy_funding = pd.read_excel(self._path, sheet_name="Year_Breakout")
         self._costs = pd.read_excel(self._path, sheet_name="DODIC_Costs")
         self._dodics_required = pd.read_excel(self._path, sheet_name="DODICs_required")
     
