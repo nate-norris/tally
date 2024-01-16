@@ -71,8 +71,8 @@ class MetricsMaster(object):
         self._reclass = pd.DataFrame(columns=MetricsMaster.RECLASS_COLUMNS)
 
         #load reports
-        self._main = pd.read_excel(self._path,sheet_name="Main")
-        self._indv = pd.read_excel(self._path,sheet_name="Individual")
+        self._main = pd.read_excel(self._path,sheet_name="Report")
+        self._indv = pd.read_excel(self._path,sheet_name="Evaluation")
         self._reclass = pd.read_excel(self._path,sheet_name="Reclass")
 
         # prepare dataframes

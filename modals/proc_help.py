@@ -588,8 +588,8 @@ class ProcurementHelpModal(object):
 			main = pd.DataFrame(columns=MAIN_COLUMNS)
 			indv = pd.DataFrame(columns=INDV_COLUMNS)
 
-			main = pd.read_excel(self._master_path,sheet_name="Main")
-			indv = pd.read_excel(self._master_path,sheet_name="Individual")
+			main = pd.read_excel(self._master_path,sheet_name="Report")
+			indv = pd.read_excel(self._master_path,sheet_name="Evaluation")
 			indv = indv[(indv['ID_indv'] != "AAAAAA") & (indv['ID_indv'] != "ZZZZZZ")]
 
 				# display excel file used
