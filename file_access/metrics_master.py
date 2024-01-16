@@ -7,7 +7,7 @@ class MetricsMaster(object):
     # all data stored in pd.Dataframes                              #
     #################################################################
 
-    MAIN_COLUMNS = ["FY_main","ID_main","DODIC(s)","Description", \
+    MAIN_COLUMNS = ["FY_main","ID_report","DODIC(s)","Description", \
             "Type","Phase", ,"Due","Published/Executed"]
     INDV_COLUMNS = ["FY_indv","ID_indv","DODIC","Strata","Component", \
             "Serialized","Cost_indv","Serviceable_Assets","Total_Assets","Ro","Ro_Placement","SLP_Initial",\
@@ -23,8 +23,8 @@ class MetricsMaster(object):
             '''removes not needed rows and adds FY column '''
   
             #remove first and last not needed rows and empty rows (identify by FY nan)
-            self._main = self._main[(self._main['ID_main'] != MetricsMaster.FIRST_ID) & \
-                (self._main['ID_main'] != MetricsMaster.LAST_ID) & \
+            self._main = self._main[(self._main['ID_report'] != MetricsMaster.FIRST_ID) & \
+                (self._main['ID_report'] != MetricsMaster.LAST_ID) & \
                 (self._main['FY_main'].notna())]
             self._indv = self._indv[(self._indv['ID_indv'] != MetricsMaster.FIRST_ID) & \
                 (self._indv['ID_indv'] != MetricsMaster.LAST_ID) & \
@@ -59,7 +59,7 @@ class MetricsMaster(object):
             # reclass added FYXX
             fyr = list()
             for _, v in self._reclass.iterrows():
-                dfProject = self._main.loc[self._main['ID_main']==v['ID_rcl']] #identify row for project to grab FY
+                dfProject = self._main.loc[self._main['ID_report']==v['ID_rcl']] #identify row for project to grab FY
                 fyr.append(dfProject['FY2_main'].to_numpy()[0])
             self._reclass['FY2_rcl'] = fyr
 
@@ -130,7 +130,7 @@ class MetricsMaster(object):
             types = list()
             dodics = list()
             for _, v in df.iterrows():
-                project = v['ID_main']
+                project = v['ID_report']
                 types.append(v['Type'])
                 L_dodics_main = [x.strip() for x in v['DODIC(s)'].split(',')] #dodics in main for project
                 L_dodics_indv =  list(self.indv[self.indv['ID_indv'] == project]['DODIC'].values) #dodics in indv for project
