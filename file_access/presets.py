@@ -11,7 +11,10 @@ class MetricsPresets(object):
     #################################################################
     
 
+	# gui table columns
     REPORT_PRESET_COLUMNS = ["ID", "Report_Title", "Report_Description", "Start_FY", "End_FY", "Include"]
+    
+	# metric outputs and sheets
     FY_PRESET_COLUMNS = ["FY", "Observations", "Funding"]
     FY_COST_COLUMNS = ["DODIC", "Cost"]
     DODICS_REQUIRED = ['DODIC',]
@@ -31,7 +34,7 @@ class MetricsPresets(object):
         # read in data
         self._fy_funding = pd.read_excel(self._path, sheet_name="Year_Breakout")
         self._costs = pd.read_excel(self._path, sheet_name="DODIC_Costs")
-        self._dodics_required = pd.read_excel(self._path, sheet_name="DODICs_required")
+        self._dodics_required = pd.read_excel(self._path, sheet_name="DODICs_Required")
     
     @property
     def costs(self):
