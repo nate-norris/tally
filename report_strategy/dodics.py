@@ -113,7 +113,7 @@ class NumDodicsEvaluatedRepeatedStrategy(AbsReportStrategy, Dodic):
             dodics_eval[year] = list()
             dodics_repeat[year] = list()
             for _, v in df.iterrows():
-                project = v['ID_main']
+                project = v['ID_report']
                 L_dodics_main = [x.strip() for x in v['DODIC(s)'].split(',')] #dodics in main for project
                 L_dodics_indv =  list(mm.indv[mm.indv['ID_indv'] == project]['DODIC'].values) #dodics in indv for project
                 L_dodics_rcl = list(mm.reclass[mm.reclass['ID_rcl'] == project]['DODIC_rcl'].values) #dodics in reclass for project

@@ -171,7 +171,7 @@ class Report(object):
                 ex['Reported_FY'].append(fy)
                 ex['Test_Type'].append(v['Type'])
                 ex['DODIC(s)'].append(v['DODIC(s)'])
-                ex['Report_ID'].append(v['ID_main'])
+                ex['Report_ID'].append(v['ID_report'])
 
         ex_df = pd.DataFrame(ex, columns=ex.keys())
         ex_df = ex_df.sort_values(by=['Reported_FY', 'Test_Type'])

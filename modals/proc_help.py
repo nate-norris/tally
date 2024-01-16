@@ -579,7 +579,7 @@ class ProcurementHelpModal(object):
 				title='Select metrics master.', multiple=True)[0]
 			# raises value error if improper excel file
 			self.master_df = pd.DataFrame(columns=ProcurementHelpModal.COLUMNS_MAIN)
-			MAIN_COLUMNS = ["FY_main","ID_main","DODIC(s)","Description", \
+			MAIN_COLUMNS = ["FY_main","ID_report","DODIC(s)","Description", \
 				"Type","Phase","Due","Published/Executed"]
 			INDV_COLUMNS = ["FY_indv","ID_indv","DODIC","Strata","Component", \
 				"Serialized","Cost_indv","Serviceable_Assets","Total_Assets","Ro","Ro_Placement","SLP_Initial",\
@@ -619,7 +619,7 @@ class ProcurementHelpModal(object):
 					else:
 						s = None
 					# publish date for id retrieved from main dataframe
-					_dtime = main[main['ID_main'] == _id].iloc[0]['Published/Executed']
+					_dtime = main[main['ID_report'] == _id].iloc[0]['Published/Executed']
 
 					cost = row_series['Cost_indv']
 
