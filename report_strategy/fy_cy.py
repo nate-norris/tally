@@ -22,7 +22,12 @@ class FYCY(IntEnum):
 	CURRENT_YEAR: int = datetime.today().year # dynamic current year
 	
 	@classmethod
-	def toList(cls):
+	def labelList(cls) -> list:
+		""" get fy and cy label list
+
+		:return: labels of FY and CY from start point to current year
+		:rtype: list
+		"""
 		l = list()
 		for i in range(cls.START_YEAR, cls.CURRENT_YEAR+1):
 			if i < cls.COMBINED:
