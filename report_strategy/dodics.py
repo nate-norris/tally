@@ -8,6 +8,7 @@ import matplotlib.ticker as ticker
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
 import report_strategy._utils as Utils
+from report_strategy.fy_cy import FYCYLabels
 
 ######### DODIC METRICS #######################################################
 # The following report strategies generate reports for dodic coverage         #
@@ -23,18 +24,6 @@ class Dodic(object):
     PRECISION_0 = '{:.0f}'
     PRECISION_2 = '{:.2f}'
     Y_LABEL = 'DODICs Evaluated'
-
-    @staticmethod
-    def getOnlyPriorFYRange(fy_list):
-        ''' get only list of FYs not including current and future FYs
-        Param:
-            fy_list - (list of all FY ranges)
-        Returns:
-            (list) modified to only include prior FYs
-        '''
-        fy_now_int = Utils.getCurrentFiscalYear()[2:4] # remove FY from FYXX
-        fy_list_adjusted = [x for x in fy_list if x[2:4] < fy_now_int] #only previous FYs
-        return fy_list_adjusted
     
     @staticmethod
     def getDodicsListByFY(fy_list, handler):
@@ -184,7 +173,7 @@ class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
         p_color = colors[2:3] #planned color
         e_colors = colors[0:2] #evaluated and additional dodidcs 
         # fiscal years
-        x_list_adjusted = Dodic.getOnlyPriorFYRange(x_list)
+        x_list_adjusted = FYCYLabels.upToCurrentYearLabels()
 
         #dicts - key: FY, value: list of dodics of planned and executed
         planned_dodics_by_fy = Dodic.getDodicsList5YearByFY(x_list, mp)
@@ -478,7 +467,7 @@ class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
         table_dict = mergeTableDicts(planned_dict, evaluated_dict)
         fh.addTable(table_dict, list(table_dict.keys()), x_list, colors, Dodic.FORMAT_PERC, precision=Dodic.PRECISION_2) #table creation
 
-        ax.axvline(len(Dodic.getOnlyPriorFYRange(x_list))-1+width+.1, ls='--', color='r') # draw FY divider
+        ax.axvline(len(FYCYLabels.upToCurrentYearLabels())-1+width+.1, ls='--', color='r') # draw FY divider
         ax.set_ylabel(Dodic.Y_LABEL)
         ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         # plt.xticks(ind_x, x_list) NOT NEEDED
@@ -575,7 +564,7 @@ class DodicsPercentageRequiredStrategy(AbsReportStrategy, Dodic):
         plt.plot(x_list, list(evaluated_dict['totals'].values()), color='black', marker='o', linestyle='dashed', \
             linewidth=0.8, markersize=5, label='Percentage')
 
-        ax.axvline(len(Dodic.getOnlyPriorFYRange(x_list))-1+width+.1, ls='--', color='r') # draw FY divider
+        ax.axvline(len(FYCYLabels.upToCurrentYearLabels())-1+width+.1, ls='--', color='r') # draw FY divider
         ax.set_ylabel(Dodic.Y_LABEL)
         # ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.set_ylim(ymin=0, ymax=int(100*.05+100))
