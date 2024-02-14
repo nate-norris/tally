@@ -9,20 +9,38 @@ Created on 13 Feb 2024
 :author: norris14597mil
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
-TODO confirm if wanting FY2023 or FY23, possibly subclass and return shortened version
 """
+from __future__ import annotations
 from enum import IntEnum
 from datetime import datetime
+from functools import wraps
 
 class FYCYLabels(IntEnum):
+
 	START_YEAR: int = 2014 # current report start
 	# the year that both fiscal year and calendar year reports were combined
 	#	everything after this year is calculated as CY
 	#	everything before this year is calculated as FY
 	COMBINED: int = 2023 # year that fiscal year and cy were combined then
 	CURRENT_YEAR: int = datetime.today().year # dynamic current year
+
+	def shortlabel(self, func: function) -> list:
+		""" WRAPPER function
+		returns shortened FY/CY label
+		ex: FY2014 -> FY14
+
+		:param func: function to wrap as decorator
+		:type func: function
+		:return: same list with shortened labels
+		:rtype: list
+		"""
+		@wraps(func)
+		def removeFullYear(*args, **kwargs):
+			return [x.replace(x[-4:-2],'', 1) for x in func(*args, **kwargs)]
+		return removeFullYear
 	
 	@classmethod
+	@shortlabel
 	def labelList(cls) -> list:
 		""" get fy and cy label list
 
@@ -40,6 +58,7 @@ class FYCYLabels(IntEnum):
 		return l
 	
 	@classmethod
+	@shortlabel
 	def upToCurrentYearLabels(cls) -> list:
 		"""get labels up to current year
 
