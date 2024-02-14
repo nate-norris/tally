@@ -24,7 +24,7 @@ class FYCYLabels(IntEnum):
 	COMBINED: int = 2023 # year that fiscal year and cy were combined then
 	CURRENT_YEAR: int = datetime.today().year # dynamic current year
 
-	def shortlabel(self, func: function) -> list:
+	def shortlabel(func: function) -> list:
 		""" WRAPPER function
 		returns shortened FY/CY label
 		ex: FY2014 -> FY14
@@ -67,3 +67,5 @@ class FYCYLabels(IntEnum):
 		:rtype: list
 		"""
 		return [x for x in cls.labelList() if int(x[-4:]) < cls.CURRENT_YEAR]
+	
+print(FYCYLabels.labelList())
