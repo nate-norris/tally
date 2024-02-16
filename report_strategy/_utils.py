@@ -57,19 +57,6 @@ def addThousandSeparators(number):
     Returns: string with comma separators '''
     return ("{:,}".format(number))
 
-def getCurrentFiscalYear():
-    ''' get current fiscal year
-    Returns: (str) of fiscal year
-        FY starts on Oct 1st
-    '''
-    date = datetime.today()
-    year = date.year
-    if date.month > 9: #fiscal year starts Oct 1
-        year +=1 #increment fiscal year
-    
-    fiscal = "FY" + str(year % 100)
-    return fiscal
-
 def getCurrentDate():
     ''' get current time Year-Month-Day formatted
     Returns - string of current date
