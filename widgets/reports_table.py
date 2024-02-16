@@ -3,9 +3,8 @@ from tkinter import ttk as ttk
 from functools import partial
 
 from widgets.py_table_scroller import PyTableScroller
-from builders.gui_customization import GuiColors
 from tally_reports import TallyReports
-import report_strategy._utils as Utils
+from report_strategy.fy_cy import FYCYLabels
 
 class ReportsTableScroller(PyTableScroller):
 	#############################################################################
@@ -25,11 +24,8 @@ class ReportsTableScroller(PyTableScroller):
 		super().__init__(frame, width, height, columns, weightings, widgets)
 		self.selections = dict() # selections for reports
 
-		self.standard_fy = list()
-		start = 14 #beginning FY
-		end = int(Utils.getCurrentFiscalYear()[2:4]) #year after 'FY'
-		for i in range(start, end+1+4): #include current year and another four for 5 year plan
-			self.standard_fy.append('FY'+str(i))
+		# start year up to five year plan in future
+		self.standard_fy = FYCYLabels.allLabels()
 
 	def populate(self):
 		''' populate table with title, description, and fy ranges presets '''
