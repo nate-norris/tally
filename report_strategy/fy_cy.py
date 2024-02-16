@@ -68,4 +68,13 @@ class FYCYLabels(IntEnum):
 		"""
 		return [x for x in cls.labelList() if int(x[-4:]) < cls.CURRENT_YEAR]
 	
-print(FYCYLabels.labelList())
+	@classmethod
+	def currentYearLabel(cls) -> str:
+		""" get short label for current year string
+
+		:return: FY/CY + shorthand year
+		:rtype: str
+		"""
+		label = [x for x in cls.labelList.__wrapped__(cls) 
+		  if int(x[-4:])==cls.CURRENT_YEAR][0]
+		return label.replace(label[-4:-2], '', 1)
