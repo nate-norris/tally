@@ -2,7 +2,8 @@
 Access point for logic related to fiscal year (FY) and calendar year (CY)
 	calculations.
 Reports are organized by FY/CY and this class provides selection options
-	of FY/CY labels.
+	of FY/CY labels. Labels are provided using shorthand date and not full
+	date notation.
 
 Created on 13 Feb 2024
 
@@ -17,12 +18,16 @@ from functools import wraps
 
 class FYCYLabels(IntEnum):
 
-	START_YEAR: int = 2014 # current report start
+	# current report start
+	#	not pulled from master since on program start would have to select
+	#	each time.
+	START_YEAR: int = 2014
 	# the year that both fiscal year and calendar year reports were combined
 	#	everything after this year is calculated as CY
 	#	everything before this year is calculated as FY
 	COMBINED: int = 2023 # year that fiscal year and cy were combined then
 	CURRENT_YEAR: int = datetime.today().year # dynamic current year
+	FIVE_YEAR_ADD: int = 4
 
 	def shortlabel(func: function) -> list:
 		""" WRAPPER function
@@ -41,14 +46,15 @@ class FYCYLabels(IntEnum):
 	
 	@classmethod
 	@shortlabel
-	def labelList(cls) -> list:
-		""" get fy and cy label list
+	def allLabels(cls) -> list:
+		""" get fy and cy label list from start up to 
+		current year + 4 years (for 5 year plans and early completions)
 
-		:return: labels of FY and CY from start point to current year
+		:return: labels of FY and CYs
 		:rtype: list
 		"""
 		l = list()
-		for i in range(cls.START_YEAR, cls.CURRENT_YEAR+1):
+		for i in range(cls.START_YEAR, cls.CURRENT_YEAR+1+cls.FIVE_YEAR_ADD):
 			if i < cls.COMBINED:
 				l.append('FY'+str(i))
 			elif i > cls.COMBINED:
@@ -59,6 +65,16 @@ class FYCYLabels(IntEnum):
 	
 	@classmethod
 	@shortlabel
+	def standardLabels(cls) -> list:
+		""" get fy and cy label list
+
+		:return: labels of FY and CY from start point to current year
+		:rtype: list
+		"""
+		return [x for x in cls.allLabels.__wrapped__(cls) if 
+		  int(x[-4:]) <= cls.CURRENT_YEAR]
+
+	@classmethod
 	def upToCurrentYearLabels(cls) -> list:
 		"""get labels up to current year
 
@@ -66,15 +82,22 @@ class FYCYLabels(IntEnum):
 		the current year
 		:rtype: list
 		"""
-		return [x for x in cls.labelList() if int(x[-4:]) < cls.CURRENT_YEAR]
+		return cls.standardLabels()[:-1]
 	
 	@classmethod
 	def currentYearLabel(cls) -> str:
 		""" get short label for current year string
-
+		TODO remove if not used
 		:return: FY/CY + shorthand year
 		:rtype: str
 		"""
-		label = [x for x in cls.labelList.__wrapped__(cls) 
-		  if int(x[-4:])==cls.CURRENT_YEAR][0]
-		return label.replace(label[-4:-2], '', 1)
+		return cls.standardLabels()[-1:][0]
+	
+	@classmethod
+	def currentYearToPriorFiveLabels(cls) -> list:
+		"""_summary_
+
+		:return: _description_
+		:rtype: list
+		"""
+		return cls.standardLabels()[-5:]
