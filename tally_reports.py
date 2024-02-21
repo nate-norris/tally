@@ -1,6 +1,6 @@
 import report_strategy.reclass as reclass
 import report_strategy.slp as slp
-import report_strategy.reports as reports
+import report_strategy.report as report
 import report_strategy.dodics as dodics
 
 class TallyReports(object):
@@ -43,19 +43,19 @@ class TallyReports(object):
             'at the time of reclassification. Previous condition code is not taken into ' + \
             'account. Reclassifications affecting zero assets are not tracked. ' + \
             'maintenance: (M,E,F,G)'}, 
-        5: {'strategy': reports.ReportNumberStrategy(), 
+        5: {'strategy': report.ReportNumberStrategy(), 
             'title': 'Assessments Funded vs. Executed', 
             'description': 'Total reports completed in FY against planned and funded reports for that FY. '+\
             'Reports are considered planned if included in the last 3/5 year plan. ' +\
             'Test type is not taken '+\
             'into account only the total number planned.'}, 
-        6: {'strategy': reports.ReportTypesStrategy(), 
+        6: {'strategy': report.ReportTypesStrategy(), 
             'title': 'Assessments Funded vs. Executed By Type', 
             'description': 'Total reports completed in FY against planned and funded reports for that FY. '+\
             'Reports are considered planned if included in the last 3/5 year plan. ' +\
             'If a type is not labeled as the accepted test types  '+\
             'it will be seen as an Ro/SLP Report.'},  
-        7: {'strategy': reports.ReportPlannedVsFundedVsExecutedStrategy(), 
+        7: {'strategy': report.ReportPlannedVsFundedVsExecutedStrategy(), 
             'title': 'Assessments Planned vs. Funded vs. Executed', 
             'description': 'Planned reports vs funded reports vs executed reports for an FY. '+\
             'Reports are considered planned if included in the last 3/5 year plan and funded if marked as funded. ' +\
