@@ -5,6 +5,3 @@ Created on 16 Feb 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from _version import __version__
-
-version = __version__
