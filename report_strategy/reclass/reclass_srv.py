@@ -1,0 +1,67 @@
+"""
+Created on 21 Feb 2024
+
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+
+Covers reclassification of all serviceable decisions only.
+"""
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
+
+from report_strategy._abstract_report import AbsReportStrategy
+import report_strategy._figure_helper as fh
+from .reclass import Reclass
+
+class ReclassServiceableStrategy(AbsReportStrategy, Reclass):
+    ###########################################################################
+    # reclassification of DODICs including serviceable only                   #
+    # cost calculated is serviceable assets * unit cost                       #
+    ###########################################################################
+    
+    def generate(self, id_, mm, mp, header, x_list):
+
+        colors = fh.getColorsList(1)
+        category_keys = ['serviceable']
+        reclassTypes = fh.getXInitial(category_keys, x_list, initial=0)
+        r = Reclass()
+        
+        for _, v in mm.reclass.iterrows():
+            year = str(v['FY2_rcl'])
+            if year not in x_list: #don't use not covered FYs
+                continue
+            if not np.isnan(v['Cost_rcl']):
+                dodic_cost = v['Cost_rcl']
+            else:
+                dodic_cost = v['Cost2_rcl']
+            cost = dodic_cost * v['Assets_Affected']
+            category = 'serviceable' if v['Recommended_CC'] in Reclass.SERVICEABLE  else None
+            
+            if category: #assigned a category (serviceable)
+                reclassTypes[category][year] += cost
+                reclassTypes['totals'][year] += cost
+
+                r.appendData(year, category,v['DODIC_rcl'], v['Initial_CC'], \
+                    v['Recommended_CC'], dodic_cost, v['Assets_Affected'], cost)
+
+        output_df = pd.DataFrame(r.data, columns=r.data.keys())
+        output_df = output_df.sort_values(by=['FY', 'Reclass_Category', 'DODIC'])
+
+        fig, ax = plt.subplots()
+        ind_x = [x for x, _ in enumerate(x_list)] #list index used for bars
+        rect_total = fh.addXYPlot(ax, reclassTypes, x_list, colors, ind_x)
+        fh.autoLabel(rect_total, ax, format_val=Reclass.FORMAT, totals=reclassTypes['totals'], precision=Reclass.PRECISION)#assign height labels to top rectangles
+            
+        ax.yaxis.set_major_formatter(ticker.FuncFormatter(fh.formatMillions))
+        ax.set_ylabel(Reclass.Y_TITLE)
+        ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
+        plt.xticks(ind_x, x_list)
+        plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
+        plt.tight_layout(rect=[0,0,1,.97])
+        plt.title(header[1])
+
+        return (fig, header, {'': output_df})
