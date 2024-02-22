@@ -8,8 +8,8 @@ Created on 7 Dec 2020
 :license: BSD 3-Clause
 """
 
-from builders.gui_director import GuiDirector
-from builders.builder_main import MainBuilder
+from builders import GuiDirector
+from builders import MainBuilder
 
 if __name__ == "__main__":
 
