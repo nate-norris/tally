@@ -15,6 +15,8 @@ if __name__ == "__main__":
 
 	# director in builder pattern to create portions of window
     gui = GuiDirector()
+    
     # build Frames within main root window
     gui.buildFrame(MainBuilder(), 'main')
+    
     gui.loop() #start GUI
