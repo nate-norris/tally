@@ -1,5 +1,7 @@
 """
-Run main Tally application GUI thread
+Run main Tally application GUI thread.
+
+Provides all setup information needed for gui builders.
 
 Created on 7 Dec 2020
 
@@ -7,18 +9,24 @@ Created on 7 Dec 2020
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
+
 from _setup import __title__ # title of app
-from gui import iconPhoto # function to generate tkinter icon
+from gui import iconPhoto, Weights, FrameGrid
 from widgets import getMenuFromRoot
-from builders import GuiDirector # director of builders
-from builders import MainBuilder # builder
+from builders import GuiDirector, MainBuilder
 
 if __name__ == "__main__":
 
+	w = Weights(
+		(100,),
+		(100,)
+	) # row and column weights for builders
+	
 	# director in builder pattern to create portions of window
-    gui = GuiDirector(__title__, icon=iconPhoto, menuCreate=getMenuFromRoot)
-    
-    # build Frames within main root window
-    gui.buildFrame(MainBuilder(), 'main')
-    
-    gui.loop() #start GUI
+	gui = GuiDirector(__title__, icon=iconPhoto, 
+		menuCreate=getMenuFromRoot, weights=w)
+	
+	# build Frames within main root window
+	gui.buildFrame(MainBuilder(), 'main', FrameGrid(0, 0, 1, 1))
+	
+	gui.loop() #start GUI
