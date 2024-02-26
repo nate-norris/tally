@@ -8,7 +8,7 @@ Created on 7 Dec 2020
 :license: BSD 3-Clause
 """
 from _setup import __title__ # title of app
-from gui.images import iconPhoto # function to generate tkinter icon
+from gui import iconPhoto # function to generate tkinter icon
 from widgets import getMenuFromRoot
 from builders import GuiDirector # director of builders
 from builders import MainBuilder # builder
