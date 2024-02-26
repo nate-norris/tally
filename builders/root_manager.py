@@ -23,7 +23,7 @@ class RootManager():
 
 	def __init__(self, closeRoot: function, title: str = '', 
 		rw: tuple = (100,), cw: tuple = (100,), is_resizeable: bool = False, 
-		iconCreate: function = None, menu = None):
+		iconCreate: function = None, menuCreate = None):
 
 		self._root = ThemedTk(theme='breeze') #arc
 		self._root.title(title) #set title
@@ -53,8 +53,10 @@ class RootManager():
 			self._root.iconphoto(True, iconCreate())
 
 		# create menu if available
-		if menu:
-			menu(self._root)
+		#	expects a tkinter Menu
+		if menuCreate is not None:
+			menu = menuCreate(self._root)
+			self._root.config(menu=menu)
 
 		# caller details
 		self._details = WindowDetails(self._root, geo, rw, cw)
