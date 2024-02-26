@@ -9,13 +9,9 @@ Created on 7 Dec 2020
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-
 from __future__ import annotations
 import abc
-from tkinter import ttk as ttk
-import tkinter as tk
-
-from gui import GuiFonts
+from abc import ABC, abstractmethod
 
 # imports only for type hinting
 from typing import TYPE_CHECKING
@@ -26,7 +22,7 @@ if TYPE_CHECKING:
 	from ttkthemes import ThemedTk
 
 
-class AbsFrameBuilder(object):
+class AbsFrameBuilder(ABC):
 	###########################################################################
 	# Abstract class to implement builder pattern. Builds separate portions   #
 	#   of tkinter widgets. Each class inheriting these class methods         #
@@ -38,9 +34,8 @@ class AbsFrameBuilder(object):
 	#   implementation since GuiLogic would quickly contain extensive         #
 	#   functionality if included here.                                       #
 	###########################################################################
-	__metaclass__ = abc.ABCMeta
 
-	@abc.abstractmethod
+	@abstractmethod
 	def frameSetup(self, root: ThemedTk, screen_height: int, screen_width: int,
 		row_weightings: Weightings, col_weightings: Weightings):
 		"""ABSTRACT METHOD
@@ -56,7 +51,7 @@ class AbsFrameBuilder(object):
 		"""
 		pass
 
-	@abc.abstractmethod
+	@abstractmethod
 	def addFrame(self, name: str):
 		"""ABSTRACT METHOD
 		creates the parent frame for all child widgets under the builder
@@ -66,21 +61,21 @@ class AbsFrameBuilder(object):
 		"""
 		pass
 
-	@abc.abstractmethod
+	@abstractmethod
 	def frameWidgets(self):
 		"""ABSTRACT METHOD
 		widgets initialized outside of frame layout
 		"""
 		pass
 
-	@abc.abstractmethod
+	@abstractmethod
 	def frameLayout(self):
 		"""ABSTRACT METHOD
 		additional placement of widgets
 		"""
 		pass
 
-	@abc.abstractmethod
+	@abstractmethod
 	def frameLogic(self, logic: GuiLogic):
 		"""ABSTRACT METHOD
 		create reference to cross builder logic
@@ -90,7 +85,7 @@ class AbsFrameBuilder(object):
 		"""
 		pass
 
-	@abc.abstractmethod
+	@abstractmethod
 	def cleanup(self):
 		"""ABSTRACT METHOD
 		implement if any memory or file deletion, etc is needed upon program
