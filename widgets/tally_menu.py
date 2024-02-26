@@ -15,15 +15,14 @@ from modals.planned_errors import PlannedErrorsModal
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	from tkinter import Tk as tkRoot
 	from tkinter import Menu as tkMenu
 	from ttkthemes import ThemedTk
 
-def getMenuFromRoot(root: tkRoot | ThemedTk) -> tkMenu:
+def getMenuFromRoot(root: ThemedTk) -> tkMenu:
 	""" Generate a tkinter Menu from dict of MenuCommand and MenuCascade.
 
 	:param root: root of window
-	:type root: tkRoot | ThemedTk
+	:type root: ThemedTk
 	:return: custom menu for tally application
 	:rtype: tkMenu
 	"""
