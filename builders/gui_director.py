@@ -10,9 +10,6 @@ Created on 7 Dec 2020
 """
 from __future__ import annotations
 
-
-#from file_access.current_file import CurrentFile #TODO move to gui package
-#from widgets.tally_menu import TallyMenu
 from builders.root_manager import RootManager
 
 from typing import TYPE_CHECKING
