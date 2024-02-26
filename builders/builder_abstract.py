@@ -1,118 +1,99 @@
+"""
+Abstract builder for concrete builders to inherit from.
+Forces implementation of methods that will be used for director
+guiding GUI building.
+
+Created on 7 Dec 2020
+
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+"""
+
+from __future__ import annotations
 import abc
 from tkinter import ttk as ttk
 import tkinter as tk
 
-from builders.gui_customization import GuiFonts
+from gui import GuiFonts
+
+# imports only for type hinting
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+	Weightings = list[int]
+	FrameDimensions = tuple[int, int]
+	from gui_logic import GuiLogic
+	from ttkthemes import ThemedTk
+
 
 class AbsFrameBuilder(object):
-    ######################################################
-    #
-    # initial creation of various frames in root window 
-    # including adding and placing the widgets and initial method assignments
-    #
-    ######################################################
-    __metaclass__ = abc.ABCMeta
+	###########################################################################
+	# Abstract class to implement builder pattern. Builds separate portions   #
+	#   of tkinter widgets. Each class inheriting these class methods         #
+	#   controls their own implementation.                                    #
+	# GuiDirector controls flow of build.                                     #
+	# GuiLogic contains cross builder functionality                           #
+	#                                                                         #
+	# NOTE: builders contain their own tk vars in order to hide               #
+	#   implementation since GuiLogic would quickly contain extensive         #
+	#   functionality if included here.                                       #
+	###########################################################################
+	__metaclass__ = abc.ABCMeta
 
-    @abc.abstractmethod
-    def frameSetup(self, root, screen_height, screen_width, row_weightings, col_weightings):
-        pass
+	@abc.abstractmethod
+	def frameSetup(self, root: ThemedTk, screen_height: int, screen_width: int,
+		row_weightings: Weightings, col_weightings: Weightings):
+		"""ABSTRACT METHOD
+		initialize abstract frame class.
 
-    @abc.abstractmethod
-    def addFrame(self, name):
-        pass
+		:param ThemedTk root: place new gui objects under root
+		:param int screen_height: height of gui screen
+		:param int screen_width: width of gui screen
+		:param row_weightings: percentage of row space
+		:type row_weightings: list[int]
+		:param col_weightings: percentage of column space
+		:type col_weightings: list[int]
+		"""
+		pass
 
-    @abc.abstractmethod
-    def frameWidgets(self):
-        pass
+	@abc.abstractmethod
+	def addFrame(self, name: str):
+		"""ABSTRACT METHOD
+		creates the parent frame for all child widgets under the builder
+		implement to add customized options to parent frame
 
-    @abc.abstractmethod
-    def frameLayout(self):
-        pass
+		:param str name: frame name for reference
+		"""
+		pass
 
-    @abc.abstractmethod
-    def frameLogic(self):
-        pass
+	@abc.abstractmethod
+	def frameWidgets(self):
+		"""ABSTRACT METHOD
+		widgets initialized outside of frame layout
+		"""
+		pass
 
-    @abc.abstractmethod
-    def cleanup(self):
-        pass
-    
-    def frameCreator(self, root, name, r, c, py=0, px=0, ipy=0, ipx=0, rs=1,
-        cs=1, s='nsew'):
-        ''' add a frame at specified location to root
-        Params:
-            name - string name of frame
-            r - row index
-            c - column index
-            py - pady
-            px - padx
-            ipy - internal padding y
-            ipx - internal padding x
-            rs - row span
-            cs - column span
-            s - sticky
-            bg - background color
-        Returns: tk Frame object
-        '''
-        self.root = root
-        self.fonts = GuiFonts(self.root) #builders have access to colors
+	@abc.abstractmethod
+	def frameLayout(self):
+		"""ABSTRACT METHOD
+		additional placement of widgets
+		"""
+		pass
 
-        frame = tk.Frame(root, name=name) #bind frame to root
-        frame.grid(row=r, rowspan=rs, column=c, columnspan=cs, sticky=s, pady=py, padx=px, \
-            ipady=ipy, ipadx=ipx) #grid layout
+	@abc.abstractmethod
+	def frameLogic(self, logic: GuiLogic):
+		"""ABSTRACT METHOD
+		create reference to cross builder logic
+		create any additional class parameters, traced vars, method calls
 
-        return frame
+		:param GuiLogic logic: mediator between builders
+		"""
+		pass
 
-    def addInternalBuilder(self, root, builder_name_dict, height, width):
-        ''' NOTE implemented when using embedded builders
-        implement when using internal builders within a builder ie notebooks
-        Param: 
-            root - parent root for variable frame binding
-            builder_name_dict - (Dict) name is key builder object is value
-            height - (int) pixels height
-            width - (int) pixels width
-        Returns: builders (list) of all builder objects created
-        '''
-        
-        builders = list()
-        for name, builder_obj in builder_name_dict.items():
-
-            builder = builder_obj
-            #weightings not required
-            builder.frameSetup(root, height, width, None, None)
-            builder.addFrame(name)
-            builder.frameWidgets()
-            builder.frameLayout()
-
-            builders.append(builder)#add to list
-        
-        return tuple(builders) #return builders
-
-    def _getFrameDimensions(self, height, width, r_weights, c_weights, r, c, rs, cs):
-        ''' NOTE implemented when using embedded builders
-        calculates window frames added at rows and columns based off weighting and desktop
-        Param:
-            height - screen height
-            width - screen width
-            r_weights - (list) weightings for rows up to 100 percent
-            c_weights - (list) weightings for columns for 12 column grid
-            rs - row spans for the individual builder frame
-            cs - column sapn for the individual builder frame
-        '''
-        
-        #height calculation
-        frame_height = 0
-        add_count = 0
-        for index, weight in enumerate(r_weights):
-            if index >= r and add_count != rs:
-                frame_height += (weight / 100 * height)
-                add_count += 1
-        #width calculation
-        frame_width = 0
-        add_count = 0
-        for index, weight in enumerate(c_weights):
-            if index >= c and add_count != cs:
-                frame_width += (weight / 12 * width)
-                add_count += 1
-
-        return (int(frame_height), int(frame_width)) #return frame calculation
+	@abc.abstractmethod
+	def cleanup(self):
+		"""ABSTRACT METHOD
+		implement if any memory or file deletion, etc is needed upon program
+		exit
+		"""
+		pass
