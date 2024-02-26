@@ -8,3 +8,4 @@ Created on 22 Feb 2024
 
 from .images import iconPhoto
 from .colors import GuiColors
+from .fonts import GuiFonts
