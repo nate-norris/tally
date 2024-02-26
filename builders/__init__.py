@@ -6,6 +6,23 @@ Created on 7 Dec 2020
 :license: BSD 3-Clause
 """
 
-# find objects within package scope
+""" shared object structure within package
+"""
+from typing import NamedTuple
+from tkinter import Tk as tkRoot
+from ttkthemes import ThemedTk
+
+class Geo(NamedTuple):
+     width: int
+     height: int
+
+class WindowDetails(NamedTuple):
+	root: ThemedTk | tkRoot
+	geo: Geo
+	row_weights: tuple
+	col_weights: tuple
+
+""" classes needed for package export
+"""
 from .gui_director import GuiDirector
 from .builder_main import MainBuilder
