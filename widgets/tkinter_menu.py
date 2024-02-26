@@ -12,15 +12,14 @@ import tkinter as tk
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	from tkinter import Tk as tkRoot
 	from ttkthemes import ThemedTk
 
 class TkMenuBuilder(tk.Menu):
-	def __init__(self, root: tkRoot | ThemedTk, menu_items: dict):
+	def __init__(self, root: ThemedTk, menu_items: dict):
 		""" initialize and call create menu
 
 		:param root: root of window
-		:type root: tkRoot | ThemedTk
+		:type root: ThemedTk
 		:param menu_items: dictionary of labels to MenuCommand or MenuCascade
 		:type menu_items: dict
 		:raises ValueError: incorrect dictionary structure supplied
