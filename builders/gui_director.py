@@ -1,109 +1,77 @@
-import tkinter as tk #row col and window setup
-from ttkthemes import ThemedTk
+"""
+Director of builder pattern for main GUI. Calls builders to create their 
+designated portions of the GUI.
 
-from file_access.current_file import CurrentFile
-from widgets.tally_menu import TallyMenu
+Created on 7 Dec 2020
 
-class GuiDirector(object):
-    ######################################################
-    # implements Builder pattern as Director
-    # creates setup for outer window and orders execution of provided builders
-    ######################################################
-    __slots__ = ('root', 'width', 'height', 'builders')
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+"""
+from __future__ import annotations
 
-    ROWS = [100] #must add to one hundred percent
-    COLUMNS = [100] #add to one hundered percent
-    TITLE = 'Tally'
 
-    def __init__(self):
-        ''' setup for outer gui '''
-        # self.root = tk.Tk()
+#from file_access.current_file import CurrentFile #TODO move to gui package
+#from widgets.tally_menu import TallyMenu
+from builders.root_manager import RootManager
 
-        self.root = ThemedTk(theme='breeze') #arc
-        self.root.protocol("WM_DELETE_WINDOW", self.closeWindow)
-        # self.root.bind('<Control-c>', self.closeWindow)
-        self.root.bind(sequence='<Escape>', func=self.closeWindow)
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+	from builders.builder_abstract import AbsFrameBuilder
 
-        self.builders = dict()
+class GuiDirector():
+	###########################################################################
+	# implements Builder pattern as Director								  #
+	###########################################################################
 
-        #confirm window ratios correct
-        try:
-            GuiDirector._verifyRowsCols()
-        except ValueError as err:
-            print(str(err)) #show error on exit
-            self.closeWindow()
-        
-        #outerwindow based off desktop
-        self.width, self.height = self._windowSetup() 
-        self._rowcolSetup() #row col match grid layout
-        
-        self._setTitleBar()
+	__slots__ = ('builders', 'window_mngr')
 
-    def buildFrame(self, builder, name):
-        ''' initial setup for individual frame
-        Param: 
-            builder - abstract builder object GuiBuilder
-            name - lower case frame name
-        '''
-        builder.frameSetup(self.root, self.height, self.width, \
-            GuiDirector.ROWS, GuiDirector.COLUMNS)
-        builder.addFrame(name) #create frame in root
-        builder.frameWidgets() #add widgets
-        builder.frameLayout() # widget layout management
+	def __init__(self, title: str, icon: function = None, menuCreate = None):
+		""" initialize window and builders dict
 
-        self.builders[name] = builder
+		:param title: title of application
+		:type title: str
+		:param icon: tk photo image creation function to be called after
+			root initialized., defaults to None
+		:type icon: function, optional
+		:param menuCreate: function to create menu with root as its
+		argument, defaults to None
+		:type menuCreate: _type_, optional
+		"""
+		self.builders = dict()
+		self.window_mngr = RootManager(self.closeWindow, 
+			title=title, is_resizeable=True, iconCreate=icon, menuCreate=menuCreate)
 
-    def loop(self):
-        ''' calls tkinter root.mainloop method '''
-        self.root.mainloop()
+	def buildFrame(self, builder: AbsFrameBuilder, name: str):
+		""" call methods for builder pattern on passed builder object
 
-    def closeWindow(self):
-        ''' custom window exit '''
-        from sys import exit
+		:param builder: builder to create gui
+		:type builder: AbsFrameBuilder
+		:param name: name assigned to builder for later access.
+		:type name: str
+		"""
+		window = self.window_mngr.details
+		builder.frameSetup(window.root, window.geo.height, window.geo.width, \
+			window.row_weights, window.col_weights)
+		builder.addFrame(name) #create frame in root
+		builder.frameWidgets() #add widgets
+		builder.frameLayout() # widget layout management
 
-        for _, builder in self.builders.items():
-            builder.cleanup()
-            
-        exit(0)
+		# add builder to dict reference
+		self.builders[name] = builder
 
-    def _windowSetup(self):
-        ''' setup for outer window based off user desktop '''
-        padx = 100
-        width = self.root.winfo_screenwidth() - padx
-        green, dash, pady = 14, 71, 80
-        height = self.root.winfo_screenheight() - green \
-            - dash - pady
-        plus_x, plus_y = int(padx/2), int(pady/2)+green
+	def loop(self):
+		""" window thread loop
+		"""
+		self.window_mngr.details.root.mainloop()
 
-        #set new dimensions
-        geo_string = "{}x{}+{}+{}".format(width, height, plus_x, plus_y)
-        self.root.geometry(geo_string)
-        self.root.resizable(False, False) #lock in width and height
-        
-        return (width, height)
+	def closeWindow(self):
+		""" Cleanup any residual tasks in builders and close the window.
+		"""
+		from sys import exit
 
-    def _rowcolSetup(self):
-        ''' setup for inner row and cols to hold frames '''
-        #each row frame weight
-        for count, value in enumerate(GuiDirector.ROWS):
-            self.root.grid_rowconfigure(count, weight=value, pad=0, uniform='row')
-        for count, value in enumerate(GuiDirector.COLUMNS):
-            self.root.grid_columnconfigure(count, weight=value, pad=0, uniform='column')
+		for _, builder in self.builders.items():
+			builder.cleanup()
 
-    def _setTitleBar(self):
-        ''' set title bar title and image '''
-        self.root.title(GuiDirector.TITLE)#set title
-        p = CurrentFile.resource_path('icon.png')
-        self.root.iconphoto(True, tk.PhotoImage(file=p))
-        TallyMenu(self.root)
-
-    @staticmethod
-    def _verifyRowsCols():
-        ''' confirm weighting for rows and cols
-        Raises: 
-            ValueError if fails any test
-        '''
-        if sum(GuiDirector.ROWS) != 100:
-            raise ValueError('rows should total 100 percent')
-        if sum(GuiDirector.COLUMNS) != 100:
-            raise ValueError('columns should total 100 percent')
+		self.window_mngr.destroyRoot()
+		exit(0)
