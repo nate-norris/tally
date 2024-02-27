@@ -13,7 +13,6 @@ from .fonts import GuiFonts
 from .frame_grid import FrameGrid
 from .geo import Geo
 from .images import iconPhoto
-from .tk_root import Root
 from .weights import Weights
 from .window_details import WindowDetails
 
