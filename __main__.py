@@ -12,7 +12,7 @@ Created on 7 Dec 2020
 from ttkthemes import ThemedTk
 
 from _setup import __title__ # title of app
-from gui import iconPhoto, Weights, FrameGrid
+from gui import iconPhoto, Weights, FrameGrid, GuiColors
 from widgets import getMenuFromRoot
 from builders import GuiDirector, MainBuilder
 
@@ -26,7 +26,8 @@ if __name__ == "__main__":
 
 	# director in builder pattern to create portions of window
 	gui = GuiDirector(root, __title__, icon=iconPhoto, 
-		menuCreate=getMenuFromRoot, weights=w)
+		menuCreate=getMenuFromRoot, weights=w, bg=GuiColors.DARK_GREY, 
+		fg=GuiColors.WHITE)
 	
 	# build Frames within main root window
 	#	designates which row/col and how many to span for each builder
