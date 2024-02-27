@@ -1,6 +1,7 @@
 """
 Director of builder pattern for main GUI. Calls builders to create their 
 designated portions of the GUI.
+Composed of a RootManager and GuiLogic
 
 Created on 7 Dec 2020
 
@@ -11,6 +12,7 @@ Created on 7 Dec 2020
 from __future__ import annotations
 
 from builders.root_manager import RootManager
+from builders.gui_logic import GuiLogic
 from gui import Weights, Geo
 
 from typing import TYPE_CHECKING
@@ -24,7 +26,7 @@ class GuiDirector():
 	# implements Builder pattern as Director								  #
 	###########################################################################
 
-	__slots__ = ('builders', 'window_mngr')
+	__slots__ = ('builders', 'window_mngr', 'logic')
 
 	def __init__(self, root: Root, title: str, icon: function = None, 
 		menuCreate: function = None, 
@@ -44,32 +46,42 @@ class GuiDirector():
 		:param weights: row and column weights for entire application, 
 		defaults where weights.row/column is (100,) for single row and column
 		:type weights: Weights, optional
+
 		"""
-		self.builders = dict()
+		self.builders = dict() # name of builder to the builder object
 		self.window_mngr = RootManager(root, self.closeWindow, weights, 
 			title=title, is_resizeable=True, iconCreate=icon, 
 			menuCreate=menuCreate)
+		self.logic = GuiLogic(root, self.builders)
 
-	def buildFrame(self, builder: ABCMeta, name: str, 
-		frame_grid: FrameGrid):
+	def buildFrame(self, Builder: ABCMeta, name: str, 
+		frame_grid: FrameGrid, bg='white', fg='black'):
 		"""call methods for builder pattern on passed builder object
 
-		:param builder: uninstantiated builder to create gui portion
-		:type builder: ABCMeta
+		:param Builder: uninstantiated builder to create gui portion
+		:type Builder: ABCMeta
 		:param name: name assigned to builder for later access.
 		:type name: str
 		:param frame_grid: info for specific frame layout applied to builder
 		:type frame_grid: FrameGrid
+		:param bg: background color for GUI, defaults to white
+		:type bg: str, optional
+		:param fg: foreground color for GUI, defaults to black
+		:type fg: str, optional
 		"""
+		# get dimension for this builder
 		window = self.window_mngr.details
 		builder_geo = GuiDirector.getFrameGeo(window.geo, window.weights, 
 			frame_grid)
-		builder.frameSetup(window.root, builder_geo.width, builder_geo.height)
+		
+		# builder pattern for frame
+		builder = Builder(window.root, bg, fg, self.logic)
+		builder.frameSetup(builder_geo)
 		builder.addFrame(name) #create frame in root
 		builder.frameWidgets() #add widgets
 		builder.frameLayout() # widget layout management
 
-		# add builder to dict reference
+		# add builder to dict reference also contained in logic
 		self.builders[name] = builder
 
 	def loop(self):
