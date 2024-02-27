@@ -27,6 +27,7 @@ if __name__ == "__main__":
 		menuCreate=getMenuFromRoot, weights=w)
 	
 	# build Frames within main root window
+	#	designates which row/col and how many to span for each builder
 	gui.buildFrame(MainBuilder(), 'main', FrameGrid(0, 0, 1, 1))
 	
 	gui.loop() #start GUI
