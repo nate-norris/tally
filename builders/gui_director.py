@@ -11,10 +11,13 @@ Created on 7 Dec 2020
 from __future__ import annotations
 
 from builders.root_manager import RootManager
+from gui import Weights
+from builders import Geo
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
 	from builders.builder_abstract import AbsFrameBuilder
+	from builders import FrameGrid
 
 class GuiDirector():
 	###########################################################################
@@ -23,7 +26,9 @@ class GuiDirector():
 
 	__slots__ = ('builders', 'window_mngr')
 
-	def __init__(self, title: str, icon: function = None, menuCreate = None):
+	def __init__(self, title: str, icon: function = None, 
+		menuCreate: function = None, 
+		weights: Weights = Weights((100,),(100,))):
 		""" initialize window and builders dict
 
 		:param title: title of application
@@ -33,23 +38,31 @@ class GuiDirector():
 		:type icon: function, optional
 		:param menuCreate: function to create menu with root as its
 		argument, defaults to None
-		:type menuCreate: _type_, optional
+		:type menuCreate: function, optional
+		:param weights: row and column weights for entire application, 
+		defaults where weights.row/column is (100,) for single row and column
+		:type weights: Weights, optional
 		"""
 		self.builders = dict()
-		self.window_mngr = RootManager(self.closeWindow, 
-			title=title, is_resizeable=True, iconCreate=icon, menuCreate=menuCreate)
+		self.window_mngr = RootManager(self.closeWindow, weights, 
+			title=title, is_resizeable=True, iconCreate=icon, 
+			menuCreate=menuCreate)
 
-	def buildFrame(self, builder: AbsFrameBuilder, name: str):
-		""" call methods for builder pattern on passed builder object
+	def buildFrame(self, builder: AbsFrameBuilder, name: str, 
+		frame_grid: FrameGrid):
+		"""call methods for builder pattern on passed builder object
 
 		:param builder: builder to create gui
 		:type builder: AbsFrameBuilder
 		:param name: name assigned to builder for later access.
 		:type name: str
+		:param frame_grid: info for specific frame layout applied to builder
+		:type frame_grid: FrameGrid
 		"""
 		window = self.window_mngr.details
-		builder.frameSetup(window.root, window.geo.height, window.geo.width, \
-			window.row_weights, window.col_weights)
+		builder_geo = GuiDirector.getFrameGeo(window.geo, window.weights, 
+			frame_grid)
+		builder.frameSetup(window.root, builder_geo.width, builder_geo.height)
 		builder.addFrame(name) #create frame in root
 		builder.frameWidgets() #add widgets
 		builder.frameLayout() # widget layout management
@@ -72,3 +85,33 @@ class GuiDirector():
 
 		self.window_mngr.destroyRoot()
 		exit(0)
+
+	@staticmethod
+	def getFrameGeo(outer_geo: Geo, outer_weights: Weights, 
+		frame_grid: FrameGrid) -> Geo:
+		""" Helper method to get geometry for a smaller geo portion of the rows
+		and columns of the other window.
+
+		:param outer_geo: width and height of screen
+		:type outer_geo: Geo
+		:param outer_weights: all weights for rows/cols
+		:type outer_weights: Weights
+		:param frame_grid: row, column, rowspan, and colspan of this frame
+		:type frame_grid: FrameGrid
+		:return: width and height Geo adjusted by weightings and total screen
+		size. 
+		:rtype: Geo
+		"""
+		# which indexes in weightings used for this builder
+		row_indexes = [x for x in range(frame_grid.row, frame_grid.row_span)]
+		column_indexes = [x for x in range(frame_grid.column, 
+			frame_grid.column_span)]
+		# sum of weightings by row/column
+		row_sum = sum([x for i, x in enumerate(outer_weights.row) 
+			if i in row_indexes])
+		col_sum = sum([x for i, x in enumerate(outer_weights.column) 
+			if i in column_indexes])
+
+		# width and height based off weightings percent of total width/height
+		return Geo(int(col_sum*outer_geo.width/100), 
+			 int(row_sum*outer_geo.height/100))
