@@ -9,29 +9,47 @@ Created on 22 Feb 2024
 """
 from __future__ import annotations
 
-from ttkthemes import ThemedTk
-
-from builders import Geo, WindowDetails # common typing.NamedTuples
+from gui import Geo, WindowDetails, Weights
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	from tkinter import Tk as tkRoot
+	from gui import Root
 
-class RootManager():
+class RootManager:
 
 	__slots__ = ('_root', '_details')
 
-	def __init__(self, closeRoot: function, title: str = '', 
-		rw: tuple = (100,), cw: tuple = (100,), is_resizeable: bool = False, 
-		iconCreate: function = None, menuCreate = None):
+	def __init__(self, root: Root, closeRoot: function, weights: Weights, 
+		title: str = '', is_resizeable: bool = False, 
+		iconCreate: function = None, menuCreate: function = None):
+		""" create title/icon/menu as well as grid weightings for root
 
-		self._root = ThemedTk(theme='breeze') #arc
+		:param root: root of the application
+		:type root: Root
+		:param closeRoot: function to call when root is closed. Will be bound
+		to various exits
+		:type closeRoot: function
+		:param weights: row and column weights for window
+		:type weights: Weights
+		:param title: name of the app, defaults to ''
+		:type title: str, optional
+		:param is_resizeable: make screen resizeable?, defaults to False
+		:type is_resizeable: bool, optional
+		:param iconCreate: function to create icon for root, defaults to None
+		:type iconCreate: function, optional
+		:param menuCreate:function to create menu for root, defaults to None
+		:type menuCreate: function, optional
+		"""
+		self._root = root
 		self._root.title(title) #set title
 
 		# row and column weights that builders will occupy
 		# 	must add to 100 percent
 		try:
-			RootManager.gridConfigureRoot(self._root, rw, cw)
+			if not weights.isValid():
+				raise ValueError('Error: row/column weightings.')
+			RootManager.gridConfigureRoot(self._root, 
+				weights.row, weights.column)
 		except ValueError:
 			closeRoot()
 
@@ -59,7 +77,7 @@ class RootManager():
 			self._root.config(menu=menu)
 
 		# caller details
-		self._details = WindowDetails(self._root, geo, rw, cw)
+		self._details = WindowDetails(self._root, geo, weights)
 
 	@property
 	def details(self) -> WindowDetails:
@@ -70,39 +88,19 @@ class RootManager():
 		:rtype: WindowDetails
 		"""
 		return self._details
-
-	@staticmethod
-	def isValidWeightings(rows: tuple, cols: tuple) -> bool:
-		""" verify proper row/col weightings supplied.
-
-		:param rows: row weightings
-		:type rows: tuple
-		:param cols: column weightings
-		:type cols: tuple
-		:return: True if weightings sum to 100, False otherwise.
-		:rtype: bool
-		"""
-		return sum(rows) == 100 and sum(cols) == 100
 	
 	@staticmethod
-	def gridConfigureRoot(root: ThemedTk | tkRoot, rows: tuple, cols: tuple):
+	def gridConfigureRoot(root: Root, rows: tuple, cols: tuple):
 		""" helper function to setup grid configure for inner root row/columns.
 		Can be used for any root.
 
 		:param root: root of window
-		:type root: ThemedTk or tkRoot
+		:type root: ThemedTk
 		:param rows: all row weightings
 		:type rows: tuple
 		:param cols: all column weightings
 		:type cols: tuple
-		:raises ValueError: the weightings were invalid
 		"""
-
-		if not RootManager.isValidWeightings(rows, cols):
-			raise ValueError(
-				'Row and column weightings must total 100 percent.'
-			)
-		
 		for i, v in enumerate(rows):
 			root.grid_rowconfigure(i, weight=v, pad=0, uniform='row')
 		for i, v in enumerate(cols):
