@@ -10,6 +10,6 @@ Created on 27 Feb 2024
 from typing import Union
 
 from ttkthemes import ThemedTk
-from tkinter import Tk
+from tkinter import Tk, Toplevel
 
-Root = Union[ThemedTk, Tk]
+Root = Union[ThemedTk, Tk, Toplevel]
