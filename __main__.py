@@ -26,11 +26,11 @@ if __name__ == "__main__":
 
 	# director in builder pattern to create portions of window
 	gui = GuiDirector(root, __title__, icon=iconPhoto, 
-		menuCreate=getMenuFromRoot, weights=w, bg=GuiColors.DARK_GREY, 
-		fg=GuiColors.WHITE)
+		menuCreate=getMenuFromRoot, weights=w)
 	
 	# build Frames within main root window
 	#	designates which row/col and how many to span for each builder
-	gui.buildFrame(MainBuilder, 'main', FrameGrid(0, 0, 1, 1))
+	gui.buildFrame(MainBuilder, 'main', FrameGrid(0, 0, 1, 1), 
+		bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE)
 
 	gui.loop() #start GUI
