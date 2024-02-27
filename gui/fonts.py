@@ -9,14 +9,20 @@ Created on 26 Feb 2024
 """
 from __future__ import annotations
 
-from ttkthemes import ThemedTk
-from tkinter import Tk as tkRoot
 from tkinter import font as tkFont
 
+from gui.root import Root
+
 class GuiFonts:
-	def __init__(self, root: tkRoot | ThemedTk):
-		if not(isinstance(root, tkRoot) or isinstance(root, ThemedTk)):
-			raise TypeError('Root must be tk.Tk or ttkthemed ThemedTk')
+	def __init__(self, root: Root):
+		""" initialize as object to force root pass
+
+		:param root: root of window
+		:type root: Root
+		:raises TypeError: root is improper type
+		"""
+		if not(isinstance(root, Root)):
+			raise TypeError('Root must be ThemedTk or Tk')
 		
 		self._root = root #fonts cannot be created without tkinter root
 		self.FONTXB = tkFont.Font(family='Helvetica',size=30, weight='bold')
