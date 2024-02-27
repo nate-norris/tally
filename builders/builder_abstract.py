@@ -2,6 +2,8 @@
 Abstract builder for concrete builders to inherit from.
 Forces implementation of methods that will be used for director
 guiding GUI building.
+GuiDirector controls build calling.
+GuiLogic controls cross builder functions.
 
 Created on 7 Dec 2020
 
@@ -10,78 +12,79 @@ Created on 7 Dec 2020
 :license: BSD 3-Clause
 """
 from __future__ import annotations
-import abc
 from abc import ABC, abstractmethod
+
+import tkinter as tk
+from gui import GuiFonts
 
 # imports only for type hinting
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	Weightings = list[int]
-	FrameDimensions = tuple[int, int]
-	from gui_logic import GuiLogic
-	from ttkthemes import ThemedTk
-
+	from gui import Root, Geo, FrameGrid
+	from builders.gui_logic import GuiLogic
 
 class AbsFrameBuilder(ABC):
-	###########################################################################
-	# Abstract class to implement builder pattern. Builds separate portions   #
-	#   of tkinter widgets. Each class inheriting these class methods         #
-	#   controls their own implementation.                                    #
-	# GuiDirector controls flow of build.                                     #
-	# GuiLogic contains cross builder functionality                           #
-	#                                                                         #
-	# NOTE: builders contain their own tk vars in order to hide               #
-	#   implementation since GuiLogic would quickly contain extensive         #
-	#   functionality if included here.                                       #
-	###########################################################################
+	__slots__ = ('root', 'fonts', 'BG', 'FG', 'logic', 'geo', 'frame')
+
+	def __init__(self, root: Root, geo: Geo, background_color: str, 
+		foreground_color: str, logic: GuiLogic):
+		""" Create standard variable references
+
+		:param root: window root
+		:type root: Root
+		:param geo: width and height geometry for builder
+		:type geo: Geo
+		:param background_color: background color
+		:type background_color: str
+		:param foreground_color: foreground color
+		:type foreground_color: str
+		:param logic: cross builder logic
+		:type logic: GuiLogic
+		"""
+		self.root = root
+		self.fonts = GuiFonts(self.root)
+		self.BG = background_color
+		self.FG = foreground_color
+		self.logic = logic # cross builder functional reference
+		self.geo = geo # width and height
+		self.frame = None # initiated in frameInit
+
+	def frameInit(self, name: str, frame_grid: FrameGrid):
+		"""Creates the parent frame for all child widgets under the builder.
+
+		:param name: frame name for reference
+		:type name: str
+		:param frame_grid: row, column and span for this builder
+		:type frame_grid: FrameGrid
+		"""
+		# bind frame to root
+		frame = tk.Frame(self.root, name=name)
+		frame.configure(bg=self.BG)
+		#frame.pack(fill=tk.BOTH, expand=True, padx=0)
+		frame.grid(row=frame_grid.row, rowspan=frame_grid.row_span, 
+			 column=frame_grid.column, columnspan=frame_grid.column_span, 
+			 sticky=tk.NSEW, pady=0, padx=0, ipady=0, ipadx=0)  # grid layout
+		frame.grid_propagate(False)
+		self.frame = frame
 
 	@abstractmethod
-	def frameSetup(self, root: ThemedTk, screen_height: int, screen_width: int,
-		row_weightings: Weightings, col_weightings: Weightings):
+	def frameGridLayout(self):
 		"""ABSTRACT METHOD
-		initialize abstract frame class.
-
-		:param ThemedTk root: place new gui objects under root
-		:param int screen_height: height of gui screen
-		:param int screen_width: width of gui screen
-		:param row_weightings: percentage of row space
-		:type row_weightings: list[int]
-		:param col_weightings: percentage of column space
-		:type col_weightings: list[int]
+		Create grid layout for primary frame.
 		"""
 		pass
 
 	@abstractmethod
-	def addFrame(self, name: str):
+	def frameLogic(self):
 		"""ABSTRACT METHOD
-		creates the parent frame for all child widgets under the builder
-		implement to add customized options to parent frame
-
-		:param str name: frame name for reference
+		Create any additional class parameters, traced vars, method calls
 		"""
 		pass
 
 	@abstractmethod
 	def frameWidgets(self):
 		"""ABSTRACT METHOD
-		widgets initialized outside of frame layout
-		"""
-		pass
-
-	@abstractmethod
-	def frameLayout(self):
-		"""ABSTRACT METHOD
-		additional placement of widgets
-		"""
-		pass
-
-	@abstractmethod
-	def frameLogic(self, logic: GuiLogic):
-		"""ABSTRACT METHOD
-		create reference to cross builder logic
-		create any additional class parameters, traced vars, method calls
-
-		:param GuiLogic logic: mediator between builders
+		Widgets initialized in parent frame.
 		"""
 		pass
 
