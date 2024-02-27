@@ -11,13 +11,13 @@ Created on 7 Dec 2020
 from __future__ import annotations
 
 from builders.root_manager import RootManager
-from gui import Weights
-from builders import Geo
+from gui import Weights, Geo
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	from builders.builder_abstract import AbsFrameBuilder
 	from builders import FrameGrid
+	from abc import ABCMeta
+	from gui import Root
 
 class GuiDirector():
 	###########################################################################
@@ -26,11 +26,13 @@ class GuiDirector():
 
 	__slots__ = ('builders', 'window_mngr')
 
-	def __init__(self, title: str, icon: function = None, 
+	def __init__(self, root: Root, title: str, icon: function = None, 
 		menuCreate: function = None, 
 		weights: Weights = Weights((100,),(100,))):
 		""" initialize window and builders dict
 
+		:param root: root of the application
+		:type root: Root
 		:param title: title of application
 		:type title: str
 		:param icon: tk photo image creation function to be called after
@@ -44,16 +46,16 @@ class GuiDirector():
 		:type weights: Weights, optional
 		"""
 		self.builders = dict()
-		self.window_mngr = RootManager(self.closeWindow, weights, 
+		self.window_mngr = RootManager(root, self.closeWindow, weights, 
 			title=title, is_resizeable=True, iconCreate=icon, 
 			menuCreate=menuCreate)
 
-	def buildFrame(self, builder: AbsFrameBuilder, name: str, 
+	def buildFrame(self, builder: ABCMeta, name: str, 
 		frame_grid: FrameGrid):
 		"""call methods for builder pattern on passed builder object
 
-		:param builder: builder to create gui
-		:type builder: AbsFrameBuilder
+		:param builder: uninstantiated builder to create gui portion
+		:type builder: ABCMeta
 		:param name: name assigned to builder for later access.
 		:type name: str
 		:param frame_grid: info for specific frame layout applied to builder
