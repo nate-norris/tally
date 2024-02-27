@@ -9,14 +9,13 @@ Created on 22 Feb 2024
 """
 from __future__ import annotations
 
-from gui import Geo, WindowDetails, Weights
+from gui import Geo, WindowDetails
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	from gui import Root
+	from gui import Root, Weights
 
 class RootManager:
-
 	__slots__ = ('_root', '_details')
 
 	def __init__(self, root: Root, closeRoot: function, weights: Weights, 
