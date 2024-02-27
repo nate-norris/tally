@@ -75,11 +75,11 @@ class GuiDirector():
 			frame_grid)
 		
 		# builder pattern for frame
-		builder = Builder(window.root, bg, fg, self.logic)
-		builder.frameSetup(builder_geo)
-		builder.addFrame(name) #create frame in root
+		builder = Builder(window.root, builder_geo, bg, fg, self.logic)
+		builder.frameInit(name, frame_grid)
+		builder.frameGridLayout()
+		builder.frameLogic()
 		builder.frameWidgets() #add widgets
-		builder.frameLayout() # widget layout management
 
 		# add builder to dict reference also contained in logic
 		self.builders[name] = builder
