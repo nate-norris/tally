@@ -17,4 +17,3 @@ from .message_box import MessageBox
 from .root import Root
 from .weights import Weights
 from .window_details import WindowDetails
-
