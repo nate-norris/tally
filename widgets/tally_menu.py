@@ -12,17 +12,17 @@ from __future__ import annotations
 from widgets import TkMenuBuilder, MenuCommand, MenuCascade
 from modals.proc_help import ProcurementHelpModal
 from modals.planned_errors import PlannedErrorsModal
+from gui import Root
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
 	from tkinter import Menu as tkMenu
-	from ttkthemes import ThemedTk
 
-def getMenuFromRoot(root: ThemedTk) -> tkMenu:
+def getMenuFromRoot(root: Root) -> tkMenu:
 	""" Generate a tkinter Menu from dict of MenuCommand and MenuCascade.
 
 	:param root: root of window
-	:type root: ThemedTk
+	:type root: Root
 	:return: custom menu for tally application
 	:rtype: tkMenu
 	"""
