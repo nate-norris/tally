@@ -10,16 +10,14 @@ Created on 23 Feb 2024
 from __future__ import annotations
 import tkinter as tk
 
-from typing import TYPE_CHECKING
-if TYPE_CHECKING:
-	from ttkthemes import ThemedTk
+from gui.root import Root
 
 class TkMenuBuilder(tk.Menu):
-	def __init__(self, root: ThemedTk, menu_items: dict):
+	def __init__(self, root: Root, menu_items: dict):
 		""" initialize and call create menu
 
 		:param root: root of window
-		:type root: ThemedTk
+		:type root: Root
 		:param menu_items: dictionary of labels to MenuCommand or MenuCascade
 		:type menu_items: dict
 		:raises ValueError: incorrect dictionary structure supplied
