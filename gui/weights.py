@@ -12,8 +12,8 @@ Created on 26 Feb 2024
 from typing import NamedTuple
 
 class Weights(NamedTuple):
-	row: tuple
-	column: tuple
+	row: tuple # weights for rows
+	column: tuple # weights for columns
 
 	def isValid(self) -> bool:
 		"""self is the member of enumeration
