@@ -8,5 +8,4 @@ Created on 7 Dec 2020
 
 """ classes needed for package export
 """
-from .tkinter_menu import TkMenuBuilder, MenuCommand, MenuCascade
 from .tally_menu import getMenuFromRoot
