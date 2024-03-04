@@ -50,7 +50,7 @@ class MainBuilder(AbsFrameBuilder):
 		tal_p = 10
 		tal_ratio = 0.12
 
-		frm0 = tk.Frame(self.frame, bg=self.bg)
+		frm0 = tk.Frame(self.frame, bg=self.BG)
 		frm0.grid(row=0, column=0, sticky="nsew", padx=10, pady=(tal_p, 0))
 		frm0.grid_rowconfigure(0, weight=1, pad=0, uniform="row")
 		frm0.grid_columnconfigure(0, weight=30, pad=0, uniform="column")
@@ -82,7 +82,8 @@ class MainBuilder(AbsFrameBuilder):
 		frm0_2_1 = tk.Frame(frm0_2_base)
 		frm0_2_1.pack(side=tk.LEFT)
 		self.img = iconPilImageTk(tally_height, tally_height)
-		placeCanvasIconInParent(frm0_2_1, self.img, self.BG, tally_height, tally_height)
+		placeCanvasIconInParent(frm0_2_1, self.img, self.BG, tally_height, 
+			tally_height)
 
 		# tally text
 		frm0_2_2 = tk.Frame(frm0_2_base, bg=self.BG)
