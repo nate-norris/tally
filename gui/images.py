@@ -12,9 +12,7 @@ from tkinter import PhotoImage as TkPhoto
 from PIL import Image as PILImage
 from PIL.ImageTk import PhotoImage
 
-from typing import TYPE_CHECKING
-if TYPE_CHECKING:
-	from gui.root import Root
+from gui.root import Root
 
 def iconPhoto() -> TkPhoto:
 	""" Standard icon for application. To properly generate must be called
