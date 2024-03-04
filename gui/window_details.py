@@ -11,9 +11,9 @@ Created on 26 Feb 2024
 from typing import NamedTuple
 from gui.geo import Geo
 from gui.weights import Weights
-from ttkthemes import ThemedTk
+from gui.root import Root
 
 class WindowDetails(NamedTuple):
-	root: ThemedTk
+	root: Root
 	geo: Geo
 	weights: Weights
