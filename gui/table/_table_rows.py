@@ -10,26 +10,19 @@ Created on 25 Mar 2024
 :license: BSD 3-Clause
 """
 from dataclasses import dataclass, field
-from typing import Optional, Dict
+from typing import Optional
 
 from colors import TableColors
-from _row_widgets import _DynamicRow
-from _events import _EventBinding
-from _widget import AnyWidget
-
-# Key for row automatically uses row index by order of adding
-#	starting at 0 and going to len(self._rows)-1. Any new rows are added at
-#	len(self._rows).
-# Alternate key can be supplied by the caller as a string.
-RowKey = int | str
+from _row import _DynamicRow
+from _types import Widgets, RowDict, Bindings, RowKey
 
 @dataclass
 class _TableRows:
 	""" handle row widgets inside of table """
 
 	_color_ref: TableColors # color settings reference for bg updates
-	_mod_indexes: tuple[int] # which columns require refresh
-	_rows: Dict[RowKey, _DynamicRow] = field(init=False) # all rows
+	_bg_mod_ref: tuple[int]  # 
+	_rows: RowDict = field(init=False) # all rows
 
 	def __post_init__(self):
 		""" initialize empty table rows """
@@ -47,6 +40,10 @@ class _TableRows:
 		if key is None:
 			key = len(self) # defaults to last index if none supplied
 		self._rows[key] = table_row
+
+		# verify bindings supplied
+		if table_row.bindings is not None: 
+			_TableRows._bindEvents(table_row.widgets, table_row.bindings)
 
 	def dropRowReference(self, row_key: RowKey = -1):
 		""" delete row based off provided row key
@@ -74,17 +71,9 @@ class _TableRows:
 		self._rows[key].frame.pack_forget()
 		# delete from memory
 		del self._rows[key]
-		self.redrawRowWidgets()
+		self.redrawRowBackgrounds()
 
-	def __len__(self) -> int:
-		""" override of len function for current count of table rows
-
-		:return: length (in row keys) of the table
-		:rtype: int
-		"""
-		return len(self._rows.keys())
-
-	def redrawRowWidgets(self):
+	def redrawRowBackgrounds(self):
 		"""
 		Called in the event of row widgets needing refresh of background color.
 		Will only update columns that have been specified for modification
@@ -94,23 +83,31 @@ class _TableRows:
 
 		for _, row_widget in self._rows.items():
 			# color mod index widgets
-			[row_widget.widgets[i].configure(bg=self.color_ref.current)  
-				for i in self._mod_indexes]
-			row_widget.bg = self.color_ref.current # store color reference
+			[row_widget.widgets[i].configure(bg=self._color_ref.current)  
+				for i in self._bg_mod_ref]
+			row_widget.bg = self._color_ref.current # store color reference
 
 			self._color_ref.updateRowColor() # next row color
 
 	@staticmethod
-	def bindEvents(widgets: tuple[AnyWidget], bindings: tuple[_EventBinding]):
+	def _bindEvents(widgets: Widgets, bindings: Bindings):
 		""" Iterate through all widgets and apply each bindings sequence and
 		functions. Use of lambda and partial can be used for function 
 		assignment.
 
 		:param widgets: tuple of widgets
-		:type widgets: tuple[AnyWidget]
+		:type widgets: Widgets
 		:param bindings: tuple of _EventBinding containing sequence and func
-		:type bindings: tuple[_EventBinding]
+		:type bindings: Bindings
 		"""
 		for widget in widgets:
 			for b in bindings:
 				widget.bind(sequence=b.sequence, func=b.func)
+
+	def __len__(self) -> int:
+		""" override of len function for current count of table rows
+
+		:return: length (in row keys) of the table
+		:rtype: int
+		"""
+		return len(self._rows.keys())
