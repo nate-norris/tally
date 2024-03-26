@@ -1,0 +1,33 @@
+"""
+Dataclass containing settings for the table. To be supplied on table
+initialization.
+
+Created on 25 Mar 2024
+
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+"""
+from dataclasses import dataclass
+
+from colors import TableColors
+from geo_table import GeoChanging
+
+@dataclass
+class TableSettings:
+	""" all table settings """
+	column_names: tuple[str]
+	column_weights: tuple[int]
+	bg_update_indexes: tuple[int] # specific columns for bg refresh
+	colors: TableColors
+	geo: GeoChanging
+
+	def __post_init__(self):
+		""" determine proper initialization
+
+		:raises ValueError: _description_
+		"""
+		if not(sum(self.column_weights) == 100) or \
+			not(len(self.column_names)==len(self.column_weights)) or \
+			len(self.bg_update_indexes) > len(self.column_names):
+			raise ValueError("Incorrect settings supplied. Check indexes.")
