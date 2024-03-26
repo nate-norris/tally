@@ -30,7 +30,7 @@ class FYCYLabels(IntEnum):
 	FIVE_YEAR_ADD: int = 4
 
 	def shortlabel(func: function) -> list:
-		""" WRAPPER function
+		""" WRAPPER FUNCTION
 		returns shortened FY/CY label
 		ex: FY2014 -> FY14
 
