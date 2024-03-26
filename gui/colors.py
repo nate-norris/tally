@@ -8,7 +8,6 @@ Created on 26 Feb 2024
 :license: BSD 3-Clause
 """
 from enum import StrEnum
-from typing import NamedTuple
 
 class GuiColors(StrEnum):
 	########################################################################
@@ -26,22 +25,6 @@ class GuiColors(StrEnum):
 	
 	RED: str = 'red2'
 	MATRIX_GREEN: str = 'green4'
-
-class TableColors(NamedTuple):
-	""" colors for scrolling table """
-
-	header: str # column header
-	primary: str # row color primary
-	alternate: str # alternating row color
-	highlight: str # highlight selection
-	current: str = primary
-
-	@classmethod
-	def updateCurrent(cls):
-		if cls.current == cls.primary:
-			cls.current = cls.alternate
-		else:
-			cls.current = cls.primary
 
 if __name__ == "__main__":
 	# examples of all colors for app color selection
