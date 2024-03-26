@@ -10,6 +10,7 @@ Created on 26 Mar 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
+from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
@@ -22,6 +23,7 @@ class _DynamicRow:
 	frame: tk.Frame
 	bg: str # background color
 	widgets: Widgets # default widgets in row
+	bindings: function # bindings to widgets
 
 	def addAttribute(self, name: str, value: Any):
 		""" Dynamically add additional attributes to the row object for table
