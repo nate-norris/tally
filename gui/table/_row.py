@@ -14,19 +14,19 @@ from dataclasses import dataclass
 from typing import Any
 
 import tkinter as tk
-
-from _widget import AnyWidget # store either tk or ttk widgets
+from _types import Widgets # tuple of either tk or ttk widgets
 
 @dataclass
 class _DynamicRow:
 	""" References for widgets inside of a table row. """
 	frame: tk.Frame
 	bg: str # background color
-	widgets: tuple[AnyWidget] # default widgets in row
+	widgets: Widgets # default widgets in row
 
 	def addAttribute(self, name: str, value: Any):
 		""" Dynamically add additional attributes to the row object for table
 		tracking purposes.
+		TODO test this
 
 		:param name: name of the attribute
 		:type name: str
