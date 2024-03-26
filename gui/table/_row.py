@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import tkinter as tk
-from _widgets import Widgets # tuple of either tk or ttk widgets
+from gui.table.widgets import Widgets # tuple of either tk or ttk widgets
 
 @dataclass
 class _DynamicRow:

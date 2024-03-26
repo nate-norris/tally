@@ -9,5 +9,5 @@ Created on 26 Mar 2024
 """
 
 # tkinter sequence events
-from _events import _EventBinding
-Bindings = tuple[_EventBinding]
+from gui.table.events import EventBinding
+Bindings = tuple[EventBinding]

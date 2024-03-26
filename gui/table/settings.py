@@ -10,8 +10,8 @@ Created on 25 Mar 2024
 """
 from dataclasses import dataclass
 
-from colors import TableColors
-from geo_table import GeoChanging
+from gui.table.colors import TableColors
+from gui.table.geo_table import GeoChanging
 
 @dataclass
 class TableSettings:

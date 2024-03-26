@@ -12,10 +12,10 @@ Created on 25 Mar 2024
 from dataclasses import dataclass, field
 from typing import Optional, Dict
 
-from colors import TableColors
-from _row import _DynamicRow
-from _widgets import Widgets
-from _bindings import Bindings
+from gui.table.colors import TableColors
+from gui.table._row import _DynamicRow
+from gui.table.widgets import Widgets
+from gui.table.bindings import Bindings
 
 # Key for row automatically uses row index by order of adding
 #	starting at 0 and going to len(self._rows)-1. Any new rows are added at
@@ -105,7 +105,7 @@ class _TableRows:
 
 		:param widgets: tuple of widgets
 		:type widgets: Widgets
-		:param bindings: tuple of _EventBinding containing sequence and func
+		:param bindings: tuple of EventBinding containing sequence and func
 		:type bindings: Bindings
 		"""
 		for widget in widgets:

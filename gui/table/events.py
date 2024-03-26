@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 @dataclass
-class _EventBinding:
+class EventBinding:
 	""" bind widgets to events """
 	sequence: 'str'
 	func: function

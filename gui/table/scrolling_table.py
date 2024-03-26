@@ -15,14 +15,14 @@ from functools import wraps
 import tkinter as tk
 from tkinter import ttk as ttk
 
-from settings import TableSettings
-from geo_table import GeoChanging
-from colors import TableColors
-from _table_rows import _TableRows, RowKey
-from _row import _DynamicRow
-from _events import _EventBinding
-from _widgets import Widgets
-from _bindings import Bindings
+from gui.table.settings import TableSettings
+from gui.table.geo_table import GeoChanging
+from gui.table.colors import TableColors
+from gui.table._table_rows import _TableRows, RowKey
+from gui.table._row import _DynamicRow
+from gui.table.events import EventBinding
+from gui.table.widgets import Widgets
+from gui.table.bindings import Bindings
 
 class ScrollingTable(ABC):
 	###########################################################################
@@ -243,10 +243,10 @@ if __name__ == "__main__":
 
 			widgets = (l1, l2, l3, l4, l5)
 			bindings = (
-				#_EventBinding('<Button-3>', partial(self.bindOne, 'chuck norris')),
-				_EventBinding('<Button-3>', lambda event: self.deleteRow(row_key=row_key)),
-			   _EventBinding('<Button-1>', lambda event: self.bindTwo()),
-			   _EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
+				#EventBinding('<Button-3>', partial(self.bindOne, 'chuck norris')),
+				EventBinding('<Button-3>', lambda event: self.deleteRow(row_key=row_key)),
+			   EventBinding('<Button-1>', lambda event: self.bindTwo()),
+			   EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
 			)
 			return(widgets, bindings)
 
