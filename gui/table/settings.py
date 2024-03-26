@@ -18,7 +18,9 @@ class TableSettings:
 	""" all table settings """
 	column_names: tuple[str]
 	column_weights: tuple[int]
-	bg_update_indexes: tuple[int] # specific columns for bg refresh
+	# not all widgets require bg update
+	# indexes will be supplied by user
+	bg_update_indexes: tuple[int]
 	colors: TableColors
 	geo: GeoChanging
 
