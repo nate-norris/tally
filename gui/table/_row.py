@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from typing import Any
 
 import tkinter as tk
-from _types import Widgets # tuple of either tk or ttk widgets
+from _widgets import Widgets # tuple of either tk or ttk widgets
 
 @dataclass
 class _DynamicRow:
@@ -28,7 +28,6 @@ class _DynamicRow:
 	def addAttribute(self, name: str, value: Any):
 		""" Dynamically add additional attributes to the row object for table
 		tracking purposes.
-		TODO test this
 
 		:param name: name of the attribute
 		:type name: str
