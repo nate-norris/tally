@@ -11,5 +11,6 @@ Created on 26 Feb 2024
 from typing import NamedTuple
 
 class Geo(NamedTuple):
+	""" set window geo """
 	width: int
 	height: int
