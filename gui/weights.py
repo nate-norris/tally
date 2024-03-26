@@ -23,18 +23,3 @@ class Weights(NamedTuple):
 		:rtype: bool
 		"""
 		return sum(self.row) == 100 and sum(self.column) == 100
-	
-
-class TableColumnWeights(NamedTuple):
-	""" names and columns for table """
-	names: tuple # names for each column
-	column: tuple # weights for column
-
-	def isValid(self) -> bool:
-		"""self is the member of enumeration
-
-		:return: True if values sum to 100 and column names align,
-		False otherwise
-		:rtype: bool
-		"""
-		return sum(self.column) == 100 and len(self.names)==len(self.column)
