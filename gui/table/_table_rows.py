@@ -35,19 +35,20 @@ class _TableRows:
 		""" initialize empty table rows """
 		self._rows = dict()
 
-	def addRowReference(self, table_row: _DynamicRow, key: Optional[str]=None):
+	def addRowReference(self, table_row: _DynamicRow, 
+		key: Optional[RowKey]=None):
 		""" track row at supplied key for future access and updates.
 
 		:param table_row: row object
 		:type table_row: _DynamicRow
 		:param key: key to reference row, defaults to None
-		:type key: Optional[str], optional
+		:type key: Optional[RowKey], optional
 		"""
 		if key is None:
 			key = len(self) # defaults to last index if none supplied
 		self._rows[key] = table_row
 
-	def dropRowWidgets(self, row_key: RowKey = -1):
+	def dropRowReference(self, row_key: RowKey = -1):
 		""" delete row based off provided row key
 
 		:param row_key: index of key or -1 for last index, defaults to -1
