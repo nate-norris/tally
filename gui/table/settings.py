@@ -20,9 +20,11 @@ class TableSettings:
 	column_weights: tuple[int]
 	# not all widgets require bg update
 	# indexes will be supplied by user
-	bg_update_indexes: tuple[int]
-	colors: TableColors
-	geo: GeoChanging
+	bg_update_indexes: tuple[int] = ()
+	# default colors
+	colors: TableColors = \
+		TableColors('#5F5E61', '#DCDCDC', '#C0C0C0', '#0099cc') 
+	geo: GeoChanging = GeoChanging(0, 0) # internal reference to dimensions
 
 	def __post_init__(self):
 		""" determine proper initialization

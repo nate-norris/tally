@@ -16,7 +16,6 @@ import tkinter as tk
 from tkinter import ttk as ttk
 
 from gui.table.settings import TableSettings
-from gui.table.geo_table import GeoChanging
 from gui.table.colors import TableColors
 from gui.table._table_rows import _TableRows, RowKey
 from gui.table._row import _DynamicRow
@@ -271,7 +270,6 @@ if __name__ == "__main__":
 		(20, 20, 20, 20, 20), # column weightings
 		(0, 1,  2, 3, 4), # background update widgets
 		tc, # colors
-		GeoChanging(0, 0) #original size
 	)
 	
 	root = tk.Tk()
