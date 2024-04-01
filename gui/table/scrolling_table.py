@@ -241,15 +241,15 @@ if __name__ == "__main__":
 
 		def _addRow(self, row_frame: tk.Frame, *args, row_key: Optional[RowKey]=None, **kwarg):
 			a1, a2, a3, a4, a5 = args
-			l1 = tk.Label(row_frame, text=str(a1), bg=self.settings.colors.current)
+			l1 = tk.Label(row_frame, text=str(a1), bg=self.current_bg)
 			l1.grid(row=0, column=0, sticky='nsew')
-			l2 = tk.Label(row_frame, text=str(a2), bg=self.settings.colors.current)
+			l2 = tk.Label(row_frame, text=str(a2), bg=self.current_bg)
 			l2.grid(row=0, column=1, sticky='nsew')
-			l3 = tk.Label(row_frame, text=str(a3), bg=self.settings.colors.current)
+			l3 = tk.Label(row_frame, text=str(a3), bg=self.current_bg)
 			l3.grid(row=0, column=2, sticky='nsew')
-			l4 = tk.Label(row_frame, text=str(a4), bg=self.settings.colors.current)
+			l4 = tk.Label(row_frame, text=str(a4), bg=self.current_bg)
 			l4.grid(row=0, column=3, sticky='nsew')
-			l5 = tk.Label(row_frame, text=str(a5), bg=self.settings.colors.current)
+			l5 = tk.Label(row_frame, text=str(a5), bg=self.current_bg)
 			l5.grid(row=0, column=4, sticky='nsew')
 
 			widgets = (l1, l2, l3, l4, l5)
