@@ -10,9 +10,8 @@ Created on 25 Mar 2024
 from .bindings import Bindings
 from .colors import TableColors
 from .events import EventBinding
-from .geo_table import GeoChanging
 from .settings import TableSettings
 from .scrolling_table import ScrollingTable
-from .widgets import Widgets
+from .widgets import Widgets, AnyWidget
 from ._table_rows import RowKey
 
