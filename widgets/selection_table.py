@@ -9,9 +9,12 @@ Created on 26 Mar 2024
 :license: BSD 3-Clause
 """
 from typing import TYPE_CHECKING, Optional, Tuple
+from functools import partial
 
 import tkinter as tk
-from tally.gui.table import ScrollingTable, TableSettings, RowKey, EventBinding, Widgets, Bindings
+from tkinter import ttk
+
+from gui.table import ScrollingTable, TableSettings, RowKey, EventBinding, Widgets, Bindings
 from report_strategy.fy_cy import FYCYLabels
 from tally_reports import TallyReports
 
@@ -30,11 +33,9 @@ class ReportSelectionTable(ScrollingTable):
 		"""
 		super().__init__(parent, settings)
 		self.selections = dict() # selections for reports
-		self.standard_fy = FYCYLabels.allLabels()
 
-		for report_id, headers in TallyReports.REPORTS.items():
-			print(headers)
-			#super().addRow(report_id, headers['title'], headers['description'], self.standard_fy)
+	def updateMenuEnd(self, _id):
+		pass
 
 	def _addRow(self, row_frame: tk.Frame, *args, 
 		row_key: Optional[RowKey]=None, **kwargs) \
@@ -42,6 +43,7 @@ class ReportSelectionTable(ScrollingTable):
 		"""ABSTRACT METHOD
 		Implement to add any and all custom widgets within a concrete table
 		row. Args and kwargs can be added for any additional parameters.
+		NOTE: adding internal y padding will modify canvas height.
 
 		:param row_frame: _description_
 		:type row_frame: tk.Frame
@@ -52,18 +54,43 @@ class ReportSelectionTable(ScrollingTable):
 		reference.
 		:rtype: Tuple[Widgets, Bindings|None]
 		"""
-		a1, a2, a3, a4, a5 = args
-		l1 = tk.Label(row_frame, text=str(a1), bg=self.settings.colors.current)
-		l1.grid(row=0, column=0, sticky='nsew')
-		l2 = tk.Label(row_frame, text=str(a2), bg=self.settings.colors.current)
-		l2.grid(row=0, column=1, sticky='nsew')
-		l3 = tk.Label(row_frame, text=str(a3), bg=self.settings.colors.current)
-		l3.grid(row=0, column=2, sticky='nsew')
-		l4 = tk.Label(row_frame, text=str(a4), bg=self.settings.colors.current)
-		l4.grid(row=0, column=3, sticky='nsew')
-		l5 = tk.Label(row_frame, text=str(a5), bg=self.settings.colors.current)
-		l5.grid(row=0, column=4, sticky='nsew')
+		id_, title, description, fy_range = args[0], args[1], args[2], args[3]
 
+		l1 = tk.Label(row_frame, text=title, bg=self.current_bg)
+		l1.grid(row=0, column=0, sticky='nsew')
+
+		l2 = tk.Label(row_frame, text=description, bg=self.current_bg)
+		l2.grid(row=0, column=1, sticky='nsew')
+
+		start = tk.StringVar()
+		f1 = tk.Frame(row_frame, bg=self.current_bg)
+		f1.grid(row=0, column=2, sticky='nsew')
+		optionStart = ttk.OptionMenu(f1, start, fy_range[0], *fy_range, \
+			command=partial(self.updateMenuEnd, id_))
+		optionStart.config(width=10)
+		optionStart.pack()
+		
+		adjusted = ['N/A',] + fy_range[1:] #dont include same FY
+		end = tk.StringVar()
+		f2 = tk.Frame(row_frame, bg=self.current_bg)
+		f2.grid(row=0, column=3, sticky='nsew')
+		optionEnd = ttk.OptionMenu(f2, end, adjusted[0], *adjusted)
+		optionEnd.config(width=10)
+		optionEnd.pack()
+		
+		var1 = tk.BooleanVar(value=False)
+		tk.Checkbutton(row_frame, text='', variable=var1, bg=self.current_bg)\
+			.grid(row=0, column=4, sticky='nsew')
+		
+		var2 = tk.BooleanVar(value=False)
+		tk.Checkbutton(row_frame, text='', variable=var2, bg=self.current_bg)\
+			.grid(row=0, column=5, sticky='nsew')
+
+		#selection = [id_, start, end, end_menu, f4_1, var1, var2, \
+		#	title, description]
+		#self.selections[id_] = selection
+
+		"""
 		widgets = (l1, l2, l3, l4, l5)
 		#bindings = (
 		#	#EventBinding('<Button-3>', partial(self.bindOne, 'chuck norris')),
@@ -71,7 +98,12 @@ class ReportSelectionTable(ScrollingTable):
 		#EventBinding('<Button-1>', lambda event: self.bindTwo()),
 		#EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
 		#)
-		return(widgets, None)
+
+
+		"""
+
+		
+		return((), None)
 	
 	def deleteRow(self, *args, row_key: RowKey = -1, **kwargs):
 		"""ABSTRACT METHOD
