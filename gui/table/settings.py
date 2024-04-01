@@ -13,7 +13,8 @@ from gui.table.geo_table import GeoChanging
 
 class TableSettings:
 	""" all table settings for ScrollingTable """
-	__slots__ = ('column_names', 'column_weights', 'bg_update_indexes', 'colors', 'geo')
+	__slots__ = ('column_names', 'column_weights', 'bg_update_indexes', \
+		'colors', 'geo')
 
 	def __init__(self, names: tuple[str], weights: tuple[int],
 		bg_indexes: tuple[int] = () ,
