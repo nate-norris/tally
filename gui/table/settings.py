@@ -28,7 +28,7 @@ class TableSettings:
 		colors: TableColors =
 			TableColors('#5F5E61', '#DCDCDC', '#C0C0C0', '#0099cc')
 		):
-		"""_summary_
+		"""verify correct settings supplied.
 
 		:param names: column names
 		:type names: tuple[str]
