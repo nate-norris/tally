@@ -15,7 +15,11 @@ from dataclasses import dataclass
 from typing import Any
 
 import tkinter as tk
-from gui.table.widgets import Widgets, AnyWidget
+
+try:
+	from gui.table.widgets import Widgets, AnyWidget
+except ModuleNotFoundError:
+	from widgets import Widgets, AnyWidget
 
 @dataclass
 class _DynamicRow:
