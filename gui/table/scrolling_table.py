@@ -123,8 +123,9 @@ class ScrollingTable(ABC):
 		self.canvas.delete('all')
 		self.canvas_frame.configure(height=self.settings.geo.height)
 		
-		self.canvas.create_window(0, 0, width=self.settings.geo.width, \
-			height=self.settings.geo.height, window= self.canvas_frame, anchor=tk.NW)
+		self.canvas.create_window(0, 0, width=self.settings.geo.width,
+			height=self.settings.geo.height, window=self.canvas_frame, 
+			anchor=tk.NW)
 		
 		self._refresh()
 
@@ -168,6 +169,7 @@ class ScrollingTable(ABC):
 		"""ABSTRACT METHOD
 		Implement to add any and all custom widgets within a concrete table
 		row. Args and kwargs can be added for any additional parameters.
+		NOTE: adding internal y padding will modify canvas height.
 
 		:param row_frame: _description_
 		:type row_frame: tk.Frame
