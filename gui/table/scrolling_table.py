@@ -15,13 +15,21 @@ from functools import wraps
 import tkinter as tk
 from tkinter import ttk as ttk
 
-from gui.table.settings import TableSettings
-from gui.table.colors import TableColors
-from gui.table._table_rows import _TableRows, RowKey
-from gui.table._row import _DynamicRow
-from gui.table.events import EventBinding
-from gui.table.widgets import Widgets
-from gui.table.bindings import Bindings
+try:
+	from gui.table.settings import TableSettings
+	from gui.table._table_rows import _TableRows, RowKey
+	from gui.table._row import _DynamicRow
+	from gui.table.events import EventBinding
+	from gui.table.widgets import Widgets, AnyWidget
+	from gui.table.bindings import Bindings
+except Exception:
+	from settings import TableSettings
+	from _table_rows import _TableRows, RowKey
+	from _row import _DynamicRow
+	from events import EventBinding
+	from widgets import Widgets, AnyWidget
+	from bindings import Bindings
+
 
 class ScrollingTable(ABC):
 	###########################################################################
@@ -31,11 +39,6 @@ class ScrollingTable(ABC):
 	###########################################################################
 	__slots__ = ('settings', 'canvas', 'canvas_frame', '_table_rows')
 
-	HEADER_HEIGHT = 30
-	ROW_HEIGHT = 30
-	ROW_PADDING = 2
-	SCROLLER_WIDTH = 22
-
 	def __init__(self, parent: tk.Frame, settings: TableSettings):
 		""" init scrolling table
 
@@ -44,14 +47,14 @@ class ScrollingTable(ABC):
 		:param settings: all settings for the table
 		:type settings: TableSettings
 		"""
-		parent.configure(bg='red')
 		self.settings = settings
-		self._table_rows = _TableRows(self.settings.colors, 
-			self.settings.bg_update_indexes)
+		# all indexes of columns
+		bg_update_indexes = [x for x in range(0, len(settings.column_names))]
+		self._table_rows = _TableRows(self.settings.colors, bg_update_indexes)
 
 		# keep canvas references for updates
-		self.canvas, self.canvas_frame = ScrollingTable._configureOuterTable(
-			parent, settings)
+		self.canvas, self.canvas_frame = \
+			ScrollingTable._configureOuterTable(parent, settings)
 		self.canvas.bind(sequence='<Configure>', func=self._windowSized)
 
 	@staticmethod
@@ -67,13 +70,13 @@ class ScrollingTable(ABC):
 		:return: canvas and canvas frame for widget handling
 		:rtype: Tuple[tk.Canvas, tk.Frame]
 		"""
-		header_frame = tk.Frame(frame, height=ScrollingTable.HEADER_HEIGHT)
+		header_frame = tk.Frame(frame, height=table_settings.HEADER_HEIGHT)
 		header_frame.pack(anchor=tk.N, expand=False, fill=tk.X)
 
 		# align scroller to blank frame vice last column
 		blank_frame = tk.Frame(header_frame, 
-			width=ScrollingTable.SCROLLER_WIDTH, height=
-			ScrollingTable.HEADER_HEIGHT, bg=table_settings.colors.header)
+			width=table_settings.SCROLLER_WIDTH, height=
+			table_settings.HEADER_HEIGHT, bg=table_settings.colors.header)
 		blank_frame.pack(side=tk.RIGHT, expand=False)
 
 		# column names and weights
@@ -106,20 +109,20 @@ class ScrollingTable(ABC):
 
 	def _windowSized(self, event: tk.Event):
 		""" update canvas size on window change event
-		NOTE must be called upon every row add but width is only adjusted
-			after users creates binding. event_generate does not report 
-			proper width so last width is saved. height of canvas is dependent
-			on the number of rows added
+		NOTE Width is only adjusted after users creates binding. event_generate
+			does not report proper width so last width is saved. height of 
+			canvas determined by sum of tallest row widgets.
 		:param event: resize or move tkinter event called from Configure
 		sequence binding.
 		:type event: tk.Event
 		"""
 		# store in case no event width provided
+		#	retrieved from canvas frame
 		if event.width != 0:
 			self.settings.geo.width = event.width
-		self.settings.geo.height = (ScrollingTable.ROW_HEIGHT + \
-			ScrollingTable.ROW_PADDING) * len(self._table_rows)
-		
+		self.settings.geo.height = self._table_rows.rowHeightSum()
+		print(self.settings.geo.height)
+
 		self.canvas.delete('all')
 		self.canvas_frame.configure(height=self.settings.geo.height)
 		
@@ -139,37 +142,35 @@ class ScrollingTable(ABC):
 		"""
 		# setup row
 		row_frame = tk.Frame(self.canvas_frame, bg='white'
-			, pady=ScrollingTable.ROW_PADDING/2)
+			, pady=self.settings.ROW_PADDING/2)
 		for i, weight in enumerate(self.settings.column_weights):
 			row_frame.grid_columnconfigure(i, weight=int(weight*100), pad=0, \
 				uniform='column') #minsize=
 		row_frame.grid_rowconfigure(0, weight=1, pad=0, minsize=\
-			ScrollingTable.ROW_HEIGHT, uniform='row')
+			self.settings.ROW_MIN_HEIGHT, uniform='row')
 		row_frame.pack(expand=True, fill=tk.X, anchor=tk.N)
-
 		# add widgets to row
-		widgets, bindings = self._addRow(row_frame, *args, row_key=row_key, **kwargs) #widgets defined in frame
+		# returns widgets, function bindings, and determining height widget
+		#TODO height widget should not override min height of row which it is currently
+		widgets, bindings, height_widget = \
+			self._addRow(row_frame, *args, row_key=row_key, **kwargs) #widgets defined in frame
+
 		# reference row widgets
 		self._table_rows.addRowReference(
-			_DynamicRow(row_frame, self.settings.colors.current, widgets, bindings),
+			_DynamicRow(row_frame, self.settings.colors.current, widgets, bindings, height_widget),
 			key=row_key
 		)
 
 		self.settings.colors.updateRowColor() # swap primary and alternate
-		
-		# note works great for delete, wont add if off after deleting though
-		#update height dimensions
-		self.canvas.event_generate('<Configure>', when='tail') 
 		self._refresh()
 
 	@abstractmethod
 	def _addRow(self, row_frame: tk.Frame, *args, 
 		row_key: Optional[RowKey]=None, **kwargs) \
-		-> Tuple[Widgets, Bindings|None]:
+		-> Tuple[Widgets, Bindings|None, AnyWidget]:
 		"""ABSTRACT METHOD
 		Implement to add any and all custom widgets within a concrete table
 		row. Args and kwargs can be added for any additional parameters.
-		NOTE: adding internal y padding will modify canvas height.
 
 		:param row_frame: _description_
 		:type row_frame: tk.Frame
@@ -177,8 +178,8 @@ class ScrollingTable(ABC):
 		defaults to None
 		:type row_key: Optional[RowKey], optional
 		:return: widgets and event bindings, if any, to be added to row
-		reference.
-		:rtype: Tuple[Widgets, Bindings|None]
+		reference. Widget with heighest height for height update reference.
+		:rtype: Tuple[Widgets, Bindings|None, AnyWidget]
 		"""
 		pass
 
@@ -198,7 +199,7 @@ class ScrollingTable(ABC):
 			# delete row and redraw table
 			self._table_rows.dropRowReference(row_key)
 			self._refresh()
-			#update height dimensions
+			#update height dimensions, would leave last row empty if not called
 			self.canvas.event_generate('<Configure>', when='tail') 
 
 			# call the wrapping function
@@ -219,7 +220,7 @@ class ScrollingTable(ABC):
 		pass
 
 	def _refresh(self):
-		''' will update scroll area based off canvas size '''
+		""" will update scroll area based off canvas size """
 		self.canvas.configure(scrollregion=self.canvas.bbox('all'))
 
 	@property
@@ -234,9 +235,9 @@ class ScrollingTable(ABC):
 
 # example usage of ScrollingTable
 if __name__ == "__main__":
-	#TODO below will not run with relative imports above, changes have been
-	#	implemented since tested last.
 	from functools import partial
+	import random, string
+
 	class TestTable(ScrollingTable):
 		def __init__(self, parent: tk.Frame, settings: TableSettings):
 			super().__init__(parent, settings)
@@ -251,7 +252,7 @@ if __name__ == "__main__":
 			l3.grid(row=0, column=2, sticky='nsew')
 			l4 = tk.Label(row_frame, text=str(a4), bg=self.current_bg)
 			l4.grid(row=0, column=3, sticky='nsew')
-			l5 = tk.Label(row_frame, text=str(a5), bg=self.current_bg)
+			l5 = tk.Label(row_frame, text=a5, bg=self.current_bg, wraplength=400)
 			l5.grid(row=0, column=4, sticky='nsew')
 
 			widgets = (l1, l2, l3, l4, l5)
@@ -261,7 +262,7 @@ if __name__ == "__main__":
 			   EventBinding('<Button-1>', lambda event: self.bindTwo()),
 			   EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
 			)
-			return(widgets, bindings)
+			return(widgets, bindings, l1)
 
 		@ScrollingTable.deleterowsetup
 		def deleteRow(self, row_key=-1):
@@ -276,20 +277,16 @@ if __name__ == "__main__":
 		def bindThree(self, key, event):
 			print('binding 3 current key: '+str(key))
 
-	# define table colors
-	tc = TableColors('#5F5E61', '#DCDCDC', '#C0C0C0', '#0099cc')
 	# define table settings
 	settings = TableSettings(
 		('A', 'B', 'C', 'D', 'E'), # column names
-		(20, 20, 20, 20, 20), # column weightings
-		(0, 1,  2, 3, 4), # background update widgets
-		tc, # colors
+		(10, 10, 10, 10, 60) # column weightings
 	)
 	
 	root = tk.Tk()
 	geo_string = "{}x{}+{}+{}".format(500, 500, 250, 250)
 	root.geometry(geo_string)
-	root.resizable(True, False) # set width or height resizable
+	root.resizable(True, True) # set width or height resizable
 
 	f = tk.Frame(root)
 	f.pack(fill=tk.BOTH, expand=True)
@@ -299,20 +296,23 @@ if __name__ == "__main__":
 	table = TestTable(f, settings)
 
 	rows = [
-		[1, 2, 3, 4, 5],
-		[5, 4, 3, 2, 1],
-		[1, 2, 3, 4, 5],
-		[5, 4, 3, 2, 1],
-		[1, 2, 3, 4, 5],
-		[5, 4, 3, 2, 1],
-		[1, 2, 3, 4, 5],
-		[5, 4, 3, 2, 1],
-		[1, 2, 3, 4, 5],
-		[5, 4, 3, 2, 1],
-		[1, 2, 3, 4, 5],
-		[5, 4, 3, 2, 1]
+		[1, 2, 3, 4],
+		[5, 4, 3, 2],
+		[1, 2, 3, 4],
+		[5, 4, 3, 2],
+		[1, 2, 3, 4],
+		[5, 4, 3, 2],
+		[1, 2, 3, 4],
+		[5, 4, 3, 2],
+		[1, 2, 3, 4],
+		[5, 4, 3, 2],
+		[1, 2, 3, 4],
+		[5, 4, 3, 2]
 	]
 	for i, r in enumerate(rows):
+		rand_string = ''.join(random.choice(string.ascii_lowercase) \
+			for i in range(random.randint(20, 300)))
+		r.append(rand_string) #add the generated string to row args
 		table.addRow(*r, row_key=i*10)
 
 	root.mainloop()
