@@ -18,11 +18,16 @@ from builders.builder_abstract import AbsFrameBuilder
 from widgets.reports_table import ReportsTableScroller
 from generator import ReportGenerator
 
+from tally_reports import TallyReports
+from report_strategy.fy_cy import FYCYLabels
+from gui.table import TableSettings
+from widgets.selection_table import ReportSelectionTable
+
 class MainBuilder(AbsFrameBuilder):
 	###########################################################################
 	# builder pattern implemented for Tally                                   #
 	###########################################################################
-	__slots__ = ('table', 'master_path', 'generator', 'img')
+	__slots__ = ('frame', 'table', 'master_path', 'generator', 'img')
 
 	def frameGridLayout(self):
 		"""ABSTRACT METHOD
@@ -37,7 +42,7 @@ class MainBuilder(AbsFrameBuilder):
 		"""ABSTRACT METHOD
 		Create any additional class parameters, traced vars, method calls
 		"""
-		self.table = None
+		self.table = None # instantiated in frameWidgets
 		self.master_path = tk.StringVar(value="")
 		self.generator = ReportGenerator(self.root, self.refreshModal, 
 			self.fonts)
@@ -46,6 +51,15 @@ class MainBuilder(AbsFrameBuilder):
 		"""ABSTRACT METHOD
 		Widgets initialized in parent frame.
 		"""
+		def placeReportTable(parent):
+			fys = FYCYLabels.allLabels()
+			settings = TableSettings(
+				("Title", "Description", "Start FY", "End FY", "Include", "Split Year"), \
+				(20, 40, 10, 10, 10, 10))
+			self.table =ReportSelectionTable(frm1_1, settings)
+			for report_id, headers in TallyReports.REPORTS.items():
+				self.table.addRow(report_id, headers['title'], headers['description'], fys)
+
 		# tally icon vars
 		tal_p = 10
 		tal_ratio = 0.12
@@ -105,21 +119,26 @@ class MainBuilder(AbsFrameBuilder):
 		frm1.pack_propagate(False)
 		frm1_1 = tk.Frame(frm1)
 		frm1_1.pack(side=tk.BOTTOM, fill=tk.BOTH, expand=True, pady=5, padx=20)
-		cols = ["Title", "Description", "Start FY", "End FY", "Include", "Split Year"]
-		wts = [0.2, 0.4, 0.1, 0.1, 0.1, 0.1]
-		widgets = [
-			tk.Label,
-			tk.Label,
-			tk.OptionMenu,
-			tk.OptionMenu,
-			tk.Checkbutton,
-			tk.Checkbutton,
-		]
-		self.table = ReportsTableScroller(
-			frm1_1, self.geo.width - 20 - 40, self.geo.height, cols, wts, widgets
-		)
-		self.table.populate()
-		self.table.pack()
+
+		#TODO working below to replace old table
+		placeReportTable(frm1_1)
+		
+
+		#cols = ["Title", "Description", "Start FY", "End FY", "Include", "Split Year"]
+		#wts = [0.2, 0.4, 0.1, 0.1, 0.1, 0.1]
+		#widgets = [
+		#	tk.Label,
+		#	tk.Label,
+		#	tk.OptionMenu,
+		#	tk.OptionMenu,
+		#	tk.Checkbutton,
+		#	tk.Checkbutton,
+		#]
+		#self.table = ReportsTableScroller(
+		#	frm1_1, self.geo.width - 20 - 40, self.geo.height, cols, wts, widgets
+		#)
+		#self.table.populate()
+		#self.table.pack()
 
 		# lower frame
 		frm2 = tk.Frame(self.frame, bg=self.BG)
