@@ -220,8 +220,20 @@ class ScrollingTable(ABC):
 		''' will update scroll area based off canvas size '''
 		self.canvas.configure(scrollregion=self.canvas.bbox('all'))
 
+	@property
+	def current_bg(self) -> str:
+		"""helper method for current background color assigned in table
+		settings.
+
+		:return: hex color string of current row color
+		:rtype: str
+		"""
+		return self.settings.colors.current
+
 # example usage of ScrollingTable
 if __name__ == "__main__":
+	#TODO below will not run with relative imports above, changes have been
+	#	implemented since tested last.
 	from functools import partial
 	class TestTable(ScrollingTable):
 		def __init__(self, parent: tk.Frame, settings: TableSettings):
