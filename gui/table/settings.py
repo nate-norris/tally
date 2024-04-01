@@ -47,13 +47,3 @@ class TableSettings:
 		# default colors
 		self.colors = colors
 		self.geo = GeoChanging(0, 0) # internal reference to dimensions
-
-	@property
-	def current_bg(self) -> str:
-		"""helper method for current background color assigned in table
-		settings.
-
-		:return: hex color string of current row color
-		:rtype: str
-		"""
-		return self.colors.current
