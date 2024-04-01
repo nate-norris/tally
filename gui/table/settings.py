@@ -8,43 +8,44 @@ Created on 25 Mar 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from gui.table.colors import TableColors
-from gui.table.geo_table import GeoChanging
+try:
+	from gui.table.colors import TableColors
+	from gui.table.geo_table import GeoChanging
+except ModuleNotFoundError:
+	from colors import TableColors
+	from geo_table import GeoChanging
 
 class TableSettings:
 	""" all table settings for ScrollingTable """
-	__slots__ = ('column_names', 'column_weights', 'bg_update_indexes', \
-		'colors', 'geo')
+	__slots__ = ('column_names', 'column_weights', 'colors', 'geo')
+	
+	HEADER_HEIGHT = 30
+	ROW_MIN_HEIGHT = 60 #NOTE override if min height differs
+	ROW_PADDING = 2
+	SCROLLER_WIDTH = 22
 
 	def __init__(self, names: tuple[str], weights: tuple[int],
-		bg_indexes: tuple[int] = () ,
 		colors: TableColors =
 			TableColors('#5F5E61', '#DCDCDC', '#C0C0C0', '#0099cc')
 		):
-		"""confirm proper settings supplied
+		"""_summary_
 
 		:param names: column names
 		:type names: tuple[str]
 		:param weights: column weights summing to 100 percent
 		:type weights: tuple[int]
-		:param bg_indexes: which columnn indexes in a row require refresh for 
-		bg updates, defaults to ()
-		:type bg_indexes: tuple[int], optional
 		:param colors: default colors for table, 
 		defaults to TableColors('#5F5E61', '#DCDCDC', '#C0C0C0', '#0099cc')
 		:type colors: TableColors, optional
 		:raises ValueError: Incorrect table settings supplied.
 		"""
+
 		if not(sum(weights) == 100) or \
-			not(len(names)==len(weights)) or \
-			len(bg_indexes) > len(names):
+			not(len(names)==len(weights)):
 			raise ValueError("Incorrect table settings supplied.")
 		
 		self.column_names = names
 		self.column_weights = weights
-		# not all widgets require bg update
-		# indexes will be supplied by user
-		self.bg_update_indexes = bg_indexes
 		# default colors
 		self.colors = colors
 		self.geo = GeoChanging(0, 0) # internal reference to dimensions
