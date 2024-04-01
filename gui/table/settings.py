@@ -13,12 +13,11 @@ from gui.table.geo_table import GeoChanging
 
 class TableSettings:
 	""" all table settings for ScrollingTable """
-	__slots__ = ('column_names', 'column_weights', 'bg_update_indexes', 
-		'colors', 'geo')
+	__slots__ = ('column_names', 'column_weights', 'bg_update_indexes', 'colors', 'geo')
 
-	def __init__(self, names: tuple[str], weights: tuple[int], 
-		bg_indexes: tuple[int] = () , 
-		colors: TableColors = 
+	def __init__(self, names: tuple[str], weights: tuple[int],
+		bg_indexes: tuple[int] = () ,
+		colors: TableColors =
 			TableColors('#5F5E61', '#DCDCDC', '#C0C0C0', '#0099cc')
 		):
 		"""confirm proper settings supplied
@@ -35,14 +34,13 @@ class TableSettings:
 		:type colors: TableColors, optional
 		:raises ValueError: Incorrect table settings supplied.
 		"""
-
 		if not(sum(weights) == 100) or \
 			not(len(names)==len(weights)) or \
 			len(bg_indexes) > len(names):
 			raise ValueError("Incorrect table settings supplied.")
 		
 		self.column_names = names
-		self.column_weights: weights
+		self.column_weights = weights
 		# not all widgets require bg update
 		# indexes will be supplied by user
 		self.bg_update_indexes = bg_indexes
