@@ -119,3 +119,7 @@ class _TableRows:
 		:rtype: int
 		"""
 		return len(self._rows.keys())
+	
+	def currentHeight(self) -> int:
+		return sum([x.frame.winfo_height() for x in self._rows.values()])
+			
