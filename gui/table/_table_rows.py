@@ -12,10 +12,16 @@ Created on 25 Mar 2024
 from dataclasses import dataclass, field
 from typing import Optional, Dict
 
-from gui.table.colors import TableColors
-from gui.table._row import _DynamicRow
-from gui.table.widgets import Widgets
-from gui.table.bindings import Bindings
+try:
+	from gui.table.colors import TableColors
+	from gui.table._row import _DynamicRow
+	from gui.table.widgets import Widgets
+	from gui.table.bindings import Bindings
+except ModuleNotFoundError:
+	from colors import TableColors
+	from _row import _DynamicRow
+	from widgets import Widgets
+	from bindings import Bindings
 
 # Key for row automatically uses row index by order of adding
 #	starting at 0 and going to len(self._rows)-1. Any new rows are added at
@@ -29,7 +35,7 @@ class _TableRows:
 	""" handle row widgets inside of table """
 
 	_color_ref: TableColors # color settings reference for bg updates
-	_bg_mod_ref: tuple[int]  # 
+	_bg_mod_ref: tuple[int]  # column indexes for bg update
 	_rows: RowDict = field(init=False) # all rows
 
 	def __post_init__(self):
@@ -120,6 +126,12 @@ class _TableRows:
 		"""
 		return len(self._rows.keys())
 	
-	def currentHeight(self) -> int:
+	def rowHeightSum(self) -> int:
+		""" TODO
+
+		:return: _description_
+		:rtype: int
+		"""
+		print(sum([x.frame.winfo_height() for x in self._rows.values()]))
 		return sum([x.frame.winfo_height() for x in self._rows.values()])
 			
