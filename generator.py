@@ -13,19 +13,19 @@ from tally_reports import TallyReports
 # report creation
 from metric_outputs import MetricOutputs
 # window
-from builders.gui_customization import GuiColors
+from gui import GuiColors, GuiFonts
 
 class ReportGenerator(object):
     #############################################################################
 	# class containing functionality for included reports and their associated  #
     #   fys                                                                     #
 	#############################################################################
-    def __init__(self, root, master_method, fonts):
+    def __init__(self, root, master_method, fonts: GuiFonts):
         '''
         Param:
             root - ttk.ThemedTk
             master_method - modal caller method to refresh the generator
-            gui_customization.GuiFonts
+            gui.GuiFonts
         '''
         self.root = root
         #create top window

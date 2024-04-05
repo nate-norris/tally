@@ -1,14 +1,13 @@
 import os
 import copy
 from tkinter.filedialog import askopenfilename
-from tkinter import messagebox as tkMessageBox
 import tkinter as tk
 from tkinter import ttk as ttk
 import pandas as pd
 
-from builders.gui_customization import GuiColors, GuiFonts
+from gui import GuiColors, GuiFonts
 from file_access.presets import MetricsPresets
-import report_strategy._utils as ReportUtils
+from report_strategy.fy_cy import FYCYLabels
 from widgets.py_logger import PyLogger
 
 class PlannedErrorsModal(object):
@@ -16,7 +15,6 @@ class PlannedErrorsModal(object):
 	# Display possible issues with planned assessments from metrics master      #
 	#																			#
 	#############################################################################
-	START_FY = 14 # most recent data in metrics master Funded_Test_DODICs sheet
 
 	def __init__(self, root):
 		'''initialize variables and creates modal GUI '''
@@ -25,25 +23,19 @@ class PlannedErrorsModal(object):
 			setting an initial selection ensures methods can be run on startup
 				assuming metrics master has been uploaded
 			'''
-			current_fy = int(ReportUtils.getCurrentFiscalYear()[2:4]) #the current fiscal year number only
-			
-			#include current year and another four for 5 year plan outlook
-			for i in range(PlannedErrorsModal.START_FY, current_fy+1+4): 
-				self._fy_options.append('FY'+str(i))
-				
+			self._fy_options = FYCYLabels.allLabels()
+
 			# initial selection range calculation
-			#       current year to prior 5 years
-			for i in range(current_fy-4, current_fy+1):
-				self._fy_range_selection.append('FY'+str(i))
-			self._range_var.set('FY'+str(current_fy-4)+' - FY'+str(current_fy)) # GUI display
+			self._fy_range_selection = FYCYLabels.currentYearToPriorFiveLabels()
+			self._range_var.set(self._fy_range_selection[0]+' - '+\
+				self._fy_range_selection[-1]) # GUI display
 			
 			# intial consecutive selection
-			#   current FY up to least year
-			for i in range(PlannedErrorsModal.START_FY, current_fy+1):
-				self._fy_consec_selection.append('FY'+str(i))
-			self._consec_var.set('FY'+str(current_fy)+' - FY'+str(PlannedErrorsModal.START_FY)) #GUI display
-			
-			
+			#   start to current year
+			self._fy_consec_selection = FYCYLabels.standardLabels()
+			# GUI display
+			self._consec_var.set(self._fy_consec_selection[0]+' - '+\
+				self._fy_consec_selection[-1])
 			
 		self.fonts = GuiFonts(root)
 		self.top = tk.Toplevel(root)
@@ -225,7 +217,7 @@ class PlannedErrorsModal(object):
 		# outputs for running methods
 		#   will display current outputs from function logs
 		#   clears upon next function run
-		output_frame = tk.Frame(f00, bg=GuiColors.BLUE)
+		output_frame = tk.Frame(f00, bg=GuiColors.GREY)
 		output_frame.grid(row=3, column=0, columnspan=2, sticky="nsew")
 		self._logger = PyLogger(output_frame, self.fonts)
 		self._logger.pack(expand=True, fill=tk.BOTH)

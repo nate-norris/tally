@@ -54,7 +54,7 @@ class MainBuilder(AbsFrameBuilder):
 		def placeReportTable(parent):
 			fys = FYCYLabels.allLabels()
 			settings = TableSettings(
-				("Title", "Description", "Start FY", "End FY", "Include", "Split Year"), \
+				("Title", "Description", "Start Year", "End Year", "Include", "Split Year"), \
 				(20, 40, 10, 10, 10, 10))
 			self.table =ReportSelectionTable(frm1_1, settings)
 			for report_id, headers in TallyReports.REPORTS.items():

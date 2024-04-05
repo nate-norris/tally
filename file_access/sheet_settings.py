@@ -1,6 +1,6 @@
 """
 Collection of excel sheet layout constants used for metrics calculations.
-Use of Enum for immutable sheet and column values.
+All inherit from abstract class ExcelDataFrame that handles dataframe creation
 See file_access.excel_df for handling of the files
 
 Created on 16 Jan 2024
@@ -9,20 +9,15 @@ Created on 16 Jan 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from enum import Enum
+from typing import TYPE_CHECKING
+from file_access.excel_df import ExcelDataFrame
 
-#TODO dynamic path to file
-# skiprows = list()  add in case used for a sheet
-# specify any dropped columns
-# specify any column data cleanup
-# provide a dataframe
-# useful renames for columns
-# any specific filters on column data
-# any sort order
-# any additional columns added with default values
+if TYPE_CHECKING:
+	pass
 
+import pandas as pd
 
-class Report(Enum):
+class Report(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet displaying each unique report, DODICs covered (may be 	  #
 	#		listed but not evaluated), and designated year label based off	  #
@@ -30,21 +25,65 @@ class Report(Enum):
 	###########################################################################
 	SHEET: str = 'Report'
 	COLUMNS: tuple = ('Year','ID_report','DODIC(s)','Description', \
-            'Type', 'Phase', 'Due', 'Published/Executed')
+			'Type', 'Phase', 'Due', 'Published/Executed')
+	
+	@staticmethod
+	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
+		"""ABSTRACT METHOD
+		internal to class method used to clean dataframes as needed for
+		each excel sheet. Examples can include... data cleanup, column
+		renaming, filtering data, or adding columns with default values.
 
-class Evaluation(Enum):
+		:param df: dataframe to be cleaned before providing to caller
+		:type df: pd.DataFrame
+		:return: cleaned dataframe
+		:rtype: pd.DataFrame
+		"""
+		#remove first and last not needed rows and empty rows (identify by FY nan)
+		df = df[
+			(df['ID_report' != ExcelDataFrame.FIRST_ID]) & \
+			(df['ID_report'] != ExcelDataFrame.LAST_ID) & \
+			(df['Year'].notna())
+		]
+		#df['FY_main'] = df['FY_main'].astype(int)
+		#TODO remove FY2_main
+		return df
+
+class Evaluation(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet displaying evaluations with data for the purpose of metrics #
 	#	on Ro, SLP decisions, asset evaluations, and cost savings.		 	  #
 	###########################################################################
 	SHEET: str = 'Evaluation'
 	COLUMNS: tuple = ('Year_indv', 'ID_indv', 'DODIC', 'Strata', \
-            'Serialized', 'Cost_indv', 'Serviceable_Assets', 'Total_Assets', \
+			'Serialized', 'Cost_indv', 'Serviceable_Assets', 'Total_Assets', \
 			'Ro', 'Ro_Placement', 'SLP_Initial', 'SLP_Evaluation', 'SLP', \
 			'SLP_Saved','Planned_0T_Samples', 'Tested_Samples', \
 			'Sufficient_Samples')
 	
-class Reclass(Enum):
+	@staticmethod
+	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
+		"""ABSTRACT METHOD
+		internal to class method used to clean dataframes as needed for
+		each excel sheet. Examples can include... data cleanup, column
+		renaming, filtering data, or adding columns with default values.
+
+		:param df: dataframe to be cleaned before providing to caller
+		:type df: pd.DataFrame
+		:return: cleaned dataframe
+		:rtype: pd.DataFrame
+		"""
+		#remove first and last not needed rows and empty rows (identify by FY nan)
+		df = df[
+			(df['ID_indv' != ExcelDataFrame.FIRST_ID]) & \
+			(df['ID_indv'] != ExcelDataFrame.LAST_ID) & \
+			(df['Year_indv'].notna())
+		]
+		#df['FY_indv'] = df['FY_indv'].astype(int)
+		#TODO remove FY2_indv
+		return df
+	
+class Reclass(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet displaying reclass decisions that have been specified as an #
 	#	effect of AS decisions.												  #
@@ -53,8 +92,31 @@ class Reclass(Enum):
 	COLUMNS: tuple = ('Year_rcl', 'ID_rcl', 'DODIC_rcl', 'Cost_rcl', \
 		'Cost2_rcl', 'Initial_CC', 'Recommended_CC', 'Assets_Affected', \
 		'Description')
+	
+	@staticmethod
+	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
+		"""ABSTRACT METHOD
+		internal to class method used to clean dataframes as needed for
+		each excel sheet. Examples can include... data cleanup, column
+		renaming, filtering data, or adding columns with default values.
 
-class YearBreakout(Enum):
+		:param df: dataframe to be cleaned before providing to caller
+		:type df: pd.DataFrame
+		:return: cleaned dataframe
+		:rtype: pd.DataFrame
+		"""
+		#remove first and last not needed rows and empty rows (identify by FY nan)
+		df = df[
+			(df['ID_rcl' != ExcelDataFrame.FIRST_ID]) & \
+			(df['ID_rcl'] != ExcelDataFrame.LAST_ID) & \
+			(df['Year_rcl'].notna())
+		]
+
+		#self._reclass['FY_rcl'] = self._reclass['FY_rcl'].astype(int)
+		#TODO remove FY2_rcl
+		return df
+
+class YearBreakout(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet constants for funding and year 'label' for specific date    #
 	#	ranges.	  															  #
@@ -64,7 +126,7 @@ class YearBreakout(Enum):
 	SHEET: str = 'Year_Breakout'
 	COLUMNS: tuple = ('Label', 'Origin_Date', 'End_Date', 'Funding')
 
-class DodicsRequired(Enum):
+class DodicsRequired(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet containing DODICs as required by 0T. Metrics compare		  #
 	#	evaluated dodics against total goal for the USMC.					  #
@@ -72,7 +134,7 @@ class DodicsRequired(Enum):
 	SHEET: str = 'DODICs_Required'
 	COLUMNS: tuple = ('DODIC',)
 
-class CorpADC(Enum):
+class CorpADC(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet containing Ammunition Data Cards for any given DODIC as	  #
 	#	hosted by CORP. MHP does not align correctly to this structure.		  #
@@ -81,7 +143,7 @@ class CorpADC(Enum):
 	COLUMNS: tuple = ('DODIC', 'NSN/FRN', 'SHORT NOMENCLATURE', \
 		'LOT NUMBER', 'NET QUANTITY', 'DATE COMPLETED')
 	
-class CorpArchive(Enum):
+class CorpArchive(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet containing data similar to ESED age charts:	  			  #
 	#	- data on age and quantity of a DODIC by storage activity and lot.	  #
@@ -104,7 +166,7 @@ class CorpArchive(Enum):
 		'Unit Issue	Price', 'Defect Code', 'WWILoadDate')
 	'''
 
-class ESEDAgeChart(Enum):
+class ESEDAgeChart(ExcelDataFrame):
 	###########################################################################
 	# Excel sheet containing data on age and quantity of a DODIC by storage	  #
 	#	activity and lot.													  #

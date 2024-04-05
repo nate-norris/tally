@@ -9,7 +9,7 @@ Created on 9 March 2021
 """
 from __future__ import annotations
 
-from widgets import TkMenuBuilder, MenuCommand, MenuCascade
+from gui import TkMenuBuilder, MenuCommand, MenuCascade
 from modals.proc_help import ProcurementHelpModal
 from modals.planned_errors import PlannedErrorsModal
 from gui import Root

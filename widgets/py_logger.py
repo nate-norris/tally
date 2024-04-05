@@ -1,7 +1,7 @@
 import tkinter as tk
 from tkinter import ttk as ttk
 
-from builders.gui_customization import GuiColors
+from gui import GuiColors
 
 class PyLogger(object):
 	#############################################################################
