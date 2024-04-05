@@ -121,7 +121,6 @@ class ScrollingTable(ABC):
 		if event.width != 0:
 			self.settings.geo.width = event.width
 		self.settings.geo.height = self._table_rows.rowHeightSum()
-		print(self.settings.geo.height)
 
 		self.canvas.delete('all')
 		self.canvas_frame.configure(height=self.settings.geo.height)
