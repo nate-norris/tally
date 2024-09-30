@@ -8,7 +8,6 @@ Created on 25 Mar 2024
 :license: BSD 3-Clause
 """
 from .bindings import Bindings
-from .colors import TableColors
 from .events import EventBinding
 from .settings import TableSettings
 from .scrolling_table import ScrollingTable

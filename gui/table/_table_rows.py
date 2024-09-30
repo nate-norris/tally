@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from typing import Optional, Dict
 
 try:
-	from gui.table.colors import TableColors
+	from gui.table._colors import TableColors
 	from gui.table._row import _DynamicRow
 	from gui.table.widgets import Widgets
 	from gui.table.bindings import Bindings
