@@ -1,5 +1,5 @@
 """
-Tuple containing grid.
+NamedTuple containing grid.
 
 Created on 26 Feb 2024
 
