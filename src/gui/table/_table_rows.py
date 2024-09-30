@@ -18,7 +18,7 @@ try:
 	from gui.table.widgets import Widgets
 	from gui.table.bindings import Bindings
 except ModuleNotFoundError:
-	from colors import TableColors
+	from _colors import TableColors
 	from _row import _DynamicRow
 	from widgets import Widgets
 	from bindings import Bindings
