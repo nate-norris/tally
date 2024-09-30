@@ -1,5 +1,5 @@
 """
-Tuple containing width and height for screen purposes.
+NamedTuple containing width and height for screen purposes.
 
 Created on 26 Feb 2024
 
