@@ -127,11 +127,10 @@ class _TableRows:
 		return len(self._rows.keys())
 	
 	def rowHeightSum(self) -> int:
-		""" TODO
+		""" combined height of all table rows
 
-		:return: _description_
+		:return: integer sum of all row heights
 		:rtype: int
 		"""
-		print(sum([x.frame.winfo_height() for x in self._rows.values()]))
 		return sum([x.frame.winfo_height() for x in self._rows.values()])
 			
