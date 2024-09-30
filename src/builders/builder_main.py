@@ -120,25 +120,8 @@ class MainBuilder(AbsFrameBuilder):
 		frm1_1 = tk.Frame(frm1)
 		frm1_1.pack(side=tk.BOTTOM, fill=tk.BOTH, expand=True, pady=5, padx=20)
 
-		#TODO working below to replace old table
+		# report table
 		placeReportTable(frm1_1)
-		
-
-		#cols = ["Title", "Description", "Start FY", "End FY", "Include", "Split Year"]
-		#wts = [0.2, 0.4, 0.1, 0.1, 0.1, 0.1]
-		#widgets = [
-		#	tk.Label,
-		#	tk.Label,
-		#	tk.OptionMenu,
-		#	tk.OptionMenu,
-		#	tk.Checkbutton,
-		#	tk.Checkbutton,
-		#]
-		#self.table = ReportsTableScroller(
-		#	frm1_1, self.geo.width - 20 - 40, self.geo.height, cols, wts, widgets
-		#)
-		#self.table.populate()
-		#self.table.pack()
 
 		# lower frame
 		frm2 = tk.Frame(self.frame, bg=self.BG)
