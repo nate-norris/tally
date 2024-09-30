@@ -8,7 +8,7 @@ import PyInstaller.__main__
 
 import report_strategy._utils as Utils
 
-
+#TODO fix this so it runs under bin
 class TallyExecutable(object):
 
 	def createExecutable(self):
@@ -91,12 +91,12 @@ class TallyExecutable(object):
 		wd = os.getcwd()
 		package_name = 'Tally' #application name
 		scriptname = '__main__.py' # source of project execution __name__ == '__main__'
-		icon_dir = wd+'\\_packaged\\icon.ico'     #
-		png_dir = wd+'\\_packaged\\icon.png'
+		icon_dir = wd+'\\bin\\icon.ico'     #
+		png_dir = wd+'\\bin\\icon.png'
 
 		# excludes, only needed for packaging/using app in development
 		ex1 = wd+'\\__pycache__\\*'
-		ex2 = wd+'\\_packaged\\*'
+		ex2 = wd+'\\bin\\*'
 		ex3 = wd+'\\.vscode\\*'
 		ex4 = wd+'\\Reports\\*'
 		ex5 = wd+'\\__create_tally__.py'
@@ -109,9 +109,9 @@ class TallyExecutable(object):
 			Utils.convertColonPrintable(Utils.getCurrentTime()) 
 		a = [
 			'--name=%s' % package_name,
-			'--distpath='+'.\\_packaged\\'+date_time+'\\dist', # bundled app
-			'--workpath='+'.\\_packaged\\'+date_time+'\\build', # temporary work files, .log, .pyz and etc.
-			'--specpath='+'.\\_packaged\\'+date_time+'\\',  # .spec file created stored
+			'--distpath='+'.\\bin\\_packaged\\'+date_time+'\\dist', # bundled app
+			'--workpath='+'.\\bin\\_packaged\\'+date_time+'\\build', # temporary work files, .log, .pyz and etc.
+			'--specpath='+'.\\bin\\_packaged\\'+date_time+'\\',  # .spec file created stored
 			'--icon=%s' % icon_dir, # Tally icon for executable
 			#'--onefile',
 			'--onedir',
