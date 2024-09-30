@@ -10,7 +10,7 @@ class AbsReportStrategy(object):
     #################################################################
     __metaclass__ = ABCMeta
     plt.rcParams.update(plt.rcParamsDefault) #update styling
-    plt.style.use('seaborn')
+    plt.style.use('seaborn-v0_8-darkgrid')
  
     @abstractmethod
     def generate(self, id_, mm, mp, header, x_list):
