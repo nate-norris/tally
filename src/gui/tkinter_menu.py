@@ -10,7 +10,10 @@ Created on 23 Feb 2024
 from __future__ import annotations
 import tkinter as tk
 
-from gui.root import Root
+try:
+	from gui.root import Root
+except ModuleNotFoundError:
+	from root import Root
 
 class TkMenuBuilder(tk.Menu):
 	def __init__(self, root: Root, menu_items: dict):
@@ -91,55 +94,3 @@ class MenuCascade:
 		"""
 		self.items = items
 		self.separators = separator_indices
-
-if __name__ == "__main__":
-	# Example usage:
-	class MethodHandler:
-		def __init__(self):
-			pass
-
-		def open_file(self, file_name):
-			print(f"Opening file: {file_name}")
-
-		def exit_program(self):
-			print("Exiting program...")
-
-		def pull_data(self):
-			print("Pulling data...")
-
-		def push_data(self):
-			print("Pushing data...")
-
-		def bang(self):
-			print("Bang!")
-
-		def pop_data(self, index=1):
-			print(f"Pop Data: {index}")
-
-	# Define your updated menu items
-	mh = MethodHandler()
-	menu_items = {
-		"File": MenuCascade({
-			"Open": MenuCommand(lambda: mh
-				.open_file('The Fellowship of the Ring')),
-			"Edit": MenuCommand(lambda: print("Editing...")),
-			"Exit": MenuCommand(mh.exit_program)
-		}, separator_indices=[2]),  # Separator after "Open"
-		"Operations": MenuCascade({
-			"Pull": MenuCommand(mh.pull_data),
-			"Push": MenuCommand(mh.push_data),
-			"Bang": MenuCommand(mh.bang),
-			"Pop": MenuCascade({
-				"Pop Data 1": MenuCommand(mh.pop_data),
-				"Pop Data 2": MenuCommand(lambda: mh.pop_data(index=2)),
-				"Pop Data 3": MenuCommand(lambda: mh.pop_data(index=3))
-			})
-		}, separator_indices=[2]),
-		"Help": MenuCommand(lambda: print("Helping...")),
-	}
-
-	root = tk.Tk()
-	menu = TkMenuBuilder(root, menu_items)
-	# Attach the menu to the root window
-	root.config(menu=menu)
-	root.mainloop()
