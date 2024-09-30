@@ -8,3 +8,4 @@ _packaged/**
 .gitignore
 .vscode/
 .coverage
+.DS_Store
