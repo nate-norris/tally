@@ -18,10 +18,10 @@ try:
 	from gui.table.widgets import Widgets
 	from gui.table.bindings import Bindings
 except ModuleNotFoundError:
-	from _colors import TableColors
-	from _row import _DynamicRow
-	from widgets import Widgets
-	from bindings import Bindings
+	from table._colors import TableColors
+	from table._row import _DynamicRow
+	from table.widgets import Widgets
+	from table.bindings import Bindings
 
 # Key for row automatically uses row index by order of adding
 #	starting at 0 and going to len(self._rows)-1. Any new rows are added at

@@ -23,12 +23,12 @@ try:
 	from gui.table.widgets import Widgets, AnyWidget
 	from gui.table.bindings import Bindings
 except Exception:
-	from settings import TableSettings
-	from _table_rows import _TableRows, RowKey
-	from _row import _DynamicRow
-	from events import EventBinding
-	from widgets import Widgets, AnyWidget
-	from bindings import Bindings
+	from table.settings import TableSettings
+	from table._table_rows import _TableRows, RowKey
+	from table._row import _DynamicRow
+	from table.events import EventBinding
+	from table.widgets import Widgets, AnyWidget
+	from table.bindings import Bindings
 
 
 class ScrollingTable(ABC):
@@ -231,87 +231,3 @@ class ScrollingTable(ABC):
 		:rtype: str
 		"""
 		return self.settings.colors.current
-
-# example usage of ScrollingTable
-if __name__ == "__main__":
-	from functools import partial
-	import random, string
-
-	class TestTable(ScrollingTable):
-		def __init__(self, parent: tk.Frame, settings: TableSettings):
-			super().__init__(parent, settings)
-
-		def _addRow(self, row_frame: tk.Frame, *args, row_key: Optional[RowKey]=None, **kwarg):
-			a1, a2, a3, a4, a5 = args
-			l1 = tk.Label(row_frame, text=str(a1), bg=self.current_bg)
-			l1.grid(row=0, column=0, sticky='nsew')
-			l2 = tk.Label(row_frame, text=str(a2), bg=self.current_bg)
-			l2.grid(row=0, column=1, sticky='nsew')
-			l3 = tk.Label(row_frame, text=str(a3), bg=self.current_bg)
-			l3.grid(row=0, column=2, sticky='nsew')
-			l4 = tk.Label(row_frame, text=str(a4), bg=self.current_bg)
-			l4.grid(row=0, column=3, sticky='nsew')
-			l5 = tk.Label(row_frame, text=a5, bg=self.current_bg, wraplength=400)
-			l5.grid(row=0, column=4, sticky='nsew')
-
-			widgets = (l1, l2, l3, l4, l5)
-			bindings = (
-				#EventBinding('<Button-3>', partial(self.bindOne, 'chuck norris')),
-				EventBinding('<Button-3>', lambda event: self.deleteRow(row_key=row_key)),
-			   EventBinding('<Button-1>', lambda event: self.bindTwo()),
-			   EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
-			)
-			return(widgets, bindings, l1)
-
-		@ScrollingTable.deleterowsetup
-		def deleteRow(self, row_key=-1):
-			print('deleting row: ', str(row_key))
-
-		def bindOne(self, a, event):
-			print('binding 1: ' + a)
-
-		def bindTwo(event):
-			print('binding 2: ')
-		
-		def bindThree(self, key, event):
-			print('binding 3 current key: '+str(key))
-
-	# define table settings
-	settings = TableSettings(
-		('A', 'B', 'C', 'D', 'E'), # column names
-		(10, 10, 10, 10, 60) # column weightings
-	)
-	
-	root = tk.Tk()
-	geo_string = "{}x{}+{}+{}".format(500, 500, 250, 250)
-	root.geometry(geo_string)
-	root.resizable(True, True) # set width or height resizable
-
-	f = tk.Frame(root)
-	f.pack(fill=tk.BOTH, expand=True)
-	f.grid_rowconfigure(0, weight=1, pad=0, uniform='row')
-	f.grid_columnconfigure(0, weight=1, pad=0, uniform='column')
-	f.grid_propagate(False)
-	table = TestTable(f, settings)
-
-	rows = [
-		[1, 2, 3, 4],
-		[5, 4, 3, 2],
-		[1, 2, 3, 4],
-		[5, 4, 3, 2],
-		[1, 2, 3, 4],
-		[5, 4, 3, 2],
-		[1, 2, 3, 4],
-		[5, 4, 3, 2],
-		[1, 2, 3, 4],
-		[5, 4, 3, 2],
-		[1, 2, 3, 4],
-		[5, 4, 3, 2]
-	]
-	for i, r in enumerate(rows):
-		rand_string = ''.join(random.choice(string.ascii_lowercase) \
-			for i in range(random.randint(20, 300)))
-		r.append(rand_string) #add the generated string to row args
-		table.addRow(*r, row_key=i*10)
-
-	root.mainloop()

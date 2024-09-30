@@ -19,7 +19,7 @@ import tkinter as tk
 try:
 	from gui.table.widgets import Widgets, AnyWidget
 except ModuleNotFoundError:
-	from widgets import Widgets, AnyWidget
+	from table.widgets import Widgets, AnyWidget
 
 @dataclass
 class _DynamicRow:
