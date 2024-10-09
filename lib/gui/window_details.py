@@ -9,9 +9,9 @@ Created on 26 Feb 2024
 """
 
 from typing import NamedTuple
-from gui.geo import Geo
-from gui.weights import Weights
-from gui.root import Root
+from .geo import Geo
+from .weights import Weights
+from .root import Root
 
 class WindowDetails(NamedTuple):
 	root: Root

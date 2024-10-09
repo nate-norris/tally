@@ -9,10 +9,9 @@ Created on 9 March 2021
 """
 from __future__ import annotations
 
-from gui import TkMenuBuilder, MenuCommand, MenuCascade
+from lib.gui import TkMenuBuilder, MenuCommand, MenuCascade, Root
 from modals.proc_help import ProcurementHelpModal
 from modals.planned_errors import PlannedErrorsModal
-from gui import Root
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:

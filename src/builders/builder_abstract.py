@@ -13,14 +13,14 @@ Created on 7 Dec 2020
 """
 from __future__ import annotations
 from abc import ABC, abstractmethod
-
 import tkinter as tk
-from gui import GuiFonts
+
+from lib.gui import GuiFonts
 
 # imports only for type hinting
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	from gui import Root, Geo, FrameGrid
+	from lib.gui import Root, Geo, FrameGrid
 	from builders.gui_logic import GuiLogic
 
 class AbsFrameBuilder(ABC):

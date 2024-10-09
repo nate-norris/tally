@@ -12,16 +12,10 @@ Created on 25 Mar 2024
 from dataclasses import dataclass, field
 from typing import Optional, Dict
 
-try:
-	from gui.table._colors import TableColors
-	from gui.table._row import _DynamicRow
-	from gui.table.widgets import Widgets
-	from gui.table.bindings import Bindings
-except ModuleNotFoundError:
-	from table._colors import TableColors
-	from table._row import _DynamicRow
-	from table.widgets import Widgets
-	from table.bindings import Bindings
+from ._colors import TableColors
+from ._row import _DynamicRow
+from .widgets import Widgets
+from .bindings import Bindings
 
 # Key for row automatically uses row index by order of adding
 #	starting at 0 and going to len(self._rows)-1. Any new rows are added at

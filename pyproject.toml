@@ -1,0 +1,37 @@
+[tool.poetry]
+name = "tally"
+version = "0.1.0"
+description = "ESED PdM Ammo metrics"
+authors = [
+    "Nate Norris <jonathan.s.norris5.civ@us.navy.mil>"
+]
+license = "BSD 3-Clause"
+readme = "README.md"
+package-mode = true # dependency management and packaging when true
+keywords = ["metrics", "ammo"]
+packages = [
+    { include = "src" }
+    #{ include = "my_package", from = "lib" },
+]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+requests = "^2.32.3"
+pandas = "^2.2.3"
+numpy = "^2.1.2"
+ttkthemes = "^3.2.2"
+#gui_library = { path = "../gui_library" } # local dependency
+#gui_library = { git = "https://github.com/your-org/gui_library.git", branch = "main" } # remote dependency
+openpyxl = "^3.1.5"
+matplotlib = "^3.9.2"
+xlsxwriter = "^3.2.0"
+pillow = "^10.4.0"
+extendable-enum = "^1.0.1"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.3"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

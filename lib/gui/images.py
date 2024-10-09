@@ -7,12 +7,16 @@ Created on 16 Feb 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
+import os
+
 import tkinter as tk
 from tkinter import PhotoImage as TkPhoto
 from PIL import Image as PILImage
 from PIL.ImageTk import PhotoImage
 
-from gui.root import Root
+from .root import Root
+
+ICON_PATH = 'lib/gui/icon.png'
 
 def iconPhoto() -> TkPhoto:
 	""" Standard icon for application. To properly generate must be called
@@ -21,7 +25,7 @@ def iconPhoto() -> TkPhoto:
 	:return: tkinter PhotoImage of application icon
 	:rtype: TkPhoto
 	"""
-	return TkPhoto(file='icon.png')
+	return TkPhoto(file=ICON_PATH)
 
 def iconPilImageTk(width: int, height: int) -> PhotoImage:
 	""" Create and return a PIL.ImageTk PhotoImage.
@@ -33,7 +37,7 @@ def iconPilImageTk(width: int, height: int) -> PhotoImage:
 	:return: _description_
 	:rtype: PhotoImage
 	"""
-	pil = PILImage.open('icon.png').resize((width, height))
+	pil = PILImage.open(ICON_PATH).resize((width, height))
 	return PhotoImage(pil)
 
 def placeCanvasIconInParent(parent: Root, icon: PhotoImage, bg: str, 

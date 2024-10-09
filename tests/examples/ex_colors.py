@@ -9,13 +9,9 @@ Created on 30 Sep 2024
 """
 import tkinter as tk
 
-from __init__ import setup_path; setup_path()
-from colors import GuiColors
+from lib.gui import GuiColors
 
-if __name__ == "__main__":
-	# examples of all colors for app color selection
-
-	COLORS = ['snow', 'ghost white', 'white smoke', 'gainsboro', 
+COLORS = ['snow', 'ghost white', 'white smoke', 'gainsboro', 
 		'floral white', 'old lace', 'linen', 'antique white', 'papaya whip', 
 		'blanched almond', 'bisque', 'peach puff', 'navajo white', 
 		'lemon chiffon', 'mint cream', 'azure', 'alice blue', 'lavender', 
@@ -111,6 +107,9 @@ if __name__ == "__main__":
 		'gray81', 'gray82', 'gray83', 'gray84', 'gray85', 'gray86', 'gray87', 
 		'gray88', 'gray89', 'gray90', 'gray91', 'gray92', 'gray93', 'gray94', 
 		'gray95', 'gray97', 'gray98', 'gray99']
+
+if __name__ == "__main__":
+	# examples of all colors for app color selection
 	
 	MAX_ROWS = 36
 	MAX_COLS = 13
@@ -118,14 +117,14 @@ if __name__ == "__main__":
 	root = tk.Tk()
 	root.title('Named Color Charrt')
 
-
+    # default colors
 	frame = tk.Frame(root)
 	r, c = 0, 0
 	for color in COLORS:
-		label = tk.Label(frame, text=color, bg=color)
-		label.grid(row=r, column=c, sticky=tk.EW)
-		r += 1
+		tk.Label(frame, text=color, bg=color)\
+		    .grid(row=r, column=c, sticky=tk.EW)
 
+		r += 1
 		if r > MAX_ROWS:
 			r = 0
 			c += 1

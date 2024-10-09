@@ -14,7 +14,7 @@ from functools import partial
 import tkinter as tk
 from tkinter import ttk
 
-from gui.table import ScrollingTable, TableSettings, RowKey, EventBinding, \
+from lib.tk_scrolling_table import ScrollingTable, TableSettings, RowKey, EventBinding, \
 	Widgets, AnyWidget, Bindings
 from report_strategy.fy_cy import FYCYLabels
 from tally_reports import TallyReports

@@ -15,21 +15,12 @@ from functools import wraps
 import tkinter as tk
 from tkinter import ttk as ttk
 
-try:
-	from gui.table.settings import TableSettings
-	from gui.table._table_rows import _TableRows, RowKey
-	from gui.table._row import _DynamicRow
-	from gui.table.events import EventBinding
-	from gui.table.widgets import Widgets, AnyWidget
-	from gui.table.bindings import Bindings
-except Exception:
-	from table.settings import TableSettings
-	from table._table_rows import _TableRows, RowKey
-	from table._row import _DynamicRow
-	from table.events import EventBinding
-	from table.widgets import Widgets, AnyWidget
-	from table.bindings import Bindings
-
+from .settings import TableSettings
+from ._table_rows import _TableRows, RowKey
+from ._row import _DynamicRow
+from .events import EventBinding
+from .widgets import Widgets, AnyWidget
+from .bindings import Bindings
 
 class ScrollingTable(ABC):
 	###########################################################################

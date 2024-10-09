@@ -5,7 +5,7 @@ import tkinter as tk
 from tkinter import ttk as ttk
 import pandas as pd
 
-from gui import GuiColors, GuiFonts
+from lib.gui import GuiColors, GuiFonts
 from file_access.presets import MetricsPresets
 from report_strategy.fy_cy import FYCYLabels
 from widgets.py_logger import PyLogger

@@ -10,10 +10,7 @@ Created on 23 Feb 2024
 from __future__ import annotations
 import tkinter as tk
 
-try:
-	from gui.root import Root
-except ModuleNotFoundError:
-	from root import Root
+from .root import Root
 
 class TkMenuBuilder(tk.Menu):
 	def __init__(self, root: Root, menu_items: dict):

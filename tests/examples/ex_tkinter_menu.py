@@ -8,8 +8,7 @@ Created on 30 Sep 2024
 :license: BSD 3-Clause
 """
 import tkinter as tk
-from __init__ import setup_path; setup_path()
-from tkinter_menu import MenuCascade, MenuCommand, TkMenuBuilder
+from lib.gui import MenuCascade, MenuCommand, TkMenuBuilder
 
 if __name__ == "__main__":
 	# Example usage:

@@ -13,14 +13,14 @@ import tkinter as tk
 from tkinter import ttk as ttk
 from tkinter.filedialog import askopenfilename
 
-from gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, GuiColors
+from lib.gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, GuiColors
 from builders.builder_abstract import AbsFrameBuilder
 from widgets.reports_table import ReportsTableScroller
 from generator import ReportGenerator
 
 from tally_reports import TallyReports
 from report_strategy.fy_cy import FYCYLabels
-from gui.table import TableSettings
+from lib.tk_scrolling_table import TableSettings
 from widgets.selection_table import ReportSelectionTable
 
 class MainBuilder(AbsFrameBuilder):

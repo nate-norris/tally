@@ -13,13 +13,13 @@ from __future__ import annotations
 
 from builders.root_manager import RootManager
 from builders.gui_logic import GuiLogic
-from gui import Weights, Geo
+from lib.gui import Weights, Geo
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
 	from builders import FrameGrid
 	from abc import ABCMeta
-	from gui import Root
+	from lib.gui import Root
 
 class GuiDirector():
 	###########################################################################

@@ -11,7 +11,7 @@ from __future__ import annotations
 from tkinter import messagebox as tkMessageBox
 from typing import Union, Literal, Optional
 
-from gui.root import Root
+from .root import Root
 
 MessageResponse = Union[bool, None, Literal['OK', 'Yes', 'No']]
 

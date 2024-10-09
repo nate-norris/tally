@@ -11,8 +11,8 @@ Created on 7 Dec 2020
 """
 from ttkthemes import ThemedTk
 
-from _setup import __title__ # title of app
-from gui import iconPhoto, Weights, FrameGrid, GuiColors
+from setup import __title__ # title of app
+from lib.gui import iconPhoto, Weights, FrameGrid, GuiColors
 from widgets import getMenuFromRoot
 from builders import GuiDirector, MainBuilder
 

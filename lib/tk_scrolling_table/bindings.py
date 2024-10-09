@@ -8,10 +8,6 @@ Created on 26 Mar 2024
 :license: BSD 3-Clause
 """
 
-try:
-	# tkinter sequence events
-	from gui.table.events import EventBinding
-except ModuleNotFoundError:
-	from table.events import EventBinding
+from .events import EventBinding # tkinter sequence events
 
 Bindings = tuple[EventBinding]

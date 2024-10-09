@@ -16,10 +16,7 @@ from typing import Any
 
 import tkinter as tk
 
-try:
-	from gui.table.widgets import Widgets, AnyWidget
-except ModuleNotFoundError:
-	from table.widgets import Widgets, AnyWidget
+from .widgets import Widgets, AnyWidget
 
 @dataclass
 class _DynamicRow:
