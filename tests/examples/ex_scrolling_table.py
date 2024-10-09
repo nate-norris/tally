@@ -16,47 +16,47 @@ import tkinter as tk
 from lib.tk_scrolling_table import ScrollingTable, EventBinding, TableSettings, \
 	RowKey
 
+class TestTable(ScrollingTable):
+	def __init__(self, parent: tk.Frame, settings: TableSettings):
+		super().__init__(parent, settings)
+
+	def _addRow(self, row_frame: tk.Frame, *args, row_key: Optional[RowKey]=None, **kwarg):
+		a1, a2, a3, a4, a5 = args
+		l1 = tk.Label(row_frame, text=str(a1), bg=self.current_bg)
+		l1.grid(row=0, column=0, sticky='nsew')
+		l2 = tk.Label(row_frame, text=str(a2), bg=self.current_bg)
+		l2.grid(row=0, column=1, sticky='nsew')
+		l3 = tk.Label(row_frame, text=str(a3), bg=self.current_bg)
+		l3.grid(row=0, column=2, sticky='nsew')
+		l4 = tk.Label(row_frame, text=str(a4), bg=self.current_bg)
+		l4.grid(row=0, column=3, sticky='nsew')
+		l5 = tk.Label(row_frame, text=a5, bg=self.current_bg, wraplength=400)
+		l5.grid(row=0, column=4, sticky='nsew')
+
+		widgets = (l1, l2, l3, l4, l5)
+		bindings = (
+			#EventBinding('<Button-3>', partial(self.bindOne, 'chuck norris')),
+			EventBinding('<Button-3>', lambda event: self.deleteRow(row_key=row_key)),
+			EventBinding('<Button-1>', lambda event: self.bindTwo()),
+			EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
+		)
+		return(widgets, bindings, l1)
+
+	@ScrollingTable.deleterowsetup
+	def deleteRow(self, row_key=-1):
+		print('deleting row: ', str(row_key))
+
+	def bindOne(self, a, event):
+		print('binding 1: ' + a)
+
+	def bindTwo(event):
+		print('binding 2: ')
+	
+	def bindThree(self, key, event):
+		print('binding 3 current key: '+str(key))
+
 # example usage of ScrollingTable
 if __name__ == "__main__":
-
-	class TestTable(ScrollingTable):
-		def __init__(self, parent: tk.Frame, settings: TableSettings):
-			super().__init__(parent, settings)
-
-		def _addRow(self, row_frame: tk.Frame, *args, row_key: Optional[RowKey]=None, **kwarg):
-			a1, a2, a3, a4, a5 = args
-			l1 = tk.Label(row_frame, text=str(a1), bg=self.current_bg)
-			l1.grid(row=0, column=0, sticky='nsew')
-			l2 = tk.Label(row_frame, text=str(a2), bg=self.current_bg)
-			l2.grid(row=0, column=1, sticky='nsew')
-			l3 = tk.Label(row_frame, text=str(a3), bg=self.current_bg)
-			l3.grid(row=0, column=2, sticky='nsew')
-			l4 = tk.Label(row_frame, text=str(a4), bg=self.current_bg)
-			l4.grid(row=0, column=3, sticky='nsew')
-			l5 = tk.Label(row_frame, text=a5, bg=self.current_bg, wraplength=400)
-			l5.grid(row=0, column=4, sticky='nsew')
-
-			widgets = (l1, l2, l3, l4, l5)
-			bindings = (
-				#EventBinding('<Button-3>', partial(self.bindOne, 'chuck norris')),
-				EventBinding('<Button-3>', lambda event: self.deleteRow(row_key=row_key)),
-			   EventBinding('<Button-1>', lambda event: self.bindTwo()),
-			   EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
-			)
-			return(widgets, bindings, l1)
-
-		@ScrollingTable.deleterowsetup
-		def deleteRow(self, row_key=-1):
-			print('deleting row: ', str(row_key))
-
-		def bindOne(self, a, event):
-			print('binding 1: ' + a)
-
-		def bindTwo(event):
-			print('binding 2: ')
-		
-		def bindThree(self, key, event):
-			print('binding 3 current key: '+str(key))
 
 	# define table settings
 	settings = TableSettings(
