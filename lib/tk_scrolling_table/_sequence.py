@@ -14,7 +14,7 @@ from functools import lru_cache
 import tkinter as tk
 import tkinter.ttk as ttk
 
-def __getWidgetSequences(widget_class: type) -> set|None:
+def _getWidgetSequences(widget_class: type, r: tk.Tk) -> set | None:
     """Get sequences for a specific widget
 
     :param widget_class: tk or ttk widget class
@@ -24,14 +24,13 @@ def __getWidgetSequences(widget_class: type) -> set|None:
     """
     try:
         # Create a temporary widget for getting events
-        temp_widget = widget_class()
+        temp_widget = widget_class(r)
         events = set(temp_widget.bind_class(widget_class.__name__))
         temp_widget.destroy()  # Destroy the widget to free resources
         return events
     except Exception as e:
         return None # error retrieving events
 
-# Use a private function to handle initialization logic
 @lru_cache
 def getCombinedWidgetsSequences() -> set:
     """All tk and ttk widget sequence strings.
@@ -39,6 +38,8 @@ def getCombinedWidgetsSequences() -> set:
     :return: set of valid sequence strings
     :rtype: set
     """
+    root = tk.Tk()
+    root.withdraw()
     # List to hold all widgets and their events
     sequences = set()
     # Combine both Tkinter and ttk widgets
@@ -47,9 +48,10 @@ def getCombinedWidgetsSequences() -> set:
             widget_class = getattr(library, widget_name)
             if isinstance(widget_class, type) and \
                     issubclass(widget_class, tk.Widget):
-                we = __getWidgetSequences(widget_class)
+                we = _getWidgetSequences(widget_class, root)
                 if we:
                     sequences.update(we)
+    root.destroy()
     return sequences # all combined sequences
 
 TK_SEQUENCES = getCombinedWidgetsSequences()
