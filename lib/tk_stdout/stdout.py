@@ -1,3 +1,14 @@
+"""
+Tkinter Console output for stdout. Can add text message to console and
+customize tags to produce different colored fonts.
+
+Created on 7 Oct 2024
+
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+"""
+
 import tkinter as tk
 from tkinter import ttk as ttk
 from tkinter import font as tkFont
