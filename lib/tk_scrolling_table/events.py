@@ -1,11 +1,6 @@
 """
 Event object for binding to widgets. Sequence will depend on which widget is
-being binded and func will ordinarily be used with partial or lambda functions.
-
-NOTE Sequence types for a given widget can be performed as follows...
-from itertools import chain
-widget = tk.Frame()
-set(chain.from_iterable(widget.bind_class(cls) for cls in widget.bindtags())
+being binded and func will ordinarily be used with partial or lambda functions
 
 Created on 25 Mar 2024
 
@@ -16,8 +11,14 @@ Created on 25 Mar 2024
 from __future__ import annotations
 from dataclasses import dataclass
 
+from ._sequence import TK_SEQUENCES
+
 @dataclass
 class EventBinding:
 	""" bind widgets to events """
 	sequence: 'str'
 	func: function
+
+	def __post_init__(self):
+		if not self.sequence in TK_SEQUENCES:
+			raise ValueError
