@@ -13,8 +13,8 @@ from typing import Optional
 from tkinter import ttk as ttk
 import tkinter as tk
 
-from lib.tk_scrolling_table import ScrollingTable, EventBinding, TableSettings, \
-	RowKey
+from lib.tk_scrolling_table import ScrollingTable, EventBinding, \
+	TableSettings, RowKey
 
 class TestTable(ScrollingTable):
 	def __init__(self, parent: tk.Frame, settings: TableSettings):
@@ -63,11 +63,15 @@ if __name__ == "__main__":
 		('A', 'B', 'C', 'D', 'E'), # column names
 		(10, 10, 10, 10, 60) # column weightings
 	)
-	
+	#TODO add column, delete column
 	root = tk.Tk()
 	geo_string = "{}x{}+{}+{}".format(500, 500, 250, 250)
 	root.geometry(geo_string)
 	root.resizable(True, True) # set width or height resizable
+
+	f_header = tk.Frame(root)
+	f_header.pack(fill=tk.X, expand=False)
+	tk.Button(f_header, text="Hello").pack()
 
 	f = tk.Frame(root)
 	f.pack(fill=tk.BOTH, expand=True)
