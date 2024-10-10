@@ -8,3 +8,5 @@ Created on 7 Oct 2024
 :license: BSD 3-Clause
 """
 from .stdout import TkStdOut
+
+__all__ = ["TkStdOut"]
