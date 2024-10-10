@@ -19,7 +19,8 @@ class TkStdOut:
 
 		:param frame: frame for widget to reside in
 		:type frame: tk.Frame
-		:param std_font: user defined font, defaults to tkFont.Font(family='Helvetica',size=11)
+		:param std_font: user defined font, defaults to 
+			tkFont.Font(family='Helvetica',size=11)
 		:type std_font: tkFont, optional
 		:param bg: background color, defaults to 'gray1'
 		:type bg: str, optional
