@@ -213,6 +213,10 @@ class ScrollingTable(ABC):
 
 	def _refresh(self):
 		""" will update scroll area based off canvas size """
+		self.canvas_frame.update()
+		self.canvas_frame.update_idletasks()
+
+		# works with add only but not without an update
 		self.canvas.configure(scrollregion=self.canvas.bbox('all'))
 
 	@property
@@ -232,13 +236,6 @@ class ScrollingTable(ABC):
 
 
 # class PyTableScroller(object):
-#     ######################################################
-#     # abstract scroller objects allows extensions for table
-#     # only requires frame that scroller is being placed in
-#     # only scrolls in Y direction
-#     ######################################################
-
-
 #     def __init__(self, main_frame, width, height, columns, weightings, widgets, alternates=list()):
 #         ''' create scroller object
 #         Param: 
