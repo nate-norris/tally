@@ -163,7 +163,7 @@ class ScrollingTable(ABC):
 		Implement to add any and all custom widgets within a concrete table
 		row. Args and kwargs can be added for any additional parameters.
 
-		:param row_frame: _description_
+		:param row_frame: the frame for the row to reside in
 		:type row_frame: tk.Frame
 		:param row_key: frame supplied for row widgets to reside in, 
 		defaults to None
