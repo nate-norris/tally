@@ -31,7 +31,7 @@ def _getWidgetSequences(widget_class: type, r: tk.Tk) -> set | None:
     except Exception as e:
         return None # error retrieving events
 
-@lru_cache
+@lru_cache(maxsize=1)
 def getCombinedWidgetsSequences() -> set:
     """All tk and ttk widget sequence strings.
 
