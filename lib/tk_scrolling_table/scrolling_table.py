@@ -28,6 +28,7 @@ class ScrollingTable(ABC):
 	# abstract scroller objects allows extensions for table                   #
 	# requires frame that scroller is being placed in                         #
 	# only scrolls in Y direction                                             #
+	# NOTE this table has displayed issues on MacOS							  #
 	###########################################################################
 	__slots__ = ('settings', 'canvas', 'canvas_frame', '_table_rows')
 
