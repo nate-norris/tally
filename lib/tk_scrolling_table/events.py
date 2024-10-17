@@ -21,4 +21,4 @@ class EventBinding:
 
 	def __post_init__(self):
 		if not self.sequence in TK_SEQUENCES:
-			raise ValueError
+			raise ValueError('Incorrect tkinter sequence supplied')
