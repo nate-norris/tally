@@ -127,4 +127,3 @@ class _TableRows:
 		:rtype: int
 		"""
 		return sum([x.frame.winfo_height() for x in self._rows.values()])
-			
