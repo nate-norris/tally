@@ -105,7 +105,6 @@ class RootManager:
 		for i, v in enumerate(cols):
 			root.grid_columnconfigure(i, weight=v, pad=0, uniform='row')
 
-
 	def _rootGeometry(self) -> Geo:
 		""" set window size geometry based off user screen
 
