@@ -10,3 +10,5 @@ Created on 7 Dec 2020
 """
 from .tally_menu import getMenuFromRoot
 from .selection_table import ReportSelectionTable
+
+__all__ = ["getMenuFromRoot", "ReportSelectionTable"]
