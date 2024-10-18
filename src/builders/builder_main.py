@@ -15,7 +15,7 @@ from tkinter.filedialog import askopenfilename
 
 from lib.gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, GuiColors
 from builders.builder_abstract import AbsFrameBuilder
-from widgets import ReportsTableScroller
+from widgets import ReportSelectionTable
 from generator import ReportGenerator
 
 from tally_reports import TallyReports
