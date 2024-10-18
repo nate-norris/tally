@@ -10,17 +10,23 @@ Created on 26 Mar 2024
 """
 from typing import TYPE_CHECKING, Optional, Tuple
 from functools import partial
+from itertools import dropwhile
+from dataclasses import dataclass
 
 import tkinter as tk
 from tkinter import ttk
 
-from lib.tk_scrolling_table import ScrollingTable, TableSettings, RowKey, EventBinding, \
+from lib.tk_scrolling_table import ScrollingTable, TableSettings, RowKey, \
 	Widgets, AnyWidget, Bindings
 from report_strategy.fy_cy import FYCYLabels
-from tally_reports import TallyReports
 
-if TYPE_CHECKING:
-	pass
+@dataclass
+class CurrentSelections:
+	""" hold current selection information for reports table """
+	start: tk.StringVar
+	end: tk.StringVar
+	menu: ttk.OptionMenu
+	frame: tk.Frame
 
 class ReportSelectionTable(ScrollingTable):
 	
@@ -35,18 +41,19 @@ class ReportSelectionTable(ScrollingTable):
 		super().__init__(parent, settings)
 		self.selections = dict() # selections for reports
 
-	def updateMenuEnd(self, _id):
-		pass
-
-	def _addRow(self, row_frame: tk.Frame, *args, 
-		row_key: Optional[RowKey]=None, **kwargs) \
+	def _addRow(self, row_frame: tk.Frame, *args, row_key: 
+		Optional[RowKey]=None, **kwarg) \
 		-> Tuple[Widgets, Bindings|None, AnyWidget]:
 		"""ABSTRACT METHOD
 		Implement to add any and all custom widgets within a concrete table
 		row. Args and kwargs can be added for any additional parameters.
 
-		:param row_frame: _description_
+		:param row_frame: the frame for the row to reside in
 		:type row_frame: tk.Frame
+		:param int args[0]: first column text
+		:param str args[1]: second column text
+		:param str args[2]: third column text
+		:param list args[3]: fourth column text
 		:param row_key: frame supplied for row widgets to reside in, 
 		defaults to None
 		:type row_key: Optional[RowKey], optional
@@ -56,12 +63,17 @@ class ReportSelectionTable(ScrollingTable):
 		"""
 		id_, title, description, fy_range = args[0], args[1], args[2], args[3]
 
-		l1 = tk.Label(row_frame, text=title, bg=self.current_bg, wraplength=300)
+		# title
+		l1 = tk.Label(row_frame, text=title, bg=self.current_bg, 
+			wraplength=300)
 		l1.grid(row=0, column=0, sticky='nsew')
 
-		l2 = tk.Label(row_frame, text=description, bg=self.current_bg, wraplength=500)
+		# description
+		l2 = tk.Label(row_frame, text=description, bg=self.current_bg, 
+			wraplength=500)
 		l2.grid(row=0, column=1, sticky='nsew')
 		
+		# start year selection
 		f1 = tk.Frame(row_frame, bg=self.current_bg)
 		f1.grid(row=0, column=2, sticky=tk.NSEW)
 		f1.grid_rowconfigure(0, weight=1, pad=0)
@@ -71,9 +83,10 @@ class ReportSelectionTable(ScrollingTable):
 		f1_1.grid(row=0, column=0, sticky=tk.EW)
 		start = tk.StringVar()
 		optionStart = ttk.OptionMenu(f1_1, start, fy_range[0], *fy_range, \
-			command=partial(self.updateMenuEnd, id_))
+			command=partial(self._updateEndYearSelectionDropdown, id_))
 		optionStart.pack(fill=tk.X, padx=20)
 
+		# end year selection
 		f2 = tk.Frame(row_frame, bg=self.current_bg)
 		f2.grid(row=0, column=3, padx=1, sticky=tk.NSEW)
 		f2.grid_rowconfigure(0, weight=1, pad=0)
@@ -86,33 +99,18 @@ class ReportSelectionTable(ScrollingTable):
 		optionEnd = ttk.OptionMenu(f2_1, end, adjusted[0], *adjusted)
 		optionEnd.pack(fill=tk.X, padx=20)
 		
+		# include as part of report or not
 		var1 = tk.BooleanVar(value=False)
 		tk.Checkbutton(row_frame, text='', variable=var1, bg=self.current_bg)\
 			.grid(row=0, column=4, sticky='nsew')
-		
-		var2 = tk.BooleanVar(value=False)
-		tk.Checkbutton(row_frame, text='', variable=var2, bg=self.current_bg)\
-			.grid(row=0, column=5, sticky='nsew')
 
-		#selection = [id_, start, end, end_menu, f4_1, var1, var2, \
-		#	title, description]
-		#self.selections[id_] = selection
+		# selection = [id_, start, end, optionEnd, f2_1, var1, \
+		# 	title, description]
+		self.selections[id_] = CurrentSelections(start, end, optionEnd, f2_1)
 
-		"""
-		widgets = (l1, l2, l3, l4, l5)
-		#bindings = (
-		#	#EventBinding('<Button-3>', partial(self.bindOne, 'chuck norris')),
-		#	EventBinding('<Button-3>', lambda event: self.deleteRow(row_key=row_key)),
-		#EventBinding('<Button-1>', lambda event: self.bindTwo()),
-		#EventBinding('<ButtonRelease-1>', partial(self.bindThree, row_key))
-		#)
-
-
-		"""
-
-		
-		return((), None, l2)
+		return((), None, l2) # no need for wdiget updated and rebinding
 	
+	@ScrollingTable.deleterowsetup
 	def deleteRow(self, *args, row_key: RowKey = -1, **kwargs):
 		"""ABSTRACT METHOD
 		NOTE deleterowsetup must be applied as decorator in concrete class
@@ -123,3 +121,31 @@ class ReportSelectionTable(ScrollingTable):
 		:type row_key: RowKey, optional
 		"""
 		raise NotImplementedError
+	
+	def _updateEndYearSelectionDropdown(self, report_id: int, selection: str):
+		""" Unpacks and repacks end year selections  with the new year ranges
+		after start year has been selected.
+
+		:param report_id: The id of the report. Can pull selection details in
+		CurrentSelection object.
+		:type report_id: int
+		:param selection: The year selection as returned by StringVar from the
+		selected ttk.OptionMenu. NOTE default feature of calling command.
+		:type selection: str
+		"""
+		current_selections = self.selections[report_id]
+
+		# all items after and including current start selected year
+		after_start_selections = ["N/A", ] + list(dropwhile(lambda x: x != 
+			current_selections.start.get(), FYCYLabels.allLabels()))
+		# reverts to NA if the previous end selection is no longer valid, 
+		# 	otherwise keeps the current selection
+		default_selection = current_selections.end.get() if \
+			current_selections.end.get() in after_start_selections else "NA"
+
+		# pack new tkinter menu
+		current_selections.menu.pack_forget()
+		menu = ttk.OptionMenu(current_selections.frame, 
+			current_selections.end, default_selection, *after_start_selections)
+		menu.pack(fill=tk.X, padx=20)
+		self.selections[report_id].menu = menu # overwrite last menu
