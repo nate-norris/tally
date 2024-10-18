@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 	from abc import ABCMeta
 	from lib.gui import Root
 
-class GuiDirector():
+class GuiDirector:
 	###########################################################################
 	# implements Builder pattern as Director								  #
 	###########################################################################
