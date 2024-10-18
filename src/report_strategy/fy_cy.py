@@ -44,9 +44,10 @@ class FYCYLabels(IntEnum):
 			return [x.replace(x[-4:-2],'', 1) for x in func(*args, **kwargs)]
 		return removeFullYear
 	
-	@lru_cache(maxsize=1)
+	
 	@classmethod
-	@shortlabel
+	@lru_cache(maxsize=1)
+	@shortlabel	
 	def allLabels(cls) -> tuple:
 		""" get fy and cy label list from start up to 
 		current year + 4 years (for 5 year plans and early completions)
@@ -64,8 +65,9 @@ class FYCYLabels(IntEnum):
 				l.append('FY/CY'+str(i))
 		return tuple(l)
 	
-	@lru_cache(maxsize=1)
+	
 	@classmethod
+	@lru_cache(maxsize=1)
 	@shortlabel
 	def standardLabels(cls) -> list:
 		""" get fy and cy label list
@@ -76,8 +78,8 @@ class FYCYLabels(IntEnum):
 		return [x for x in cls.allLabels.__wrapped__(cls) if 
 		  int(x[-4:]) <= cls.CURRENT_YEAR]
 
-	@lru_cache(maxsize=1)
 	@classmethod
+	@lru_cache(maxsize=1)
 	def upToCurrentYearLabels(cls) -> list:
 		"""get labels up to current year
 
@@ -87,8 +89,8 @@ class FYCYLabels(IntEnum):
 		"""
 		return cls.standardLabels()[:-1]
 	
-	@lru_cache(maxsize=1)
 	@classmethod
+	@lru_cache(maxsize=1)
 	def currentYearLabel(cls) -> str:
 		""" get short label for current year string
 		TODO remove if not used
@@ -97,8 +99,8 @@ class FYCYLabels(IntEnum):
 		"""
 		return cls.standardLabels()[-1:][0]
 	
-	@lru_cache(maxsize=1)
 	@classmethod
+	@lru_cache(maxsize=1)
 	def currentYearToPriorFiveLabels(cls) -> list:
 		"""_summary_
 
