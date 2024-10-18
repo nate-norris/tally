@@ -8,7 +8,7 @@ import pandas as pd
 from lib.gui import GuiColors, GuiFonts
 from file_access.presets import MetricsPresets
 from report_strategy.fy_cy import FYCYLabels
-from widgets.py_logger import PyLogger
+from lib.tk_stdout import TkStdOut
 
 class PlannedErrorsModal(object):
 	#############################################################################
@@ -219,7 +219,7 @@ class PlannedErrorsModal(object):
 		#   clears upon next function run
 		output_frame = tk.Frame(f00, bg=GuiColors.GREY)
 		output_frame.grid(row=3, column=0, columnspan=2, sticky="nsew")
-		self._logger = PyLogger(output_frame, self.fonts)
+		self._logger = TkStdOut(output_frame)
 		self._logger.pack(expand=True, fill=tk.BOTH)
 		
 		# reset logger
