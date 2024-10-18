@@ -19,9 +19,7 @@ from widgets import ReportSelectionTable
 from generator import ReportGenerator
 
 from tally_reports import TallyReports
-from report_strategy.fy_cy import FYCYLabels
 from lib.tk_scrolling_table import TableSettings
-from widgets.selection_table import ReportSelectionTable
 
 class MainBuilder(AbsFrameBuilder):
 	###########################################################################
@@ -52,13 +50,12 @@ class MainBuilder(AbsFrameBuilder):
 		Widgets initialized in parent frame.
 		"""
 		def placeReportTable(parent):
-			fys = FYCYLabels.allLabels()
 			settings = TableSettings(
 				("Title", "Description", "Start Year", "End Year", "Include", "Split Year"), \
 				(20, 40, 10, 10, 10, 10))
 			self.table =ReportSelectionTable(frm1_1, settings)
-			for report_id, headers in TallyReports.REPORTS.items():
-				self.table.addRow(report_id, headers['title'], headers['description'], fys)
+			# for report_id, headers in TallyReports.REPORTS.items():
+			# 	self.table.addRow(report_id, headers['title'], headers['description'])
 
 		# tally icon vars
 		tal_p = 10
