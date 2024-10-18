@@ -30,6 +30,8 @@ class CurrentSelections:
 
 class ReportSelectionTable(ScrollingTable):
 	
+	YEAR_SELECTIONS: tuple = FYCYLabels.allLabels()
+	
 	def __init__(self, parent: tk.Frame, settings: TableSettings):
 		""" init scrolling table
 
@@ -50,10 +52,9 @@ class ReportSelectionTable(ScrollingTable):
 
 		:param row_frame: the frame for the row to reside in
 		:type row_frame: tk.Frame
-		:param int args[0]: first column text
-		:param str args[1]: second column text
-		:param str args[2]: third column text
-		:param list args[3]: fourth column text
+		:param int args[0]: id of the report
+		:param str args[1]: title of the report
+		:param str args[2]: description of the report
 		:param row_key: frame supplied for row widgets to reside in, 
 		defaults to None
 		:type row_key: Optional[RowKey], optional
@@ -61,7 +62,7 @@ class ReportSelectionTable(ScrollingTable):
 		reference. Widget with heighest height for height update reference.
 		:rtype: Tuple[Widgets, Bindings|None, AnyWidget]
 		"""
-		id_, title, description, fy_range = args[0], args[1], args[2], args[3]
+		id_, title, description = args[0], args[1], args[2]
 
 		# title
 		l1 = tk.Label(row_frame, text=title, bg=self.current_bg, 
@@ -82,7 +83,9 @@ class ReportSelectionTable(ScrollingTable):
 		f1_1 = tk.Frame(f1, bg=self.current_bg)
 		f1_1.grid(row=0, column=0, sticky=tk.EW)
 		start = tk.StringVar()
-		optionStart = ttk.OptionMenu(f1_1, start, fy_range[0], *fy_range, \
+		optionStart = ttk.OptionMenu(f1_1, start, 
+			ReportSelectionTable.YEAR_SELECTIONS[0], 
+			*ReportSelectionTable.YEAR_SELECTIONS,
 			command=partial(self._updateEndYearSelectionDropdown, id_))
 		optionStart.pack(fill=tk.X, padx=20)
 
@@ -94,7 +97,8 @@ class ReportSelectionTable(ScrollingTable):
 		f2.grid_propagate(False)
 		f2_1 = tk.Frame(f2, bg=self.current_bg)
 		f2_1.grid(row=0, column=0, sticky='ew')
-		adjusted = ['N/A',] + fy_range[1:] #dont include same FY
+		#dont include start year
+		adjusted = ['N/A',] + ReportSelectionTable.YEAR_SELECTIONS[1:] 
 		end = tk.StringVar()
 		optionEnd = ttk.OptionMenu(f2_1, end, adjusted[0], *adjusted)
 		optionEnd.pack(fill=tk.X, padx=20)
@@ -104,8 +108,6 @@ class ReportSelectionTable(ScrollingTable):
 		tk.Checkbutton(row_frame, text='', variable=var1, bg=self.current_bg)\
 			.grid(row=0, column=4, sticky='nsew')
 
-		# selection = [id_, start, end, optionEnd, f2_1, var1, \
-		# 	title, description]
 		self.selections[id_] = CurrentSelections(start, end, optionEnd, f2_1)
 
 		return((), None, l2) # no need for wdiget updated and rebinding
@@ -137,7 +139,8 @@ class ReportSelectionTable(ScrollingTable):
 
 		# all items after and including current start selected year
 		after_start_selections = ["N/A", ] + list(dropwhile(lambda x: x != 
-			current_selections.start.get(), FYCYLabels.allLabels()))
+			current_selections.start.get(), 
+			ReportSelectionTable.YEAR_SELECTIONS))
 		# reverts to NA if the previous end selection is no longer valid, 
 		# 	otherwise keeps the current selection
 		default_selection = current_selections.end.get() if \
