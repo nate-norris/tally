@@ -29,7 +29,7 @@ class CurrentSelections:
 	frame: tk.Frame
 
 class ReportSelectionTable(ScrollingTable):
-	
+
 	YEAR_SELECTIONS: tuple = FYCYLabels.allLabels()
 	
 	def __init__(self, parent: tk.Frame, settings: TableSettings):
