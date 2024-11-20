@@ -15,7 +15,7 @@ packages = [
 ]
 
 [tool.poetry.dependencies]
-python = "^3.12"
+python = ">=3.10,<3.14"
 requests = "^2.32.3"
 pandas = "^2.2.3"
 numpy = "^2.1.2"
@@ -31,6 +31,7 @@ extendable-enum = "^1.0.1"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.3.3"
+pyinstaller = "^6.11.1"
 
 [build-system]
 requires = ["poetry-core"]
