@@ -8,12 +8,15 @@ Created on 19 Nov 2024
 :license: BSD 3-Clause
 """
 from __future__ import annotations
+import os
+import sys
+from typing import Optional
 from functools import wraps
 from datetime import datetime
 
 class DateUtils:
-	"""Utility class for date-based operations with globally cached current date.
-	Implements Singleton to ensure date is only set once.
+	"""Utility class for date-based operations with globally cached current 
+	date. Implements Singleton to ensure date is only set once.
 	"""
 	COLON = u'\uA789'
 
@@ -29,7 +32,8 @@ class DateUtils:
 		if cls._instance is None:
 			# Create a new instance if it doesn't exist
 			cls._instance = super().__new__(cls)
-			cls._current_datetime = datetime.now()  # Cache datetime at first creation
+			# Cache datetime at first creation
+			cls._current_datetime = datetime.now()  
 		return cls._instance
 
 	@classmethod
@@ -82,3 +86,69 @@ class DateUtils:
 	def refreshCache(cls):
 		"""Refresh the cached current datetime."""
 		cls._instance._current_datetime = datetime.now()
+
+
+class FileUtils:
+	"""Utility class for file specific operations """
+
+	def __init__(self, alt_path=None):
+		#TODO metric_outputs called this
+		#	get rid of it
+		raise NotImplementedError
+		path = alt_path if alt_path != None else os.getcwd()
+		self.path = path if os.path.exists(path) else None
+
+	@staticmethod
+	def makePath(path: str): #makeDirectory
+		"""Creates the directory if it does not exist."""
+		if not os.path.exists(path):
+			os.makedirs(path)
+
+	@staticmethod
+	def getResourcePath(relative_path: str) -> Optional[str]: #resource_path()
+		"""Returns the correct path for resources that will be allocated
+		differently during PyInstaller frozen state.
+
+		:param relative_path: _description_
+		:type relative_path: str
+		:return: _description_
+		:rtype: Optional[str]
+		"""
+		try:
+			# returns False if sys.frozen empty, True if present
+			if getattr(sys, 'frozen', False): 
+				base_path = sys._MEIPASS #McMillan Enterprise Installer
+			else:
+				# If the app is not frozen, use the current working directory
+				base_path = os.path.abspath(".")
+			return os.path.join(base_path, relative_path)
+		except Exception as e:
+			print(f"Error getting resource path: {e}")
+			return None
+
+	@staticmethod
+	def getDesktopPath() -> str: #desktop_path
+		"""Returns the path to users Desktop
+
+		:raises OSError: not on supported OS
+		:return: path to desktop
+		:rtype: str
+		"""
+		p = sys.platform
+		if p == "win32":
+			return os.path.join(os.environ["USERPROFILE"], "Desktop")
+		elif p == "darwin" or p == 'linux':
+			return os.path.join(os.environ["HOME"], "Desktop")
+		else:
+			raise OSError("Unsupported platform")
+
+	@staticmethod
+	def deletePath(path: str): #deleteExistingPath
+		""" TODO deleting directory or just content?
+
+		:param path: path to remove
+		:type path: str
+		"""
+		#shutil.rmtree(path) # removes entire directory
+		if os.path.exists(path):
+			os.remove(path)	
