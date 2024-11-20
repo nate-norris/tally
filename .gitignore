@@ -9,4 +9,4 @@ _packaged/**
 .vscode/
 .coverage
 .DS_Store
-.bin/frozen/** */
+.bin/frozen/**
