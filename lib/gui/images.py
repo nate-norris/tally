@@ -7,16 +7,15 @@ Created on 16 Feb 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-import os
-
 import tkinter as tk
 from tkinter import PhotoImage as TkPhoto
 from PIL import Image as PILImage
 from PIL.ImageTk import PhotoImage
 
 from .root import Root
+from lib.utils import FileUtils
 
-ICON_PATH = 'lib/gui/icon.png'
+ICON_PATH = FileUtils.getResourcePath('icon.png')
 
 def iconPhoto() -> TkPhoto:
 	""" Standard icon for application. To properly generate must be called
