@@ -107,7 +107,8 @@ class FileUtils:
 	@staticmethod
 	def getResourcePath(relative_path: str) -> Optional[str]: #resource_path()
 		"""Returns the correct path for resources that will be allocated
-		differently during PyInstaller frozen state.
+		differently during PyInstaller frozen state. During normal execution
+		resources will be located at lib/gui/
 
 		:param relative_path: _description_
 		:type relative_path: str
@@ -121,7 +122,7 @@ class FileUtils:
 			else:
 				# If the app is not frozen, use the current working directory
 				base_path = os.path.abspath(".")
-			return os.path.join(base_path, relative_path)
+			return os.path.join(base_path, 'lib', 'gui', relative_path)
 		except Exception as e:
 			print(f"Error getting resource path: {e}")
 			return None
@@ -144,11 +145,10 @@ class FileUtils:
 
 	@staticmethod
 	def deletePath(path: str): #deleteExistingPath
-		""" TODO deleting directory or just content?
+		""" Delete directory if it exists
 
 		:param path: path to remove
 		:type path: str
 		"""
-		#shutil.rmtree(path) # removes entire directory
 		if os.path.exists(path):
 			os.remove(path)	
