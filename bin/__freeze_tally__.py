@@ -56,7 +56,7 @@ class FreezeTally:
 			
 			# generate runner exe single file
 			args = FreezeTally._getArgsRunner(working_directory, packaged_path)
-			# PyInstaller.__main__.run(pyi_args=args)
+			PyInstaller.__main__.run(pyi_args=args)
 			print('----------------RUNNER COMPLETE----------------')
 
 			# generate application exe single folder
@@ -92,10 +92,8 @@ class FreezeTally:
 		# file exclusions
 		[a.append('--exclude-module=%s'%os.path.join(wd,x)) for \
    			x in FreezeTally.EXCLUSIONS]
-		# add back files that were just excluded
-		# a.append('--add-data=%s' % os.path.join(wd, FreezeTally.PNG)+';src')
-		# a.append('--add-data=%s' % os.path.join(wd, 'lib')+';lib')
-		# a.append('--add-data=%s' % os.path.join(wd, 'lib/gui/icon.png')+';lib/gui/')
+		# no need to include Tally source
+		a.append('--exclude-module=%s'%os.path.join(wd, 'src\\*'))
 		#execution path
 		a.append(os.path.join(wd, FreezeTally.SOURCE_RUNNER)) 
 
