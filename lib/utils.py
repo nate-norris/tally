@@ -136,6 +136,15 @@ class FileUtils:
 		except Exception as e:
 			print(f"Error getting resource path: {e}")
 			return None
+		
+	@staticmethod
+	def getCWD() -> str:
+		"""Call to os.getcwd
+
+		:return: current path
+		:rtype: str
+		"""
+		return os.getcwd()
 
 	@staticmethod
 	def getDesktopPath() -> str: #desktop_path
@@ -163,3 +172,16 @@ class FileUtils:
 		:rtype: str
 		"""
 		return os.path.basename(file_path)
+	
+	@staticmethod
+	def joinPath(*args: str) -> str:
+		""" Helper method to join paths without importing os
+
+		:param path1: first path
+		:type path1: str
+		:param path2: second path
+		:type path2: str
+		:return: combined path
+		:rtype: str
+		"""
+		return os.path.join(*args)
