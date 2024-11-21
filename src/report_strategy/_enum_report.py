@@ -9,7 +9,6 @@ Created on 7 Dec 2020
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-#TODO rename all enum only files
 from typing import Optional
 from enum import Enum
 
