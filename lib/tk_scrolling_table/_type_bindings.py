@@ -8,6 +8,6 @@ Created on 26 Mar 2024
 :license: BSD 3-Clause
 """
 
-from .events import EventBinding # tkinter sequence events
+from ._data_events import EventBinding # tkinter sequence events
 
 Bindings = tuple[EventBinding]

@@ -16,12 +16,11 @@ import tkinter as tk
 from tkinter import ttk as ttk
 
 from .settings import TableSettings
-from ._table_rows import _TableRows, RowKey
-from ._row import _DynamicRow
-from .events import EventBinding
-from .widgets import Widgets, AnyWidget
-from .bindings import Bindings
-
+from ._data_tablerows import _TableRows, RowKey
+from ._data_row import _DynamicRow
+from ._data_events import EventBinding
+from ._type_widgets import Widgets, AnyWidget
+from ._type_bindings import Bindings
 
 class ScrollingTable(ABC):
 	###########################################################################

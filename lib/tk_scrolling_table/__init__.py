@@ -7,12 +7,12 @@ Created on 25 Mar 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from .bindings import Bindings
-from .events import EventBinding
+from ._type_bindings import Bindings
+from ._data_events import EventBinding
 from .settings import TableSettings
 from .scrolling_table import ScrollingTable
-from .widgets import Widgets, AnyWidget
-from ._table_rows import RowKey
+from ._type_widgets import Widgets, AnyWidget
+from ._data_tablerows import RowKey
 
 __all__ = ["Bindings", "EventBinding", "TableSettings", "ScrollingTable", 
     "Widgets", "AnyWidget", "RowKey"]
