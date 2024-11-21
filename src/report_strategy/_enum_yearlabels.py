@@ -16,7 +16,7 @@ from enum import IntEnum
 from datetime import datetime
 from functools import wraps, lru_cache
 
-class FYCYLabels(IntEnum):
+class YearLabels(IntEnum):
 
 	# current report start
 	#	not pulled from master since on program start would have to select
@@ -44,7 +44,6 @@ class FYCYLabels(IntEnum):
 			return [x.replace(x[-4:-2],'', 1) for x in func(*args, **kwargs)]
 		return removeFullYear
 	
-	
 	@classmethod
 	@lru_cache(maxsize=1)
 	@shortlabel	
@@ -64,7 +63,6 @@ class FYCYLabels(IntEnum):
 			else:
 				l.append('FY/CY'+str(i))
 		return tuple(l)
-	
 	
 	@classmethod
 	@lru_cache(maxsize=1)
