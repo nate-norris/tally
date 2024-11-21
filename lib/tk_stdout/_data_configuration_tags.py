@@ -13,7 +13,7 @@ from functools import wraps
 from typing import Any
 from dataclasses import dataclass, field
 
-from ._tag import _Tag
+from ._data_tag import _Tag
 
 @dataclass
 class _ConfigurationTagManager:

@@ -13,7 +13,7 @@ import tkinter as tk
 from tkinter import ttk as ttk
 from tkinter import font as tkFont
 
-from ._configuration_tags import _ConfigurationTagManager	
+from ._data_configuration_tags import _ConfigurationTagManager	
 
 class TkStdOut:
 	#########################################################################
