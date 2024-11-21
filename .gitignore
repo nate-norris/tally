@@ -10,3 +10,4 @@ _packaged/**
 .coverage
 .DS_Store
 bin/frozen/**
+todo.txt
