@@ -18,7 +18,7 @@ class DateUtils:
 	"""Utility class for date-based operations with globally cached current 
 	date. Implements Singleton to ensure date is only set once.
 	"""
-	COLON = u'\uA789'
+	COLON = u'\uA789' # file okay colon for time
 
 	_instance = None # Class-level reference to the singleton instance
 	_current_datetime: datetime = None  # Cached current datetime
