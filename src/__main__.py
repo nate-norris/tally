@@ -13,10 +13,11 @@ import logging
 
 from ttkthemes import ThemedTk
 
-from setup import __title__ # title of app
 from lib.gui import iconPhoto, Weights, FrameGrid, GuiColors
 from widgets import getMenuFromRoot
 from builders import GuiDirector, MainBuilder
+
+TITLE = "Tally"
 
 if __name__ == "__main__":
 
@@ -30,7 +31,7 @@ if __name__ == "__main__":
 		) # row and column weights for builders
 
 		# director in builder pattern to create portions of window
-		gui = GuiDirector(root, __title__, icon=iconPhoto, 
+		gui = GuiDirector(root, TITLE, icon=iconPhoto, 
 			menuCreate=getMenuFromRoot, weights=w)
 		
 		# build Frames within main root window
