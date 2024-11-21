@@ -103,6 +103,17 @@ class FileUtils:
 		if not os.path.exists(path):
 			os.makedirs(path)
 
+
+	@staticmethod
+	def deletePath(path: str): #deleteExistingPath
+		""" Delete directory if it exists
+
+		:param path: path to remove
+		:type path: str
+		"""
+		if os.path.exists(path):
+			os.remove(path)	
+
 	@staticmethod
 	def getResourcePath(relative_path: str) -> Optional[str]: #resource_path()
 		"""Returns the correct path for resources that will be allocated
@@ -141,13 +152,14 @@ class FileUtils:
 			return os.path.join(os.environ["HOME"], "Desktop")
 		else:
 			raise OSError("Unsupported platform")
-
+		
 	@staticmethod
-	def deletePath(path: str): #deleteExistingPath
-		""" Delete directory if it exists
+	def getFileBaseName(file_path: str) -> str:
+		"""Name of a file base off path provided.
 
-		:param path: path to remove
-		:type path: str
+		:param file_path: Full path to file.
+		:type file_path: str
+		:return: Filename only.
+		:rtype: str
 		"""
-		if os.path.exists(path):
-			os.remove(path)	
+		return os.path.basename(file_path)
