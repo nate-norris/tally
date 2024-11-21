@@ -18,7 +18,7 @@ from builders.builder_abstract import AbsFrameBuilder
 from widgets import ReportSelectionTable
 from generator import ReportGenerator
 
-from tally_reports import TallyReports
+from report_strategy import Report
 from lib.tk_scrolling_table import TableSettings
 
 class MainBuilder(AbsFrameBuilder):
@@ -54,6 +54,9 @@ class MainBuilder(AbsFrameBuilder):
 				("Title", "Description", "Start Year", "End Year", "Include", "Split Year"), \
 				(20, 40, 10, 10, 10, 10))
 			self.table =ReportSelectionTable(frm1_1, settings)
+			#TODO work through these one at a time
+			for report_member in Report.allReports():
+				self.table.addRow(report_member.id, report_member.title, report_member.description)
 			# for report_id, headers in TallyReports.REPORTS.items():
 			# 	self.table.addRow(report_id, headers['title'], headers['description'])
 
