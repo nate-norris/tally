@@ -16,11 +16,10 @@ Created on 7 Dec 2020
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-import os
-
 import PyInstaller.__main__
 
 from lib import DateUtils
+from lib import FileUtils as fu
 
 class FreezeTally:
 
@@ -49,9 +48,9 @@ class FreezeTally:
 		""" Use pyinstaller to create a runner and app exe """
 		
 		try:
-			working_directory = os.getcwd() # project root
+			working_directory = fu.getCWD() # project root
 			# sub "parent" directory to place all frozen assets
-			packaged_path = os.path.join(working_directory, 
+			packaged_path = fu.joinPath(working_directory, 
 				FreezeTally.FROZEN_PATH, DateUtils().dateTimeString())
 			
 			# generate runner exe single file
@@ -79,23 +78,23 @@ class FreezeTally:
 		"""
 		a = [
 			'--name=%s' % FreezeTally.NAME,
-			'--distpath='+os.path.join(path, 'runner', 'dist'),
-			'--workpath='+os.path.join(path, 'runner', 'build'),
+			'--distpath='+fu.joinPath(path, 'runner', 'dist'),
+			'--workpath='+fu.joinPath(path, 'runner', 'build'),
 			# .spec file created stored
-			'--specpath='+os.path.join(path, 'runner'), 
+			'--specpath='+fu.joinPath(path, 'runner'), 
 			# icon for executable
-			'--icon=%s' % os.path.join(wd, FreezeTally.ICO), 
+			'--icon=%s' % fu.joinPath(wd, FreezeTally.ICO), 
 			'--onefile',
 			'--debug=all',  # all,imports,bootloader,noarchive
 			'--clean', # overwrites pyinstaller changes
 		]
 		# file exclusions
-		[a.append('--exclude-module=%s'%os.path.join(wd,x)) for \
+		[a.append('--exclude-module=%s'%fu.joinPath(wd,x)) for \
    			x in FreezeTally.EXCLUSIONS]
 		# no need to include Tally source
-		a.append('--exclude-module=%s'%os.path.join(wd, 'src\\*'))
+		a.append('--exclude-module=%s'%fu.joinPath(wd, 'src\\*'))
 		#execution path
-		a.append(os.path.join(wd, FreezeTally.SOURCE_RUNNER)) 
+		a.append(fu.joinPath(wd, FreezeTally.SOURCE_RUNNER)) 
 
 		return a
 	
@@ -112,12 +111,12 @@ class FreezeTally:
 		"""
 		a = [
 			'--name=%s' % FreezeTally.NAME,
-			'--distpath='+os.path.join(path, 'app', 'dist'),
-			'--workpath='+os.path.join(path, 'app', 'build'),
+			'--distpath='+fu.joinPath(path, 'app', 'dist'),
+			'--workpath='+fu.joinPath(path, 'app', 'build'),
 			# .spec file created stored
-			'--specpath='+os.path.join(path, 'app'), 
+			'--specpath='+fu.joinPath(path, 'app'), 
 			# icon for executable
-			'--icon=%s' % os.path.join(wd, FreezeTally.ICO), 
+			'--icon=%s' % fu.joinPath(wd, FreezeTally.ICO), 
 			'--onedir',
 			'--windowed', #windowed application
 			'--console', # show console during runtime
@@ -126,12 +125,12 @@ class FreezeTally:
 			'--log-level=DEBUG'
 		]
 		# file exclusions
-		[a.append('--exclude-module=%s'%os.path.join(wd,x)) for \
+		[a.append('--exclude-module=%s'%fu.joinPath(wd,x)) for \
    			x in FreezeTally.EXCLUSIONS]
 		# add back files that were just excluded in the proper temp folder
-		a.append('--add-data=%s;lib/gui' % os.path.join(wd, 'lib', 'gui', 'icon.png'))
+		a.append('--add-data=%s;lib/gui' % fu.joinPath(wd, 'lib', 'gui', 'icon.png'))
 		#execution path
-		a.append(os.path.join(wd, FreezeTally.SOURCE_APP)) 
+		a.append(fu.joinPath(wd, FreezeTally.SOURCE_APP)) 
 
 		return a
 
