@@ -1,140 +1,249 @@
+"""
+Enum containing details on each report and the strategy method it will
+implement. All members contain attributes id, strategy, title, and description
+by passing through __init__.
+
+Created on 7 Dec 2020
+
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+"""
+#TODO rename all enum only files
+from typing import Optional
+from enum import Enum
+
 import report_strategy.reclass as reclass
 import report_strategy.slp as slp
 import report_strategy.report as report
 import report_strategy.dodics as dodics
 
-class TallyReports(object):
-    #############################################################################
-    # store report ids, title, description and associated report strategy       #
-    #############################################################################
+class Report(Enum):
 
-    # all data at program level for reports
-    REPORTS = {
-        1: {'strategy':reclass.ReclassAllStrategy(), 
-            'title': 'Reclass Decisions Affecting Serviceable Assets', 
-            'description': 'All reclassifications (serviceable, unserviceable, inspection and maintenance) ' + \
-            'and the value of serviceable assets that have been affected by the decision. ' + \
-            'The value is calculated as serviceable assets * cost of each asset ' + \
-            'at the time of reclassification. Previous condition code is not taken into ' + \
-            'account. Reclassifications affecting zero assets are not tracked. ' + \
-            'serviceable: (A,B,C,D,N), unserviceable: (H,P,V), inspection: ' + \
-            '(J,L), maintenance: (M,E,F,G)'}, 
-        2: {'strategy': reclass.ReclassServiceableMaintenanceStrategy(), 
-            'title': 'Reclass Decisions (Serviceable, Maintenance) Affecting Serviceable Assets', 
-            'description': 'Serviceable and maintenance reclassifications ' + \
-            'and the value of serviceable assets that have been affected by the decision. ' + \
-            'The value is calculated as serviceable assets * cost of each asset ' + \
-            'at the time of reclassification. Previous condition code is not taken into ' + \
-            'account. Reclassifications affecting zero assets are not tracked. ' + \
-            'serviceable: (A,B,C,D,N), maintenance: (M,E,F,G)'}, 
-        3: {'strategy': reclass.ReclassServiceableStrategy(), 
-            'title': 'Serviceable Reclass Affecting Serviceable Assets', 
-            'description': 'Serviceable reclassifications ' + \
-            'and the value of serviceable assets that have been affected by the decision. ' + \
-            'The value is calculated as serviceable assets * cost of each asset ' + \
-            'at the time of reclassification. Previous condition code is not taken into ' + \
-            'account. Reclassifications affecting zero assets are not tracked. ' + \
-            'serviceable: (A,B,C,D,N)'},  
-        4: {'strategy': reclass.ReclassMaintenanceStrategy(), 
-            'title': 'Maintenance Reclass Affecting Serviceable Assets', 
-            'description': 'Maintenance reclassifications ' + \
-            'and the value of serviceable assets that have been affected by the decision. ' + \
-            'The value is calculated as serviceable assets * cost of each asset ' + \
-            'at the time of reclassification. Previous condition code is not taken into ' + \
-            'account. Reclassifications affecting zero assets are not tracked. ' + \
-            'maintenance: (M,E,F,G)'}, 
-        5: {'strategy': report.ReportNumberStrategy(), 
-            'title': 'Assessments Funded vs. Executed', 
-            'description': 'Total reports completed in FY against planned and funded reports for that FY. '+\
-            'Reports are considered planned if included in the last 3/5 year plan. ' +\
-            'Test type is not taken '+\
-            'into account only the total number planned.'}, 
-        6: {'strategy': report.ReportTypesStrategy(), 
-            'title': 'Assessments Funded vs. Executed By Type', 
-            'description': 'Total reports completed in FY against planned and funded reports for that FY. '+\
-            'Reports are considered planned if included in the last 3/5 year plan. ' +\
-            'If a type is not labeled as the accepted test types  '+\
-            'it will be seen as an Ro/SLP Report.'},  
-        7: {'strategy': report.ReportPlannedVsFundedVsExecutedStrategy(), 
-            'title': 'Assessments Planned vs. Funded vs. Executed', 
-            'description': 'Planned reports vs funded reports vs executed reports for an FY. '+\
-            'Reports are considered planned if included in the last 3/5 year plan and funded if marked as funded. ' +\
-            'If a type is not labeled as the accepted test types  '+\
-            'it will be seen as an Ro/SLP Report.'},
-        8: {'strategy': slp.SLPDecisionStrategy(), 
-            'title': 'SLP Decisions Percentage', 
-            'description': 'A pie chart of all past SLP decisions. Select the range you want to include '+\
-            'in what fiscal years are accounted for. Range of years will be shown in the '+\
-            'report. SLP Decisions that have no count in the selected range are not included. NA reports (no SLP decision) ' +\
-            'will be included in supporting data but not in the chart.'}, 
-        9: {'strategy': slp.SLPAllServiceableValueStrategy(), 
-            'title': 'Value of Serviceable Assets Affected By SLP Decisions', 
-            'description': 'SLP: servieceable assets affected by every SLP decision by FY. Cost is calculated '+\
-            'as assets * unit cost.'}, 
-        10: {'strategy': slp.SLPAllTotalValueStrategy(), 
-            'title': 'Value of Total Assets Affected By SLP Decisions', 
-            'description': 'SLP: total assets (serviceable and unserviceable) affected by every SLP decision by FY. Cost is calculated as '+\
-            'assets * unit cost.'}, 
-        11: {'strategy': slp.SLPAllServiceableVsTotalValueStrategy(), 
-            'title': 'Value of Serviceable Vs. Total Assets Affected By SLP Decisions', 
-            'description': 'SLP: servieceable vs total assets for every SLP decision by FY. Cost is calculated '+\
-            'as assets * unit cost.'}, 
-        12: {'strategy': slp.SLPProcurementDefermentOriginalStrategy(), 
-            'title': 'Procurement Deferment (original)', 
-            'description': 'SLP: procurement deferement. Establish and extend SLP decisions for serviceable '+\
-            'assets by FY. Cost is calculated as assets * unit cost.'}, 
-        13: {'strategy': slp.SLPProcurementDefermentYearExtensionStrategy(), 
-            'title': 'Procurement Deferment (by year)', 
-            'description': 'SLP: procurement deferement. Establish and extend SLP decisions for serviceable '+\
-            'assets by FY. Cost is calculated as (cost / prior SLP) * '+\
-            '(new SLP - prior SLP) * serviceable assets. This equates to cost of assets per year * years extended'+\
-            ' * assets affected'}, 
-        14: {'strategy': slp.SLPProcurementDefermentOffAssetsStrategy(), 
-            'title': 'Procurement Deferment (by assets)', 
-            'description': 'SLP: procurement deferement. Establish and extend SLP decisions for serviceable '+\
-            'assets by FY.'},
-        15: {'strategy': slp.SLPIdentifiedUnhealthyStrategy(), 
-            'title': 'Unhealthy Assets Identified: Value of Unhealthy Serviceable Assets Revoked', 
-            'description': 'SLP: revoked serviceable asset values by FY'}, 
-        16: {'strategy': dodics.NumDodicsEvaluatedRepeatedStrategy(), 
-            'title': 'DODICs Evaluated and Repeated', 
-            'description': 'Unique and repeated dodics that were evaluated by FY. DODICs that repeat multiple times '+\
-            'within a given FY will be counted as well.'}, 
-        17: {'strategy': dodics.DodicsEvaluatedVsPlannedStrategy(), 
-            'title': 'DODICSs Planned Vs. Evaluated by FY', 
-            'description': 'A view on DODIC coverage. this counts dodics evaluated (planned and unplanned). The executed '+\
-            'DODICs are compare to planned dodics by FY. DODICs are considered planned based off 3/5 year plan and if they was '+\
-            'funding available. Also shows projected planned dodics after current FY.'}, 
-        18: {'strategy': dodics.DodicsPercentageStrategy(), 
-            'title': 'DODIC Coverage (5 year plans)', 
-            'description': 'coverage: percentage of dodics covered out of planned for each FY. Shows dodics '+\
-            'covered that were previously planned and later covered. Percentages are based out '+\
-            'of unique dodics within selected time frame and are drawn from the 5 year plans. '+\
-            '100% is the individual count of all unique DODICs in the selected time frame. '+\
-            'Our execution would hit 100% if we hit all unique DODICs at least once in the '+\
-            'time frame. Dodics that were covered and not planned are not included in this graph.'}, 
-        19: {'strategy': dodics.DodicsPercentageWithAdditionalStrategy(), 
-            'title': 'DODIC Coverage (5 year plans) with Additional', 
-            'description': 'coverage: Includes additional dodics that were not in planned dodics. '+\
-            '"Additional" is not defined as those executed that were previously planned and not hit. '+\
-            '"Additional" is DODICS that were NEVER planned in the selected time frame and executed.'},
-        20: {'strategy': dodics.DodicsPercentageRequiredStrategy(), 
-            'title': 'DODIC Coverage (0T requirements)', 
-            'description': 'coverage: percentage of dodics covered out of required by 0T. Shows unique dodics '+\
-            'covered by FY as they are executed against what is currently required by 0T.'+\
-            'Our execution would hit 100% if we hit all unique DODICs at least once out of '+\
-            'the DODICs required. Dodics that were covered and not required are not included in this graph.'}
-    }
+    # reclassification metrics
+    RECLASS_ALL = (
+        1,
+        reclass.ReclassAllStrategy, 
+        "Reclass Decisions Affecting Serviceable Assets",
+        ("All reclassifications (serviceable, unserviceable, inspection and "
+        "maintenance) and the value of serviceable assets that have been "
+        "affected by the decision. The value is calculated as serviceable "
+        "assets * cost of each asset at the time of reclassification. "
+        "Previous condition code is not taken into account. "
+        "Reclassifications affecting zero assets are not tracked. "
+        "serviceable: (A,B,C,D,N), unserviceable: (H,P,V), inspection: "
+        "(J,L), maintenance: (M,E,F,G)"))
+    RECLASS_SERVICE = (
+        2,
+        reclass.ReclassServiceableStrategy(),
+        "Serviceable Reclass Affecting Serviceable Assets",
+        ("Serviceable reclassifications and the value of serviceable assets "
+         "that have been affected by the decision. The value is calculated as"
+         " serviceable assets * cost of each asset at the time of "
+         "reclassification. Previous condition code is not taken into account. "
+         "Reclassifications affecting zero assets are not tracked. serviceable:"
+         " (A,B,C,D,N)"))
+    RECLASS_MAINT = (
+        3,
+        reclass.ReclassMaintenanceStrategy(),
+        "Maintenance Reclass Affecting Serviceable Assets",
+        ("Maintenance reclassifications and the value of serviceable assets "
+        "that have been affected by the decision. The value is calculated as "
+        "serviceable assets * cost of each asset at the time of "
+        "reclassification. Previous condition code is not taken into account. "
+        "Reclassifications affecting zero assets are not tracked. "
+        "maintenance: (M,E,F,G)"))
+    RECLASS_SERVICE_MAINT = (
+        4,
+        reclass.ReclassServiceableMaintenanceStrategy(),
+        ("Reclass Decisions (Serviceable, Maintenance) Affecting Serviceable"
+        " Assets"),
+        ("Serviceable and maintenance reclassifications "
+        "and the value of serviceable assets that have been affected by the "
+        "decision. The value is calculated as serviceable assets * cost of each"
+        " asset at the time of reclassification. Previous condition code is not"
+        " taken into account. Reclassifications affecting zero assets are not"
+        " tracked. serviceable: (A,B,C,D,N), maintenance: (M,E,F,G)"))
+
+    # report metrics
+    REPORT_NUM = (
+         5,
+        report.ReportNumberStrategy(),
+        "Assessments Funded vs. Executed",
+        ("Total reports completed in FY against planned and funded reports for"
+        " that FY. Reports are considered planned if included in the last 3/5 "
+        "year plan. Test type is not taken into account only the total "
+        "number planned."))
+    REPORT_TYPES = (
+        6,
+        report.ReportTypesStrategy(),
+        "Assessments Funded vs. Executed By Type",
+        ("'Total reports completed in FY against planned and funded reports "
+        "for that FY. Reports are considered planned if included in the last " 
+        "3/5 year plan. If a type is not labeled as the accepted test types " 
+        "it will be seen as an Ro/SLP Report."))
+    REPORT_PLAN_FUND_EXEC = (
+        7,
+        report.ReportPlannedVsFundedVsExecutedStrategy(),
+        "Assessments Planned vs. Funded vs. Executed",
+        ("Planned reports vs funded reports vs executed reports for an FY."
+        "Reports are considered planned if included in the last 3/5 year plan "
+        "and funded if marked as funded. If a type is not labeled as the "
+        "accepted test types it will be seen as an Ro/SLP Report."))
+
+    #SLP metrics
+    SLP_DECISIONS = (
+        8,
+        slp.SLPDecisionStrategy(),
+        "SLP Decisions Percentage",
+        ("A pie chart of all past SLP decisions. Select the range you want to "
+        "include in what fiscal years are accounted for. Range of years will "
+        "be shown in the report. SLP Decisions that have no count in the "
+        "selected range are not included. NA reports (no SLP decision) "
+        "will be included in supporting data but not in the chart."))
+    SLP_SERVICE = (
+        9,
+        slp.SLPAllServiceableValueStrategy(),
+        "Value of Serviceable Assets Affected By SLP Decisions",
+        ("SLP: servieceable assets affected by every SLP decision by FY. "
+        "Cost is calculated as assets * unit cost."))
+    SLP_TOTAL = (
+        10,
+        slp.SLPAllTotalValueStrategy(),
+        "Value of Total Assets Affected By SLP Decisions",
+        ("SLP: total assets (serviceable and unserviceable) affected by every "
+        "SLP decision by FY. Cost is calculated as assets * unit cost."))
+    SLP_SERVICE_TOTAL = (
+        11,
+        slp.SLPAllServiceableVsTotalValueStrategy(),
+        "Value of Serviceable Vs. Total Assets Affected By SLP Decisions",
+        ("SLP: servieceable vs total assets for every SLP decision by FY. "
+        "Cost is calculated as assets * unit cost."))
+    SLP_PROC_ORIG = (
+        12,
+        slp.SLPProcurementDefermentOriginalStrategy(),
+        "Procurement Deferment (original)",
+        ("SLP: procurement deferement. Establish and extend SLP decisions for "
+        "serviceable assets by FY. Cost is calculated as assets * unit cost."))
+    SLP_PROC_YEAR = (
+        13,
+        slp.SLPProcurementDefermentYearExtensionStrategy(),
+        "Procurement Deferment (by year)",
+        ("SLP: procurement deferement. Establish and extend SLP decisions for "
+        "serviceable assets by FY. Cost is calculated as (cost / prior SLP) * "
+        "(new SLP - prior SLP) * serviceable assets. This equates to cost of "
+        "assets per year * years extended * assets affected. If no prior SLP "
+        "an assumption based off history of a 20 percent average SLP increase "
+        "will be applied for a faked prior SLP"))
+    SLP_PROC_ASSETS = (
+        14,
+        slp.SLPProcurementDefermentOffAssetsStrategy(),
+        "Procurement Deferment (by assets)",
+        ("SLP: procurement deferement. Establish and extend SLP decisions for "
+        "serviceable assets by FY. Cost calculated is dependent on the "
+        "serviceable lots age for each DODIC."))
+    #TODO move this strategy... doesnt make sense to have in slp package
+    #   fix this description
+    SLP_UNHEALTHY = (
+        15,
+        slp.SLPIdentifiedUnhealthyStrategy(),
+        ("Unhealthy Assets Identified: Value of Unhealthy Serviceable "
+        "Assets Revoked"),
+        ("SLP: revoked serviceable asset values by FY"))
+    
+    # DODIC metrics
+    DODIC_EVAL_REPEAT = (
+        16,
+        dodics.NumDodicsEvaluatedRepeatedStrategy(),
+        "DODICs Evaluated and Repeated",
+        ("Unique and repeated dodics that were evaluated by FY. DODICs that "
+        "repeat multiple times within a given FY will be counted as well."))
+    DODIC_EVAL_PLANNED = (
+        17,
+        dodics.DodicsEvaluatedVsPlannedStrategy(),
+        "DODICSs Planned Vs. Evaluated",
+        ("A view on DODIC coverage. this counts dodics evaluated (planned and "
+        "unplanned). The executed DODICs are compare to planned dodics by FY. "
+        "DODICs are considered planned based off 3/5 year plan and if they was "
+        "funding available. Also shows projected planned dodics after current "
+        "FY."))
+    DODIC_COVERAGE_5YR = (
+        18,
+        dodics.DodicsPercentageStrategy(),
+        "DODIC Coverage (5 year plans)",
+        ("Coverage: percentage of dodics covered out of planned for each FY. "
+        "Shows dodics covered that were previously planned and later covered. "
+        "Percentages are based off unique dodics within selected time frame "
+        "and are drawn from the 5 year plans. 100% is the individual count of "
+        "all unique DODICs in the selected time frame. Our execution would "
+        "hit 100% if we hit all unique DODICs at least once in the time "
+        "frame. Dodics that were covered and not planned are not included in "
+        "this graph."))
+    DODIC_COVERAGE_ADD_5YR = (
+        19,
+        dodics.DodicsPercentageWithAdditionalStrategy(),
+        "DODIC Coverage (5 year plans) with Additional",
+        ("Coverage: Includes additional dodics that were not in planned "
+        "dodics. 'Additional' is DODICS that were NEVER planned in the "
+        "selected time frame and executed."))
+    DODIC_COVERAGE_0T = (
+        20,
+        dodics.DodicsPercentageRequiredStrategy(),
+        "DODIC Coverage (0T requirements)",
+        ("Coverage: percentage of dodics covered out of required by 0T. Shows "
+        "unique dodics covered by FY as they are executed against what is "
+        "currently required by 0T. Our execution would hit 100% if we hit all "
+        "unique DODICs at least once out of the DODICs required. Dodics that "
+        "were covered and not required are not included in this graph."))
+
+    def __init__(self, id: int, strategy: function, title: str, 
+        description: str):
+        """ Tie added enum members to allow for named attribute access.
+        Ex: DODIC_COVERAGE_0T.strategy
+
+        :param id: id of the member
+        :type id: int
+        :param strategy: strategy method of the member
+        :type strategy: function
+        :param title: title of the member
+        :type title: str
+        :param description: description of the member
+        :type description: str
+        """
+        #TODO what type is strategy
+        self.id = id
+        self.strategy = strategy
+        self.title = title
+        self.description = description
+    
+    @staticmethod
+    def getReportByID(id: int) -> Optional[Report]:
+        """Returns the Report enum member based off the given id
+
+        :return: The Report enum member
+        :rtype: Report member or None
+        """
+        #TODO remove if not needed
+        return next((e for e in Report if e.id == id), None)
 
     @staticmethod
-    def getIdsToStrategies():
-        ''' get strategy method applied to a specific strategy id
-        Returns: 
-            (dict)
-                key: int
-                value: report_strategy.AbsReportStrategy
-        '''
-        d = dict()
-        for k, v in TallyReports.REPORTS.items():
-            d[k] = v['strategy']
-        return d
+    def getReportsByIDs(ids: list[int]) -> list[Report]:
+        """Returns a list of Report enum members based on the provided list of
+        ids. Non matching ids will be ommited from results.
+
+        :param ids: ids to search for
+        :type ids: list[int]
+        :return: Report enum members
+        :rtype: list[Report]
+        """
+        # TODO remove if not needed
+        return [e for e in Report if e.id in ids]
+
+    @staticmethod
+    def allReports() -> list[Report]:
+        """Return all enum members
+
+        :return: list of Report members
+        :rtype: list[Report]
+        """
+        return [(e.id, e.strategy, e.title, e.description) for e in Report]
