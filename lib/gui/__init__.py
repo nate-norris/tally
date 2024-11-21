@@ -8,16 +8,16 @@ Created on 22 Feb 2024
 :license: BSD 3-Clause
 """
 
-from .colors import GuiColors
+from .enum_colors import GuiColors
 from .fonts import GuiFonts
-from .frame_grid import FrameGrid
-from .geo import Geo
+from .tuple_framegrid import FrameGrid
+from .tuple_geo import Geo
 from .images import iconPhoto, iconPilImageTk, placeCanvasIconInParent
 from .message_box import MessageBox
-from .root import Root
+from .union_root import Root
 from .tkinter_menu import TkMenuBuilder, MenuCommand, MenuCascade
-from .weights import Weights
-from .window_details import WindowDetails
+from .tuple_weights import Weights
+from .tuple_window_details import WindowDetails
 
 __all__ = ["GuiColors", "GuiFonts", "FrameGrid", "Geo", "iconPhoto", 
     "iconPilImageTk", "placeCanvasIconInParent", "MessageBox", 
