@@ -87,7 +87,6 @@ class DateUtils:
 		"""Refresh the cached current datetime."""
 		cls._instance._current_datetime = datetime.now()
 
-
 class FileUtils:
 	"""Utility class for file specific operations """
 
