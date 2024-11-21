@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from tkinter import font as tkFont
 
-from .root import Root
+from .union_root import Root
 
 class GuiFonts:
 	def __init__(self, root: Root):
