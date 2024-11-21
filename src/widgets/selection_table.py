@@ -8,7 +8,7 @@ Created on 26 Mar 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from typing import TYPE_CHECKING, Optional, Tuple
+from typing import Optional, Tuple
 from functools import partial
 from itertools import dropwhile
 from dataclasses import dataclass
