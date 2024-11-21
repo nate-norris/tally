@@ -12,7 +12,7 @@ from tkinter import PhotoImage as TkPhoto
 from PIL import Image as PILImage
 from PIL.ImageTk import PhotoImage
 
-from ._union_root import Root
+from ._type_root import Root
 from lib.utils import FileUtils
 
 ICON_PATH = FileUtils.getResourcePath('icon.png')

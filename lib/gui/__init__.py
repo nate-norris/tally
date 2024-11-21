@@ -11,7 +11,7 @@ Created on 22 Feb 2024
 from ._enum_colors import GuiColors
 from ._tuple_framegrid import FrameGrid
 from ._tuple_geo import Geo
-from ._union_root import Root
+from ._type_root import Root
 from ._tuple_weights import Weights
 from ._tuple_window_details import WindowDetails
 
