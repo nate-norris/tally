@@ -15,6 +15,8 @@ from metric_outputs import MetricOutputs
 # window
 from lib.gui import GuiColors, GuiFonts
 
+#TODO this generator should either be apart of repor_strategy or widgets but not in src
+
 class ReportGenerator(object):
     #############################################################################
 	# class containing functionality for included reports and their associated  #

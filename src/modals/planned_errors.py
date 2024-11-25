@@ -236,6 +236,7 @@ class PlannedErrorsModal(object):
 			self._master_path = askopenfilename(parent=self.top, \
 				title='Select metrics master.', multiple=True)[0]
 			# display excel file used
+			#TODO add funcitonality to utils for baseName
 			self._m_val.set(os.path.basename(self._master_path))
 			
 			# fy_range_selection will always be provided correctly

@@ -1,4 +1,4 @@
-class Graph(object):
+class Graph(object): #TODO rename to ReportContext or Context, add proper docstrings
     #################################################################
     # context for reporting strategy                                #
     # calls generate on the currently assigned strategy             #

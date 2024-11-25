@@ -21,6 +21,7 @@ class MetricOutputs(object):
 		Params:
 			current_file (CurrentFile) - class for current working directory in Tally
 		'''
+		#TODO make this work with bin/ possibly?
 		self.cf = current_file
 		# do not create TallyReports again if user has selected that folder
 		if os.path.basename(self.cf.path) == 'TallyReports':
