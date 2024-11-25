@@ -20,8 +20,8 @@ class ReportContext:
         :param strategy: Current strategy to generate reports on.
         :type strategy: AbsReportStrategy
         """
-
         self._strategy = strategy
+        self._strategy() # ensure styling applied
 
     def render(self, report_id: int, metrics_master, report_presets, header, x_list):
         ''' operation to call on set strategy 
