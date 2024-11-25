@@ -9,13 +9,22 @@ Created on 16 Jan 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-import pandas as pd
-import abc
+from abc import ABC, abstractmethod
 
-class ExcelDataFrame():
-	###########################################################################
-	###########################################################################
-	__metaclass__ = abc.ABCMeta
+import pandas as pd
+
+#TODO dynamic path to file
+# skiprows = list()  add in case used for a sheet
+# specify any dropped columns
+# specify any column data cleanup
+# provide a dataframe
+# useful renames for columns
+# any specific filters on column data
+# any sort order
+# any additional columns added with default values
+
+class ExcelDataFrame(ABC):
+
 
 	SHEET: str = None #sheet name
 	COLUMNS: tuple = () #all column names
@@ -29,7 +38,7 @@ class ExcelDataFrame():
 		self._path = path
 
 	@property
-	@abc.abstractmethod
+	@abstractmethod
 	def dataframe(self) -> pd.DataFrame:
 		# initialize dataframe columns
 		_df = pd.DataFrame(columns=ExcelDataFrame.COLUMNS)
@@ -50,7 +59,7 @@ class ExcelDataFrame():
 		return ExcelDataFrame._cleanup(_df)
 
 	@staticmethod
-	@abc.abstractmethod
+	@abstractmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
 		"""internal to class method used to clean dataframes as needed for
 		each excel sheet. Examples can include... data cleanup, column
