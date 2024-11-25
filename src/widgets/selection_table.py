@@ -18,7 +18,7 @@ from tkinter import ttk
 
 from lib.tk_scrolling_table import ScrollingTable, TableSettings, RowKey, \
 	Widgets, AnyWidget, Bindings
-from report_strategy.fy_cy import FYCYLabels
+from report_strategy._enum_yearlabels import YearLabels
 
 @dataclass
 class CurrentSelections:
@@ -30,7 +30,7 @@ class CurrentSelections:
 
 class ReportSelectionTable(ScrollingTable):
 
-	YEAR_SELECTIONS: tuple = FYCYLabels.allLabels()
+	YEAR_SELECTIONS: tuple = YearLabels.allLabels()
 	
 	def __init__(self, parent: tk.Frame, settings: TableSettings):
 		""" init scrolling table

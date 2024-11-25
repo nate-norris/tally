@@ -7,7 +7,7 @@ import matplotlib.ticker as ticker
 from report_strategy.abstract_report import AbsReportStrategy
 from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
-from report_strategy.fy_cy import FYCYLabels
+from report_strategy._enum_yearlabels import YearLabels
 from .dodic import Dodic
 
 class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
@@ -230,7 +230,7 @@ class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
         table_dict = mergeTableDicts(planned_dict, evaluated_dict)
         fh.addTable(table_dict, list(table_dict.keys()), x_list, colors, Dodic.FORMAT_PERC, precision=Dodic.PRECISION_2) #table creation
 
-        ax.axvline(len(FYCYLabels.upToCurrentYearLabels())-1+width+.1, ls='--', color='r') # draw FY divider
+        ax.axvline(len(YearLabels.upToCurrentYearLabels())-1+width+.1, ls='--', color='r') # draw FY divider
         ax.set_ylabel(Dodic.Y_LABEL)
         ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         # plt.xticks(ind_x, x_list) NOT NEEDED

@@ -5,7 +5,7 @@ import matplotlib.ticker as ticker
 from report_strategy.abstract_report import AbsReportStrategy
 from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
-from report_strategy.fy_cy import FYCYLabels
+from report_strategy._enum_yearlabels import YearLabels
 from .dodic import Dodic
 
 class DodicsPercentageRequiredStrategy(AbsReportStrategy, Dodic):
@@ -76,7 +76,7 @@ class DodicsPercentageRequiredStrategy(AbsReportStrategy, Dodic):
         plt.plot(x_list, list(evaluated_dict['totals'].values()), color='black', marker='o', linestyle='dashed', \
             linewidth=0.8, markersize=5, label='Percentage')
 
-        ax.axvline(len(FYCYLabels.upToCurrentYearLabels())-1+width+.1, ls='--', color='r') # draw FY divider
+        ax.axvline(len(YearLabels.upToCurrentYearLabels())-1+width+.1, ls='--', color='r') # draw FY divider
         ax.set_ylabel(Dodic.Y_LABEL)
         # ax.set_ylim(ymin=0, ymax=int(ax.get_ylim()[1]*.05+ax.get_ylim()[1]))
         ax.set_ylim(ymin=0, ymax=int(100*.05+100))

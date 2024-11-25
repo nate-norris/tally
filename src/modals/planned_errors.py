@@ -7,7 +7,7 @@ import pandas as pd
 
 from lib.gui import GuiColors, GuiFonts
 from file_access.presets import MetricsPresets
-from report_strategy.fy_cy import FYCYLabels
+from report_strategy._enum_yearlabels import YearLabels
 from lib.tk_stdout import TkStdOut
 
 class PlannedErrorsModal(object):
@@ -23,16 +23,16 @@ class PlannedErrorsModal(object):
 			setting an initial selection ensures methods can be run on startup
 				assuming metrics master has been uploaded
 			'''
-			self._fy_options = FYCYLabels.allLabels()
+			self._fy_options = YearLabels.allLabels()
 
 			# initial selection range calculation
-			self._fy_range_selection = FYCYLabels.currentYearToPriorFiveLabels()
+			self._fy_range_selection = YearLabels.currentYearToPriorFiveLabels()
 			self._range_var.set(self._fy_range_selection[0]+' - '+\
 				self._fy_range_selection[-1]) # GUI display
 			
 			# intial consecutive selection
 			#   start to current year
-			self._fy_consec_selection = FYCYLabels.standardLabels()
+			self._fy_consec_selection = YearLabels.standardLabels()
 			# GUI display
 			self._consec_var.set(self._fy_consec_selection[0]+' - '+\
 				self._fy_consec_selection[-1])

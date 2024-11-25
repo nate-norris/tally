@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from report_strategy.abstract_report import AbsReportStrategy
 from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
-from report_strategy.fy_cy import FYCYLabels
+from report_strategy._enum_yearlabels import YearLabels
 from .dodic import Dodic
 
 class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
@@ -34,7 +34,7 @@ class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
         p_color = colors[2:3] #planned color
         e_colors = colors[0:2] #evaluated and additional dodidcs 
         # fiscal years
-        x_list_adjusted = FYCYLabels.upToCurrentYearLabels()
+        x_list_adjusted = YearLabels.upToCurrentYearLabels()
 
         #dicts - key: FY, value: list of dodics of planned and executed
         planned_dodics_by_fy = Dodic.getDodicsList5YearByFY(x_list, mp)
