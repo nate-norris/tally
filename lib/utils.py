@@ -90,22 +90,23 @@ class DateUtils:
 class FileUtils:
 	"""Utility class for file specific operations """
 
-	def __init__(self, alt_path=None):
-		#TODO metric_outputs called this
-		#	get rid of it
-		raise NotImplementedError
-		path = alt_path if alt_path != None else os.getcwd()
-		self.path = path if os.path.exists(path) else None
-
 	@staticmethod
-	def makePath(path: str): #makeDirectory
-		"""Creates the directory if it does not exist."""
+	def makePath(path: str) -> Optional[str]:
+		""" Creates provided path if it does not exist. The path is returned
+		upon succes or None if not able to create.
+
+		:param path: Requested path
+		:type path: str
+		:return: Requested path after creation, False if not successfull.
+		:rtype: Optional[str]
+		"""
 		if not os.path.exists(path):
 			os.makedirs(path)
-
+			return str
+		return None
 
 	@staticmethod
-	def deletePath(path: str): #deleteExistingPath
+	def deletePath(path: str):
 		""" Delete directory if it exists
 
 		:param path: path to remove
@@ -114,8 +115,9 @@ class FileUtils:
 		if os.path.exists(path):
 			os.remove(path)	
 
+	#TODO search resource_path, deleteExistingPath, makeDirectory ,desktop_path
 	@staticmethod
-	def getResourcePath(relative_path: str) -> Optional[str]: #resource_path()
+	def getResourcePath(relative_path: str) -> Optional[str]:
 		"""Returns the correct path for resources that will be allocated
 		differently during PyInstaller frozen state. During normal execution
 		resources will be located at lib/gui/
@@ -147,7 +149,7 @@ class FileUtils:
 		return os.getcwd()
 
 	@staticmethod
-	def getDesktopPath() -> str: #desktop_path
+	def getDesktopPath() -> str:
 		"""Returns the path to users Desktop
 
 		:raises OSError: not on supported OS
