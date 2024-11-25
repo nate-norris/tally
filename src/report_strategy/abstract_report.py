@@ -1,16 +1,15 @@
-from abc import ABCMeta, abstractmethod
+from abc import ABC, abstractmethod
 
-import matplotlib.pyplot as plt
+from lib.graph import applyMatplotlibStyles
 
-class AbsReportStrategy(object):
+class AbsReportStrategy(ABC):
     #################################################################
     # abstract report implementing generate method                  #
     # updates matplotlib styling for all reports                    #                
     #       inheriting this class                                   #
     #################################################################
-    __metaclass__ = ABCMeta
-    plt.rcParams.update(plt.rcParamsDefault) #update styling
-    plt.style.use('seaborn-v0_8-darkgrid')
+    def __init__(self):
+        applyMatplotlibStyles() # apply styling to matplotlib
  
     @abstractmethod
     def generate(self, id_, mm, mp, header, x_list):
