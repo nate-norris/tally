@@ -9,5 +9,6 @@ Created on 21 Nov 2024
 """
 
 from .enum_colors import GraphColors
+from .matplotlib_styles import applyMatplotlibStyles
 
-__all__ = ["GraphColors", ]
+__all__ = ["GraphColors", "applyMatplotlibStyles"]
