@@ -79,7 +79,7 @@ class Report(Enum):
         6,
         report.ReportTypesStrategy(),
         "Assessments Funded vs. Executed By Type",
-        ("'Total reports completed in FY against planned and funded reports "
+        ("Total reports completed in FY against planned and funded reports "
         "for that FY. Reports are considered planned if included in the last " 
         "3/5 year plan. If a type is not labeled as the accepted test types " 
         "it will be seen as an Ro/SLP Report."))
@@ -246,4 +246,5 @@ class Report(Enum):
         :return: list of Report members
         :rtype: list[Report]
         """
-        return [(e.report_num, e.strategy, e.title, e.description) for e in Report]
+        # return [(e.report_num, e.strategy, e.title, e.description) for e in Report]
+        return [m for m in Report]
