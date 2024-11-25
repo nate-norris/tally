@@ -11,7 +11,7 @@ import pandas as pd
 import numpy as np
 
 from lib.gui import GuiColors, GuiFonts
-from file_access.current_file import CurrentFile
+from lib import FileUtils
 
 class ProcurementHelpModal(object):
 	#############################################################################
@@ -593,7 +593,7 @@ class ProcurementHelpModal(object):
 			indv = indv[(indv['ID_indv'] != "AAAAAA") & (indv['ID_indv'] != "ZZZZZZ")]
 
 				# display excel file used
-			self.m_val.set(os.path.basename(self._master_path))
+			self.m_val.set(FileUtils.getFileBaseName(self._master_path))
 		except (IndexError, ValueError): #any issue with file or data layout
 			self._master_path = None
 			self.master_df = None
@@ -652,7 +652,7 @@ class ProcurementHelpModal(object):
 				return
 
 			# display excel file used
-			self.agechart_val.set(os.path.basename(self._agechart_path))
+			self.agechart_val.set(FileUtils.getFileBaseName(self._agechart_path))
 
 		except (IndexError, ValueError) as e: #any issue with file or data layout
 			print('ERROR UPLOADING AGE CHART')
@@ -682,7 +682,7 @@ class ProcurementHelpModal(object):
 				return
 
 			# display excel file used
-			self.archive_val.set(os.path.basename(self._archive_path))
+			self.archive_val.set(FileUtils.getFileBaseName(self._archive_path))
 
 		except (IndexError, ValueError) as e: #any issue with file or data layout
 			print('ERROR UPLOADING ARCHIVE')
@@ -705,7 +705,7 @@ class ProcurementHelpModal(object):
 			self._resetAdc()
 			
 			# display excel file used
-			self.adc_val.set(os.path.basename(self._adc_path))
+			self.adc_val.set(FileUtils.getFileBaseName(self._adc_path))
 		except (IndexError, ValueError) as e: #any issue with file or data layout
 			self._adc_path = None
 			self.adc_df = None
@@ -1062,6 +1062,7 @@ class ProcurementHelpModal(object):
 		self.serviceable_0t.set(serviceable_ot['Qty'].sum())
 		self.saved_0t.set('{:.2f}'.format(serviceable_ot['Cost_Saved'].sum()))
 		
+		#TODO take out join logic here
 		with pd.ExcelWriter(os.path.join(CurrentFile.desktop_path(), 'procurement_output.xlsx'), engine='openpyxl', mode='w') as writer:
 			self.calculating_df.to_excel(writer)
 		
