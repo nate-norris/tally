@@ -7,7 +7,7 @@ import pandas as pd
 
 import report_strategy._utils as Utils
 
-class MetricOutputs(object):
+class MetricOutputs:
 	#################################################################
 	# produce all deliverables for metrics                          #
 	# deliverables include single PDF of all reports, JPGs of each  #
