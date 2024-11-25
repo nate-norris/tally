@@ -1,4 +1,4 @@
-from report_strategy._abstract_report import AbsReportStrategy
+from report_strategy.abstract_report import AbsReportStrategy
 from .dodic import Dodic
 from .percentage import DodicsPercentageStrategy
 

@@ -1,5 +1,7 @@
-from report_strategy._abstract_report import AbsReportStrategy
+
 import pandas as pd
+
+from report_strategy.abstract_report import AbsReportStrategy
 
 class CostComparisonStrategy(AbsReportStrategy):
     #################################################################

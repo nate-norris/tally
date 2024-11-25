@@ -14,7 +14,7 @@ from tkinter import ttk as ttk
 from tkinter.filedialog import askopenfilename
 
 from lib.gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, GuiColors
-from builders.builder_abstract import AbsFrameBuilder
+from ._abstract_builder import AbsFrameBuilder
 from widgets import ReportSelectionTable
 from generator import ReportGenerator
 

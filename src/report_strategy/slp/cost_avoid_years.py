@@ -15,8 +15,8 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 from matplotlib.patches import Patch
 
-from report_strategy._abstract_report import AbsReportStrategy
-import report_strategy._figure_helper as fh\
+from report_strategy.abstract_report import AbsReportStrategy
+import report_strategy._figure_helper as fh
 from lib.graph import GraphColors
 from ._slp import SLP
 
