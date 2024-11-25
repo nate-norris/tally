@@ -6,6 +6,7 @@ import xlsxwriter
 import pandas as pd
 
 import report_strategy._utils as Utils
+from lib import FileUtils, DateUtils
 
 class MetricOutputs:
 	#################################################################
@@ -16,32 +17,42 @@ class MetricOutputs:
 	#       named after the time of execution                       #
 	#################################################################
 
-	def __init__(self, current_file):
-		'''
-		Params:
-			current_file (CurrentFile) - class for current working directory in Tally
-		'''
-		#TODO make this work with bin/ possibly?
-		self.cf = current_file
-		# do not create TallyReports again if user has selected that folder
-		if os.path.basename(self.cf.path) == 'TallyReports':
-			self.path = current_file.path+'\\'+Utils.getCurrentDate()+' '+\
-				Utils.convertColonPrintable(Utils.getCurrentTime())+'\\'
-		else:
-			self.path = current_file.path+'\\TallyReports\\'+Utils.getCurrentDate()+' '+\
-				Utils.convertColonPrintable(Utils.getCurrentTime())+'\\'
-		self.cf.makeDirectory(self.path) #current day directory
+	DIR: str = "TallyReports" # base folder for reports to output to
+	JPEG_DIR: str = "JPEGs//" # holds individual jpeg per report
+	EXCEL: str = "supporting_data.xlsx" # excel file for dataframes
+	PDF: str = "metric_report.pdf" # pdf of combined jpegs
 
-		self.excel_file = self.path + 'supporting_data.xlsx'
-		#create excel data workbook and write headers
-		self.cf.deleteExistingPath(self.excel_file) #must delete before recreating
-		# self.workbook = xlsxwriter.Workbook(self.excel_file) #create xlsx workbook
+	def __init__(self, path: str):
+		""" Initial setup for metric outputs including paths to jpegs, pdfs,
+		and excel sheets.
+
+		:param path: User defined path to save outputs.
+		NOTE will save under TallyReports of selected path.
+		:type path: str
+		"""
+		# based off provided path selection append TallyReports to path
+		#	if not already present
+		base_path: str = FileUtils.joinPath(path, MetricOutputs.DIR) \
+			if FileUtils.getFileBaseName(path) != MetricOutputs.DIR \
+			else path
+		# add datetime stamp to path
+		base_path = FileUtils.joinPath(base_path, DateUtils.dateTimeString())
+		FileUtils.makePath(base_path) #make base off report output
+
+		# make jpeg path
+		self._jpg_path: str = FileUtils.makePath(FileUtils.joinPath(base_path, 
+			MetricOutputs.JPEG_DIR))
+		# excel file path
+		self._excel_path: str = FileUtils.joinPath(base_path, 
+			MetricOutputs.EXCEL)
+		FileUtils.deletePath(self.excel_path) # remove previous excel sheets
+		# TODO determine if needed
+		# self.workbook = xlsxwriter.Workbook(self._excel_path) #create xlsx workbook
+		# pdf
+		self._pdf: PdfPages = PdfPages(FileUtils.joinPath(base_path, 
+			MetricOutputs.PDF))
+		
 		self.outputs = {'headers':list(), 'dfs':list()}
-
-		self.pdf = PdfPages(self.path+'metric_report.pdf')
-
-		self._jpg_path = self.path + 'JPEGs\\'
-		self.cf.makeDirectory(self._jpg_path)
 
 	def produceMetricOutputs(self, outputs):
 		''' calls internal methods for pdfs, jpegs, and excel outputs
@@ -89,7 +100,8 @@ class MetricOutputs:
 			fig = figs[i]
 			if fig == None:
 				continue
-			fig.savefig(self._jpg_path+str(counts[i])+'_'+name+'.jpg')
+			jpg_name = str(counts[i])+"_"+name+".jpg"
+			fig.savefig(FileUtils.joinPath(self._jpg_path, jpg_name))
 
 	def _saveDataHeaders(self, headers, dfs):
 		''' saves headers to excel sheets in report output folder
@@ -99,7 +111,7 @@ class MetricOutputs:
 			dfs - list of (dict) containing titles to dataframe objects to write
 		'''
 		
-		workbook = xlsxwriter.Workbook(self.excel_file) #create xlsx workbook
+		workbook = xlsxwriter.Workbook(self._excel_path) #create xlsx workbook
 		for i, header in enumerate(headers):
 
 			sheet_name = self._getExcelSheetName(i+1, header)
@@ -203,7 +215,7 @@ class MetricOutputs:
 			cols = 0
 			for title, df in df_dict.items():
 			# for df in df_list:
-				appendDfToExcel(self.excel_file, title, df, sheet_name=sheet_name, \
+				appendDfToExcel(self._excel_path, title, df, sheet_name=sheet_name, \
 					startrow=3, startcol=cols, index=False, na_rep='N/A')
 				cols += len(df.columns) + 1 #next column start for dataframe
 
