@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 from .dodic import Dodic
 
 class NumDodicsEvaluatedRepeatedStrategy(AbsReportStrategy, Dodic):
@@ -14,8 +15,7 @@ class NumDodicsEvaluatedRepeatedStrategy(AbsReportStrategy, Dodic):
     # currently will count dodics that repeat multiple times                  #
     ###########################################################################
     def generate(self, id_, mm, mp, header, x_list):
-
-        colors = fh.getColorsList(2)
+        colors = GraphColors.getColors(2)
         
         # set length of new and repeated dodics by FY
         dodics_eval = dict()

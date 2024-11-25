@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 
 class SLPDecisionStrategy(AbsReportStrategy):
 	###########################################################################
@@ -24,13 +25,12 @@ class SLPDecisionStrategy(AbsReportStrategy):
 
 	def generate(self, id_, mm, mp, header, x_list):
 
-		colors = fh.getColorsList(6)
-
 		# FY, SLP Decision, Report ID, 
 		output = {'FY':list(), 'SLP_Evaluation':list(), 'Report_ID':list()}
 		# slp_dict = {'Establish': 0, 'Extend': 0, 'Retain': 0, 'Reduce': 0, 'Revoke': 0, 'Inconclusive': 0, 'N/A': 0}
 		slp_dict = {'Establish': 0, 'Extend': 0, 'Retain': 0, 'Reduce': 0, 'Revoke': 0, 'Inconclusive': 0}
 		slp_explode = {'Establish': 0.1, 'Extend': 0.1, 'Retain': 0, 'Reduce': 0, 'Revoke': 0, 'Inconclusive': 0}
+		colors = GraphColors.getColors(len(slp_dict.keys()))
 		for fy in x_list:
 			df = mm.indv[mm.indv['FY2_indv'] == fy] #dataframe at fiscal year
 

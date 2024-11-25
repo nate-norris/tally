@@ -18,6 +18,7 @@ from matplotlib.patches import Patch
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 from ._slp import SLP
 
 class SLPProcurementDefermentOffAssetsStrategy(AbsReportStrategy, SLP):
@@ -47,8 +48,8 @@ class SLPProcurementDefermentOffAssetsStrategy(AbsReportStrategy, SLP):
 	#############################################################################
 
 	def generate(self, id_, mm, mp, header, x_list):
-		colors = fh.getColorsList(2)
 		category_keys = ['Establish', 'Extend']
+		colors = GraphColors.getColors(len(category_keys))
 		slp_types = fh.getXInitial(category_keys, x_list, initial=0)
 
 		# data display

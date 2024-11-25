@@ -16,7 +16,8 @@ import matplotlib.ticker as ticker
 from matplotlib.patches import Patch
 
 from report_strategy._abstract_report import AbsReportStrategy
-import report_strategy._figure_helper as fh
+import report_strategy._figure_helper as fh\
+from lib.graph import GraphColors
 from ._slp import SLP
 
 class SLPProcurementDefermentYearExtensionStrategy(AbsReportStrategy, SLP):
@@ -34,9 +35,9 @@ class SLPProcurementDefermentYearExtensionStrategy(AbsReportStrategy, SLP):
 	###########################################################################
 
 	def generate(self, id_, mm, mp, header, x_list):
-		colors = fh.getColorsList(2)
 		
 		category_keys = ['Establish', 'Extend']
+		colors = GraphColors.getColors(len(category_keys))
 		slp_types = fh.getXInitial(category_keys, x_list, initial=0)
 
 		slp = SLP()

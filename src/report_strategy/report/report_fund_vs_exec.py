@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 from .report import Report
 
 class ReportPlannedVsFundedVsExecutedStrategy(AbsReportStrategy, Report):
@@ -36,7 +37,7 @@ class ReportPlannedVsFundedVsExecutedStrategy(AbsReportStrategy, Report):
         executed_FY_reports = mm.getSplitFYMain(x_list)
         # order tests list for this report, include Ro/SLP
         test_types_this_report = Report.getIncludedTests(five_year_reports, executed_FY_reports)
-        colors = fh.getColorsList(len(test_types_this_report)) #colors for test types
+        colors = GraphColors.getColors(len(test_types_this_report)) #colors for test types
 
         # chart data
         planned_dict = fh.getXInitial(test_types_this_report, x_list, initial=0)

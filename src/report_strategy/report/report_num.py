@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 from .report import Report
 
 class ReportNumberStrategy(AbsReportStrategy, Report):
@@ -32,7 +33,7 @@ class ReportNumberStrategy(AbsReportStrategy, Report):
         five_year_reports = mp.getTestsAndDodicsByFY(x_list)
         # dataframes by FY
         executed_FY_reports = mm.getSplitFYMain(x_list)
-        colors = fh.getColorsList(2)
+        colors = GraphColors.getColors(2)
         colors1 = colors[:1] #executed color
         colors2 = colors[1:2] #planned color
 

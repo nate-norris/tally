@@ -14,15 +14,16 @@ import matplotlib.ticker as ticker
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 from ._slp import SLP
 
 class SLPIdentifiedUnhealthyStrategy(AbsReportStrategy, SLP):
 	''' generate SLP returned value for procurement deferment: establish and extend '''
 
 	def generate(self, id_, mm, mp, header, x_list):
-		colors = fh.getColorsList(1)
 		
 		category_keys = ['Revoke']
+		colors = GraphColors.getColors(len(category_keys))
 		slp_types = fh.getXInitial(category_keys, x_list, initial=0)
 
 		slp = SLP()

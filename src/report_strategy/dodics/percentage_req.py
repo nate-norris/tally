@@ -4,6 +4,7 @@ import matplotlib.ticker as ticker
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 from report_strategy.fy_cy import FYCYLabels
 from .dodic import Dodic
 
@@ -61,7 +62,7 @@ class DodicsPercentageRequiredStrategy(AbsReportStrategy, Dodic):
             return e_dict, output_data1
 
         # graph colors
-        colors = fh.getColorsList(1) #evaluated, late, [and additional] (planned takes last index)
+        colors = GraphColors.getColors(1)#evaluated, late, [and additional] (planned takes last index)
         # data for graphs and outputs
         evaluated_dict, out1 = getDodicCoverageData(mm, mp, x_list)
 

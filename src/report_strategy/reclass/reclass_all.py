@@ -16,6 +16,7 @@ import matplotlib.ticker as ticker
 
 from report_strategy._abstract_report import AbsReportStrategy
 import report_strategy._figure_helper as fh
+from lib.graph import GraphColors
 from .reclass import Reclass
 
 class ReclassAllStrategy(AbsReportStrategy, Reclass):
@@ -27,8 +28,8 @@ class ReclassAllStrategy(AbsReportStrategy, Reclass):
     
     def generate(self, id_, mm, mp, header, x_list):
         
-        colors = fh.getColorsList(4)
         category_keys = ['serviceable', 'unserviceable', 'inspection', 'maintenance']
+        colors = GraphColors.getColors(len(category_keys))
         reclassTypes = fh.getXInitial(category_keys, x_list, initial=0) #initial plotting data
         r = Reclass() # initial output data
 
