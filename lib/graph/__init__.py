@@ -10,5 +10,6 @@ Created on 21 Nov 2024
 
 from .enum_colors import GraphColors
 from .matplotlib_styles import applyMatplotlibStyles
+from .figure_helper import FigureHelper
 
-__all__ = ["GraphColors", "applyMatplotlibStyles"]
+__all__ = ["GraphColors", "applyMatplotlibStyles", "FigureHelper"]
