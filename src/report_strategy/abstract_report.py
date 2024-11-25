@@ -1,3 +1,13 @@
+"""
+Abstract strategy class for inheriting classes to implement the generation of
+reports.
+
+Created on 7 Dec 2020
+
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+"""
 from abc import ABC, abstractmethod
 
 from lib.graph import applyMatplotlibStyles
