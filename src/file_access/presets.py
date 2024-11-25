@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-import report_strategy._utils as Utils
+from lib.graph import FigureHelper as fh
 
 class MetricsPresets(object):
     #################################################################
@@ -89,10 +89,10 @@ class MetricsPresets(object):
             reporting_series = dodic_coverage_df.iloc[1:, column_id+3] #fy report is planned to be due
 
             #report type
-            tests = Utils.removeSeriesNullToList(test_series)
+            tests = fh.removeSeriesNullToList(test_series)
             # dodics in each report type
             i = 0
-            dodic_string_list = Utils.removeSeriesNullToList(dodic_series)
+            dodic_string_list = fh.removeSeriesNullToList(dodic_series)
             for string_d in dodic_string_list: #split dodic strings into list
                 d_projects = [x.strip() for x in string_d.split(',')]
                 dodic_string_list[i] = d_projects #overwrite string is list as split lit
@@ -107,7 +107,7 @@ class MetricsPresets(object):
                 else:
                     break
             # reporting FY (due) and not just testing
-            reporting = Utils.removeSeriesNullToList(reporting_series)
+            reporting = fh.removeSeriesNullToList(reporting_series)
 
             return (tests, dodic_string_list, funded, reporting)
 

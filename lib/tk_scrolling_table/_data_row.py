@@ -16,7 +16,7 @@ from typing import Any
 
 import tkinter as tk
 
-from .widgets import Widgets, AnyWidget
+from ._type_widgets import Widgets, AnyWidget
 
 @dataclass
 class _DynamicRow:

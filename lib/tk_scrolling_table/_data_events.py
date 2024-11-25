@@ -11,7 +11,7 @@ Created on 25 Mar 2024
 from __future__ import annotations
 from dataclasses import dataclass
 
-from ._sequence import TK_SEQUENCES
+from ._type_sequence import TK_SEQUENCES
 
 @dataclass
 class EventBinding:

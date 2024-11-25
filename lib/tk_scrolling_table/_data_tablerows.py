@@ -12,10 +12,10 @@ Created on 25 Mar 2024
 from dataclasses import dataclass, field
 from typing import Optional, Dict
 
-from ._colors import TableColors
-from ._row import _DynamicRow
-from .widgets import Widgets
-from .bindings import Bindings
+from ._data_colors import TableColors
+from ._data_row import _DynamicRow
+from ._type_widgets import Widgets
+from ._type_bindings import Bindings
 
 # Key for row automatically uses row index by order of adding
 #	starting at 0 and going to len(self._rows)-1. Any new rows are added at
