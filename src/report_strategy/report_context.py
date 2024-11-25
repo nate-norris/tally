@@ -7,10 +7,12 @@ Created on 7 Dec 2020
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from typing import TYPE_CHECKING
+from __future__ import annotations #TODO apply this to all imports that are only needed for type hinting. Also applies to classes such as -> ClassName.
 
+from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .abstract_report import AbsReportStrategy
+    
 class ReportContext:
     def __init__(self, strategy: AbsReportStrategy):
         """ Set the strategy that will be used within this context
