@@ -9,6 +9,7 @@ Created on 7 Dec 2020
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
+from __future__ import annotations
 from typing import Optional
 from enum import Enum
 
@@ -196,7 +197,7 @@ class Report(Enum):
         "unique DODICs at least once out of the DODICs required. Dodics that "
         "were covered and not required are not included in this graph."))
 
-    def __init__(self, id: int, strategy: AbsReportStrategy, title: str, 
+    def __init__(self, report_num: int, strategy: AbsReportStrategy, title: str, 
         description: str):
         """ Tie added enum members to allow for named attribute access.
         Ex: DODIC_COVERAGE_0T.strategy
@@ -210,23 +211,24 @@ class Report(Enum):
         :param description: description of the member
         :type description: str
         """
-        self.id = id
+        self.report_num = report_num
         self.strategy = strategy
         self.title = title
         self.description = description
-    
-    @staticmethod
-    def getReportByID(id: int) -> Optional["Report"]:
-        """Returns the Report enum member based off the given id
 
-        :return: The Report enum member
+    @staticmethod
+    def getReportByID(num: int) -> Optional[Report]:
+        """ The Report member that aligns to the provided id.
+
+        :param num: num (report_num) of the member
+        :type num: int
+        :return: The Report enum member if available
         :rtype: Report member or None
         """
-        #TODO remove if not needed
-        return next((e for e in Report if e.id == id), None)
+        return next((e for e in Report if e.report_num == num), None)
 
     @staticmethod
-    def getReportsByIDs(ids: list[int]) -> list["Report"]:
+    def getReportsByIDs(ids: list[int]) -> list[Report]:
         """Returns a list of Report enum members based on the provided list of
         ids. Non matching ids will be ommited from results.
 
@@ -235,14 +237,13 @@ class Report(Enum):
         :return: Report enum members
         :rtype: list[Report]
         """
-        # TODO remove if not needed
-        return [e for e in Report if e.id in ids]
+        return [e for e in Report if e.report_num in ids]
 
     @staticmethod
-    def allReports() -> list["Report"]:
+    def allReports() -> list[Report]:
         """Return all enum members
 
         :return: list of Report members
         :rtype: list[Report]
         """
-        return [(e.id, e.strategy, e.title, e.description) for e in Report]
+        return [(e.report_num, e.strategy, e.title, e.description) for e in Report]
