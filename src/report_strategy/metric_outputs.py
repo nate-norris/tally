@@ -1,11 +1,9 @@
-import os
 from matplotlib.backends.backend_pdf import PdfPages
 import matplotlib.pyplot as plt
 from openpyxl import load_workbook
 import xlsxwriter
 import pandas as pd
 
-import report_strategy._utils as Utils
 from lib import FileUtils, DateUtils
 
 class MetricOutputs:
