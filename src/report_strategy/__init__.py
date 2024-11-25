@@ -6,5 +6,6 @@ Created on 16 Feb 2024
 :license: BSD 3-Clause
 """
 from ._enum_report import Report
+from .report_context import ReportContext
 
-__all__ = ["Report", ""]
+__all__ = ["Report", "ReportContext"]
