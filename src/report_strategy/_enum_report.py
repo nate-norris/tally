@@ -16,6 +16,7 @@ import report_strategy.reclass as reclass
 import report_strategy.slp as slp
 import report_strategy.report as report
 import report_strategy.dodics as dodics
+from report_strategy.abstract_report import AbsReportStrategy
 
 class Report(Enum):
 
@@ -195,28 +196,27 @@ class Report(Enum):
         "unique DODICs at least once out of the DODICs required. Dodics that "
         "were covered and not required are not included in this graph."))
 
-    def __init__(self, id: int, strategy: function, title: str, 
+    def __init__(self, id: int, strategy: AbsReportStrategy, title: str, 
         description: str):
         """ Tie added enum members to allow for named attribute access.
         Ex: DODIC_COVERAGE_0T.strategy
 
         :param id: id of the member
         :type id: int
-        :param strategy: strategy method of the member
-        :type strategy: function
+        :param strategy: strategy of the member
+        :type strategy: AbsReportStrategy
         :param title: title of the member
         :type title: str
         :param description: description of the member
         :type description: str
         """
-        #TODO what type is strategy
         self.id = id
         self.strategy = strategy
         self.title = title
         self.description = description
     
     @staticmethod
-    def getReportByID(id: int) -> Optional[Report]:
+    def getReportByID(id: int) -> Optional["Report"]:
         """Returns the Report enum member based off the given id
 
         :return: The Report enum member
@@ -226,7 +226,7 @@ class Report(Enum):
         return next((e for e in Report if e.id == id), None)
 
     @staticmethod
-    def getReportsByIDs(ids: list[int]) -> list[Report]:
+    def getReportsByIDs(ids: list[int]) -> list["Report"]:
         """Returns a list of Report enum members based on the provided list of
         ids. Non matching ids will be ommited from results.
 
@@ -239,7 +239,7 @@ class Report(Enum):
         return [e for e in Report if e.id in ids]
 
     @staticmethod
-    def allReports() -> list[Report]:
+    def allReports() -> list["Report"]:
         """Return all enum members
 
         :return: list of Report members
