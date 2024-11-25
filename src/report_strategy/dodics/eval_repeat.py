@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 from report_strategy.abstract_report import AbsReportStrategy
-import report_strategy._figure_helper as fh
+from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
 from .dodic import Dodic
 

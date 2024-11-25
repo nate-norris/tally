@@ -1,6 +1,6 @@
-import report_strategy._utils as Utils
+from lib.graph import FigureHelper as fh
 
-class Dodic(object):
+class Dodic:
     ###########################################################################
     # standard setup for DODIC reports                                        #
     ###########################################################################
@@ -27,7 +27,7 @@ class Dodic(object):
 
         fy_dodic_dict = dict()
         for fy in fy_list:
-            dodics = Utils.flattenAllLists(fy_types_and_dodics[fy]['DODICs'])
+            dodics = fh.flattenAllLists(fy_types_and_dodics[fy]['DODICs'])
             dodics.sort()
             fy_dodic_dict[fy] = dodics
         return fy_dodic_dict
@@ -60,7 +60,7 @@ class Dodic(object):
 
         # combine dodics into one list, overwrite dictionary with one list
         for fy, l in fy_dodic_dict.items():
-            dodics = Utils.flattenAllLists(l)
+            dodics = fh.flattenAllLists(l)
             dodics.sort()
             fy_dodic_dict[fy] = dodics
 
