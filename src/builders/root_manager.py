@@ -18,6 +18,8 @@ if TYPE_CHECKING:
 class RootManager:
 	__slots__ = ('_root', '_details')
 
+	DEFAULT_MAX_WIDTH: int = 1500 #width in pixels
+
 	def __init__(self, root: Root, closeRoot: function, weights: Weights, 
 		title: str = '', is_resizeable: bool = False, 
 		iconCreate: function = None, menuCreate: function = None):
@@ -112,7 +114,11 @@ class RootManager:
 		:rtype: Geo
 		"""
 		padx = 100
+		# override width if too large
 		width = self._root.winfo_screenwidth() - padx
+		if width > RootManager.DEFAULT_MAX_WIDTH:
+			width = RootManager.DEFAULT_MAX_WIDTH
+
 		green, dash, pady = 14, 71, 80
 		height = self._root.winfo_screenheight() - green \
 			- dash - pady
