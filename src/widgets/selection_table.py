@@ -70,8 +70,7 @@ class ReportSelectionTable(ScrollingTable):
 		l1.grid(row=0, column=0, sticky='nsew')
 
 		# description
-		l2 = tk.Label(row_frame, text=description, bg=self.current_bg, 
-			wraplength=500)
+		l2 = tk.Label(row_frame, text=description, bg=self.current_bg)
 		l2.grid(row=0, column=1, sticky='nsew')
 		
 		# start year selection
