@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import Optional
 from enum import Enum
 
+import report_strategy.cost as cost
 import report_strategy.reclass as reclass
 import report_strategy.slp as slp
 import report_strategy.report as report
@@ -20,6 +21,14 @@ import report_strategy.dodics as dodics
 from report_strategy.abstract_report import AbsReportStrategy
 
 class Report(Enum):
+
+    # cost analysis of dodics
+    COST = (
+        0,
+        cost.CostComparisonStrategy,
+        "Cost Comparison",
+        ("View if for all DODICs evaluated if the current listed price is off "
+         "by 10 percent"))
 
     # reclassification metrics
     RECLASS_ALL = (
