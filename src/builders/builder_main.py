@@ -13,10 +13,11 @@ import tkinter as tk
 from tkinter import ttk as ttk
 from tkinter.filedialog import askopenfilename
 
-from lib.gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, GuiColors
 from ._abstract_builder import AbsFrameBuilder
-from widgets import ReportSelectionTable, ReportGenerator
-
+from lib.gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, \
+	GuiColors
+from widgets import ReportSelectionTable
+from modals import ReportGenerator
 from report_strategy import Report
 from lib.tk_scrolling_table import TableSettings
 
