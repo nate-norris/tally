@@ -1,3 +1,13 @@
+"""
+Popup handling calling of report selections and the generation of the outputs.
+
+Created on 26 Nov 2024
+
+:author: norris14597mil
+:copyright: Expeditionary Systems Engineering Division © 2024
+:license: BSD 3-Clause
+"""
+from __future__ import annotations
 import tkinter as tk
 from tkinter import ttk as ttk
 from tkinter.filedialog import askdirectory
@@ -12,15 +22,13 @@ from report_strategy.report_context import ReportContext
 from report_strategy._enum_report import Report
 from report_strategy.metric_outputs import MetricOutputs
 
-
-#TODO this generator should either be apart of report_strategy or widgets but not in src
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+	from lib.gui import Root
 
 class ReportGenerator:
-	#############################################################################
-	# class containing functionality for included reports and their associated  #
-	#   fys                                                                     #
-	#############################################################################
-	def __init__(self, root, master_method, fonts: GuiFonts):
+
+	def __init__(self, root: Root, master_method, fonts: GuiFonts):
 		'''
 		Param:
 			root - ttk.ThemedTk
