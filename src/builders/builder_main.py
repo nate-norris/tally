@@ -51,14 +51,13 @@ class MainBuilder(AbsFrameBuilder):
 		"""
 		def placeReportTable(parent):
 			settings = TableSettings(
-				("Title", "Description", "Start Year", "End Year", "Include", "Split Year"), \
-				(20, 40, 10, 10, 10, 10))
+				("Title", "Description", "Start Year", "End Year", "Include"), \
+				(20, 55, 10, 10, 5),
+				wrap_indexes=(1,))
 			self.table =ReportSelectionTable(frm1_1, settings)
 			#TODO work through these one at a time
 			for report_member in Report.allReports():
-				self.table.addRow(report_member.id, report_member.title, report_member.description)
-			# for report_id, headers in TallyReports.REPORTS.items():
-			# 	self.table.addRow(report_id, headers['title'], headers['description'])
+				self.table.addRow(report_member.report_num, report_member.title, report_member.description)
 
 		# tally icon vars
 		tal_p = 10
