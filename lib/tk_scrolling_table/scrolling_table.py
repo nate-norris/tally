@@ -132,6 +132,10 @@ class ScrollingTable(ABC):
 		:param row_key: key to reference row by, defaults to None
 		:type row_key: Optional[str], optional
 		"""
+		# get next key availalbe if non supplied
+		if not row_key:
+			row_key = self._table_rows.generateNextRowKey()
+			
 		# setup row
 		row_frame = tk.Frame(self.canvas_frame, bg='white'
 			, pady=self.settings.ROW_PADDING/2)
@@ -177,9 +181,10 @@ class ScrollingTable(ABC):
 		:param row_key: key to reference _DynamicRow
 		:type row_key: RowKey
 		"""
-		row: _DynamicRow = self._table_rows._rows[row_key] 
+		row: _DynamicRow = self._table_rows._rows[row_key]
 		w = row.frame.winfo_width() #width of row
-		# configure new wraplength for all wrap_indexes
+
+		#configure new wraplength for all wrap_indexes
 		[x.config(wraplength=round(w*self.settings.column_weights[i]/100)) \
 				for i, x in enumerate(row.widgets) \
 				if i in self.settings.wrap_indexes]
