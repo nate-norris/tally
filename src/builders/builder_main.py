@@ -53,7 +53,7 @@ class MainBuilder(AbsFrameBuilder):
 			settings = TableSettings(
 				("Title", "Description", "Start Year", "End Year", "Include"), \
 				(20, 55, 10, 10, 5),
-				wrap_indexes=(1,))
+				wrap_indexes=(0, 1,))
 			self.table =ReportSelectionTable(frm1_1, settings)
 			#TODO work through these one at a time
 			for report_member in Report.allReports():
