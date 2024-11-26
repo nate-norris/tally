@@ -58,7 +58,7 @@ class TestTable(ScrollingTable):
 		l3.grid(row=0, column=2, sticky='nsew')
 		l4 = tk.Label(row_frame, text=str(a4), bg=self.current_bg)
 		l4.grid(row=0, column=3, sticky='nsew')
-		l5 = tk.Label(row_frame, text=a5, bg=self.current_bg, wraplength=400)
+		l5 = tk.Label(row_frame, text=a5, bg=self.current_bg)
 		l5.grid(row=0, column=4, sticky='nsew')
 
 		widgets = (l1, l2, l3, l4, l5)
@@ -117,7 +117,8 @@ if __name__ == "__main__":
 	# define table settings
 	settings = TableSettings(
 		('A', 'B', 'C', 'D', 'E'), # column names
-		(10, 10, 10, 10, 60) # column weightings
+		(10, 10, 10, 10, 60), # column weightings
+		wrap_indexes=(4,) # which columns contain a label to be wrapped
 	)
 	root = tk.Tk()
 	geo_string = "{}x{}+{}+{}".format(500, 500, 250, 250)
