@@ -65,8 +65,7 @@ class ReportSelectionTable(ScrollingTable):
 		id_, title, description = args[0], args[1], args[2]
 
 		# title
-		l1 = tk.Label(row_frame, text=title, bg=self.current_bg, 
-			wraplength=300)
+		l1 = tk.Label(row_frame, text=title, bg=self.current_bg)
 		l1.grid(row=0, column=0, sticky='nsew')
 
 		# description
@@ -104,12 +103,14 @@ class ReportSelectionTable(ScrollingTable):
 		
 		# include as part of report or not
 		var1 = tk.BooleanVar(value=False)
-		tk.Checkbutton(row_frame, text='', variable=var1, bg=self.current_bg)\
-			.grid(row=0, column=4, sticky='nsew')
+		include = tk.Checkbutton(row_frame, text='', variable=var1, bg=self.current_bg)
+		include.grid(row=0, column=4, sticky='nsew')
 
 		self.selections[id_] = CurrentSelections(start, end, optionEnd, f2_1)
 
-		return((), None, l2) # no need for wdiget updated and rebinding
+		widgets = (l1, l2, optionStart, optionEnd, include)
+		bindings = ()
+		return(widgets, bindings, l2)
 	
 	@ScrollingTable.deleterowsetup
 	def deleteRow(self, *args, row_key: RowKey = -1, **kwargs):
