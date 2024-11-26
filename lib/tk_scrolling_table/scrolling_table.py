@@ -113,12 +113,14 @@ class ScrollingTable(ABC):
 			self.settings.geo.width = event.width
 		self.settings.geo.height = self._table_rows.rowHeightSum()
 
-		self.canvas.delete('all')
+		self.canvas.delete("all")
 		self.canvas_frame.configure(height=self.settings.geo.height)
 		
 		self.canvas.create_window(0, 0, width=self.settings.geo.width,
 			height=self.settings.geo.height, window=self.canvas_frame, 
 			anchor=tk.NW)
+		
+		self._updateAllWrapLengths()# update any rows needing label wrapping
 		
 		self._refresh()
 
@@ -143,17 +145,45 @@ class ScrollingTable(ABC):
 		# returns widgets, function bindings, and determining height widget
 		#TODO height widget should not override min height of row which it is currently
 		widgets, bindings, height_widget = \
-			self._addRow(row_frame, *args, row_key=row_key, **kwargs) #widgets defined in frame
-
+			self._addRow(row_frame, *args, row_key=row_key, **kwargs) 
 		# reference row widgets
 		self._table_rows.addRowReference(
-			_DynamicRow(row_frame, self.settings.colors.current, widgets, bindings, height_widget),
+			_DynamicRow(row_frame, self.settings.colors.current, widgets, 
+			   bindings, height_widget),
 			key=row_key
 		)
 
 		self.settings.colors.updateRowColor() # swap primary and alternate
+		self._updateRowWrapLengths(row_key) # wrap individual row widgets
 		self._refresh()
 
+	def _updateAllWrapLengths(self):
+		""" Update all row wraplengths for widgets specified in
+		settings.wrap_indexes
+		"""
+		# no need to update rows that dont exist
+		#	or no wrap indexes specified
+		if not self._table_rows._rows or not self.settings.wrap_indexes: 
+			return
+		
+		# update all rows
+		for k in self._table_rows._rows.keys():
+			self._updateRowWrapLengths(k)
+			
+	def _updateRowWrapLengths(self, row_key: RowKey):
+		""" Update an individual row widget wrap length for columns specified
+		in settings.wrap_indexes.
+
+		:param row_key: key to reference _DynamicRow
+		:type row_key: RowKey
+		"""
+		row: _DynamicRow = self._table_rows._rows[row_key] 
+		w = row.frame.winfo_width() #width of row
+		# configure new wraplength for all wrap_indexes
+		[x.config(wraplength=round(w*self.settings.column_weights[i]/100)) \
+				for i, x in enumerate(row.widgets) \
+				if i in self.settings.wrap_indexes]
+			
 	@abstractmethod
 	def _addRow(self, row_frame: tk.Frame, *args, 
 		row_key: Optional[RowKey]=None, **kwargs) \
