@@ -30,6 +30,9 @@ class CurrentSelections:
 	frame: tk.Frame
 	include: tk.BooleanVar
 
+# declare type for attribute ReportSelectionTable.selections
+SelectionsDict = Dict[RowKey, CurrentSelections]
+
 class ReportSelectionTable(ScrollingTable):
 	__slots__ = ["selections"]
 
@@ -45,7 +48,7 @@ class ReportSelectionTable(ScrollingTable):
 		"""
 		super().__init__(parent, settings)
 		# selections for reports
-		self.selections: Dict[RowKey, CurrentSelections] = dict() 
+		self.selections: SelectionsDict = dict() 
 
 	def _addRow(self, row_frame: tk.Frame, *args, row_key: 
 		Optional[RowKey]=None, **kwarg) \
@@ -155,3 +158,11 @@ class ReportSelectionTable(ScrollingTable):
 			current_selections.end, default_selection, *after_start_selections)
 		menu.pack(fill=tk.X, padx=20)
 		self.selections[report_id].menu = menu # overwrite last menu
+
+	def includedSelections(self) -> SelectionsDict:
+		""" Retrieve all selections that have been selected for inclusion.
+
+		:return: Dictionary of CurrentSelections selected by .include True
+		:rtype: SelectionsDict
+		"""
+		return {key: value for key, value in self.selections.items() if value.include.get() == True}
