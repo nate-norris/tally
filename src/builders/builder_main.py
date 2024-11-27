@@ -77,7 +77,7 @@ class MainBuilder(AbsFrameBuilder):
 		tk.Label(
 			frm0_1,
 			text="Select one or more reports to generate:",
-			font=self.fonts.FONT12B,
+			font=self.fonts.get("FONT12B"),
 			fg=self.FG,
 			bg=self.BG,
 		).pack(side=tk.BOTTOM, anchor=tk.W, padx=(30, 0))
@@ -104,7 +104,7 @@ class MainBuilder(AbsFrameBuilder):
 		tk.Label(
 			frm0_2_2,
 			text="Tally",
-			font=self.fonts.FONTXB,
+			font=self.fonts.get("FONTXB"),
 			fg=self.FG,
 			bg=self.BG,
 			pady=0,
@@ -139,7 +139,7 @@ class MainBuilder(AbsFrameBuilder):
 		tk.Label(
 			frm2_1,
 			textvariable=self.master_path,
-			font=self.fonts.FONT10B,
+			font=self.fonts.get("FONT10B"),
 			fg=self.FG,
 			bg=self.BG,
 			anchor="e",
@@ -158,7 +158,7 @@ class MainBuilder(AbsFrameBuilder):
 			padx=10,
 			pady=5,
 			height=1,
-			font=self.fonts.FONT14,
+			font=self.fonts.get("FONT14"),
 		)
 		generate_button.configure(command=self.generateReports)
 		generate_button.pack(side=tk.RIGHT, anchor="s", padx=(0, 20))
