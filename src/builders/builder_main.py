@@ -42,7 +42,7 @@ class MainBuilder(AbsFrameBuilder):
 		"""
 		self.table = None # instantiated in frameWidgets
 		self.master_path = tk.StringVar(value="")
-		self.generator = ReportGenerator(self.root, self.refreshModal, 
+		self.generator = ReportGenerator(self.root, self.refreshGenerator, 
 			self.fonts)
 
 	def frameWidgets(self):
@@ -174,9 +174,13 @@ class MainBuilder(AbsFrameBuilder):
 		if master != "":
 			self.master_path.set(master)
 
-	def refreshModal(self):
+	def _refreshGenerator(self):
+		""" Creates new ReportGenerator object so that it can be hidden/shown
+		as needed after completion.
+		"""
 		self.generator.destroy()
-		self.generator = ReportGenerator(self.root, self.refreshModal, self.fonts)
+		#TODO remove fonts shouldnt be needed
+		self.generator = ReportGenerator(self.root, self._refreshGenerator, self.fonts)
 
 	def generateReports(self):
 		"""setup for user selections in generating reports
