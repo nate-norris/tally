@@ -1,3 +1,42 @@
+"""
+ Calculated cost saved on assets whose slp decision on them resulted in an	
+	establish or extend. Requires excel file from CORP to be provided which	
+ 	contains info on each lot. Serviceable assets will not be similiar to	
+	what is shown in age charts since this filters out results and age 		
+	charts do not.															
+																			
+ SCENARIOS -------------------------------------------------------------	
+ -----------------------------------------------------------------------	
+ the following assets are determined by functionality, assume provided 	
+ 	correctly for the calculation											
+ assets are always serviceable (A,B,C,D,N)									
+ 'specific_assets' = these are taken by DODIC one Lot/Activity/CC 			
+ 	reporting at a time														
+ 'all_assets' = these are all assets that existed at time as 'claimed' 	
+ 	(issue here) by age charts												
+																			
+ YOU HAVE ASSETS WITH NO PREVIOUS SLP (Establish)							
+ for assets whose age < slp:												
+ 	fake_prev_slp = establish_slp - (establish_slp*.2)						
+ 	saved = (unit_cost / fake_prev_slp) * (slp - fake_prev_slp) 			 
+ 		* specific_assets													
+ for assets whose age >= slp:												
+ 	no calculation # these assets will be lost								
+																			
+																			
+																			
+ YOU HAVE ASSETS WITH PREVIOUS SLP (Extend)								
+ for assets whose age is <= than previous slp:								
+	old slp used for cost per year 											
+ 	saved = (unit_cost / old_slp) * (slp_new - slp_old) * specific_assets 	
+ for assets whose age is > slp_old and <= slp_new: 						
+ 	(assets would have dropped off had extend not occured)					
+ 	saved = specific_assets * unit_cost										
+ for assets whose age is > slp_new:										
+ 	no calculation # these assets will be lost							
+
+"""
+from __future__ import annotations
 import openpyxl
 import os
 import datetime
@@ -10,48 +49,14 @@ import re
 import pandas as pd
 import numpy as np
 
-from lib.gui import GuiColors, GuiFonts
+from lib.gui import GuiColors, TkFonts
 from lib import FileUtils
 
-class ProcurementHelpModal(object):
-	#############################################################################
-	# Calculated cost saved on assets whose slp decision on them resulted in an	#
-	#	establish or extend. Requires excel file from CORP to be provided which	#
-	# 	contains info on each lot. Serviceable assets will not be similiar to	#
-	#	what is shown in age charts since this filters out results and age 		#
-	#	charts do not.															#
-	#																			#
-	# SCENARIOS -------------------------------------------------------------	#
-	# -----------------------------------------------------------------------	#
-	# the following assets are determined by functionality, assume provided 	#
-	# 	correctly for the calculation											#
-	# assets are always serviceable (A,B,C,D,N)									#
-	# 'specific_assets' = these are taken by DODIC one Lot/Activity/CC 			#
-	# 	reporting at a time														#
-	# 'all_assets' = these are all assets that existed at time as 'claimed' 	#
-	# 	(issue here) by age charts												#
-	#																			#
-	# YOU HAVE ASSETS WITH NO PREVIOUS SLP (Establish)							#
-	# for assets whose age < slp:												#
-	# 	fake_prev_slp = establish_slp - (establish_slp*.2)						#
-	# 	saved = (unit_cost / fake_prev_slp) * (slp - fake_prev_slp) 			# 
-	# 		* specific_assets													#
-	# for assets whose age >= slp:												#
-	# 	no calculation # these assets will be lost								#
-	#																			#
-	#																			#
-	#																			#
-	# YOU HAVE ASSETS WITH PREVIOUS SLP (Extend)								#
-	# for assets whose age is <= than previous slp:								#
-	#	old slp used for cost per year 											#
-	# 	saved = (unit_cost / old_slp) * (slp_new - slp_old) * specific_assets 	#
-	# for assets whose age is > slp_old and <= slp_new: 						#
-	# 	(assets would have dropped off had extend not occured)					#
-	# 	saved = specific_assets * unit_cost										#
-	# for assets whose age is > slp_new:										#
-	# 	no calculation # these assets will be lost								#
-	#																			#
-	#############################################################################
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+	from lib.gui import Root
+
+class ProcurementHelpModal:
 
 	# column labels for corp archive
 	# after initial drop: DODIC, NSN, Cog, Lot, CC, Qty, DLSCog0TCondCode, 
@@ -91,8 +96,8 @@ class ProcurementHelpModal(object):
 	# average expected increase to use with establish (no previous slp as reference)
 	AVG_ESTABLISH_EXTENSION = .2 #.18694 calculated avg increase of all extensions
 
-	def __init__(self, root):
-		self.fonts = GuiFonts(root)
+	def __init__(self, root: Root):
+		self.fonts = TkFonts(root)
 
 		self.top = tk.Toplevel(root)
 		self.top.title('Procurement Calculator')
@@ -138,10 +143,10 @@ class ProcurementHelpModal(object):
 		f_determine = tk.Frame(f00, bg=GuiColors.DARK_GREY, bd=5, pady=2, highlightbackground='white', highlightthickness=2)
 		f_determine.grid(row=0, column=0, sticky='nsew')
 		self.is_current_used = tk.BooleanVar(value=True) #using current age charts and not archive
-		tk.Label(f_determine, text='Current (Age Charts)', font=self.fonts.FONT12B, fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
+		tk.Label(f_determine, text='Current (Age Charts)', font=self.fonts.get("FONT12B"), fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
 		tk.Radiobutton(f_determine, text='', variable=self.is_current_used, value=True, \
 			command=self._currentOrArchiveHit, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
-		tk.Label(f_determine, text='Archive (CORP)', font=self.fonts.FONT12B, fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
+		tk.Label(f_determine, text='Archive (CORP)', font=self.fonts.get("FONT12B"), fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
 		tk.Radiobutton(f_determine, text='', variable=self.is_current_used, value=False, \
 			command=self._currentOrArchiveHit, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
 
@@ -159,25 +164,25 @@ class ProcurementHelpModal(object):
 		file_frame.grid_propagate(False)
 		# buttons to select files
 		self.agechart_button = tk.Button(file_frame, text='AgeChart', command=self.setAgeChart, \
-			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT12B)
+			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.get("FONT12B"))
 		self.agechart_button.grid(row=0, column=0)
 		self.archive_button = tk.Button(file_frame, text='Archive', command=self.setArchive, \
-			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT12B)
+			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.get("FONT12B"))
 		self.archive_button.grid(row=0, column=1)
 		self.archive_button.configure(state=tk.DISABLED)
 		tk.Button(file_frame, text='CORP ADC', command=self.setAdc, \
-			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT12B)\
+			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.get("FONT12B"))\
 			.grid(row=0, column=2)
 		# display file names
 		self.agechart_val = tk.StringVar(value='')
 		self.archive_val = tk.StringVar(value='')
 		self.adc_val = tk.StringVar(value='')
 		tk.Label(file_frame, textvariable=self.agechart_val, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=1, column=0)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=1, column=0)
 		tk.Label(file_frame, textvariable=self.archive_val, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=1, column=1)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=1, column=1)
 		tk.Label(file_frame, textvariable=self.adc_val, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=1, column=2)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=1, column=2)
 
 		# automatic data pull entries
 		auto_frame = tk.Frame(f00, bg=GuiColors.DARK_GREY, bd=5, pady=2, highlightbackground='white', highlightthickness=2)
@@ -196,39 +201,39 @@ class ProcurementHelpModal(object):
 		self.auto_man = tk.BooleanVar(value=True)
 		auto_frame1 = tk.Frame(auto_frame, bg=GuiColors.DARK_GREY)
 		auto_frame1.grid(row=0, column=0, sticky="nsew")
-		tk.Label(auto_frame1, text='Auto', font=self.fonts.FONT12B, fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
+		tk.Label(auto_frame1, text='Auto', font=self.fonts.get("FONT12B"), fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
 		tk.Radiobutton(auto_frame1, text='', variable=self.auto_man, value=True, \
 			command=self._autoHit, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
-		tk.Label(auto_frame1, text='Manual', font=self.fonts.FONT12B, fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
+		tk.Label(auto_frame1, text='Manual', font=self.fonts.get("FONT12B"), fg=GuiColors.WHITE, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
 		tk.Radiobutton(auto_frame1, text='', variable=self.auto_man, value=False, \
 			command=self._autoHit, bg=GuiColors.DARK_GREY).pack(side=tk.LEFT)
 
 		# upload master
 		self.m_val = tk.StringVar(value='')
 		self.m_button = tk.Button(auto_frame, text='Master', command=self.setMaster, \
-			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.FONT12B)
+			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.get("FONT12B"))
 		self.m_button.grid(row=1, column=0)
 		tk.Label(auto_frame, textvariable=self.m_val, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=1, column=1, columnspan=3)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=1, column=1, columnspan=3)
 
 		# headers
 		tk.Label(auto_frame, text='Report', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=2, column=0)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=2, column=0)
 		tk.Label(auto_frame, text='DODIC', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=2, column=1)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=2, column=1)
 		tk.Label(auto_frame, text='Strata', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=2, column=2)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=2, column=2)
 		# report id
 		self._report = tk.StringVar(value='')
 		self._report.trace('w', lambda var, blank, trace_mode: self._updateStrataOptions())
 		self.report_entry = tk.Entry(auto_frame, relief=tk.SUNKEN, width=10, justify=tk.CENTER, \
-			font=self.fonts.FONT14, textvariable=self._report, bg=GuiColors.WHITE)
+			font=self.fonts.get("FONT14"), textvariable=self._report, bg=GuiColors.WHITE)
 		self.report_entry.grid(row=3, column=0)
 		# dodic
 		self._dodic = tk.StringVar(value='')
 		self._dodic.trace('w', lambda var, blank, trace_mode: self._dodicModified())
 		self.dodic_entry = tk.Entry(auto_frame, relief=tk.SUNKEN, width=10, justify=tk.CENTER, \
-			font=self.fonts.FONT14, textvariable=self._dodic, \
+			font=self.fonts.get("FONT14"), textvariable=self._dodic, \
 			bg=GuiColors.WHITE)
 		self.dodic_entry.grid(row=3, column=1)
 		#strata
@@ -240,7 +245,7 @@ class ProcurementHelpModal(object):
 		self.strata_menu.pack(anchor=tk.CENTER, fill=tk.BOTH, padx=10)
 		# update options
 		self.update_button = tk.Button(auto_frame, text='update', command=self._populateOptions, \
-			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.FONT12B)
+			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.get("FONT12B"))
 		self.update_button.grid(row=3, column=3)
 
 		# all user entries
@@ -262,20 +267,20 @@ class ProcurementHelpModal(object):
 		opts1_frame.grid_propagate(False)
 		# headers
 		tk.Label(opts1_frame, text='SLP Old', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).grid(row=0, column=0)
+			font=self.fonts.get("FONT11B")).grid(row=0, column=0)
 		tk.Label(opts1_frame, text='SLP New', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).grid(row=0, column=1)
+			font=self.fonts.get("FONT11B")).grid(row=0, column=1)
 		tk.Label(opts1_frame, text='Cost', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).grid(row=0, column=2, padx=(20,0))
+			font=self.fonts.get("FONT11B")).grid(row=0, column=2, padx=(20,0))
 		# values
 		self.old = tk.StringVar(value='')
-		tk.Entry(opts1_frame, textvariable=self.old, font=self.fonts.FONT11B)\
+		tk.Entry(opts1_frame, textvariable=self.old, font=self.fonts.get("FONT11B"))\
 			.grid(row=1, column=0, padx=5)
 		self.new = tk.StringVar(value='')
-		tk.Entry(opts1_frame, textvariable=self.new, font=self.fonts.FONT11B)\
+		tk.Entry(opts1_frame, textvariable=self.new, font=self.fonts.get("FONT11B"))\
 			.grid(row=1, column=1, padx=5)
 		self.cost = tk.StringVar(value='')
-		tk.Entry(opts1_frame, textvariable=self.cost, font=self.fonts.FONT11B)\
+		tk.Entry(opts1_frame, textvariable=self.cost, font=self.fonts.get("FONT11B"))\
 			.grid(row=1, column=2, padx=(20,0))
 
 		# date
@@ -290,17 +295,17 @@ class ProcurementHelpModal(object):
 		date_frame.grid_propagate(False)
 		#headers
 		tk.Label(date_frame, text='Month', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).grid(row=0, column=0, padx=5)
+			font=self.fonts.get("FONT11B")).grid(row=0, column=0, padx=5)
 		tk.Label(date_frame, text='Day', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).grid(row=0, column=1, padx=5)
+			font=self.fonts.get("FONT11B")).grid(row=0, column=1, padx=5)
 		tk.Label(date_frame, text='Year', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).grid(row=0, column=2, padx=5)
+			font=self.fonts.get("FONT11B")).grid(row=0, column=2, padx=5)
 		now = datetime.datetime.now()
 		self.month, self.day, self.year = tk.IntVar(value=now.month), \
 			tk.IntVar(value=now.day), tk.IntVar(value=now.year)
-		tk.Entry(date_frame, textvariable=self.month, font=self.fonts.FONT11B).grid(row=1, column=0, padx=5)
-		tk.Entry(date_frame, textvariable=self.day, font=self.fonts.FONT11B).grid(row=1, column=1, padx=5)
-		tk.Entry(date_frame, textvariable=self.year, font=self.fonts.FONT11B).grid(row=1, column=2, padx=5)
+		tk.Entry(date_frame, textvariable=self.month, font=self.fonts.get("FONT11B")).grid(row=1, column=0, padx=5)
+		tk.Entry(date_frame, textvariable=self.day, font=self.fonts.get("FONT11B")).grid(row=1, column=1, padx=5)
+		tk.Entry(date_frame, textvariable=self.year, font=self.fonts.get("FONT11B")).grid(row=1, column=2, padx=5)
 
 		calc_frame = tk.Frame(f00, bg=GuiColors.DARK_GREY)
 		calc_frame.grid(row=4, column=0, sticky='nsew', pady=(5,0))
@@ -313,51 +318,51 @@ class ProcurementHelpModal(object):
 		calc_frame.grid_columnconfigure(1, weight=70, pad=0, uniform='column')
 		calc_frame.grid_propagate(False)
 		tk.Button(calc_frame, text='Calculate', command=self._calculate, \
-			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT12B) \
+			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.get("FONT12B")) \
 			.grid(row=0, column=0, rowspan=2)
 		f01 = tk.Frame(calc_frame, bg=GuiColors.DARK_GREY)
 		f01.grid(row=0, column=1, sticky='nsew')
 		tk.Label(f01, text='Serviceable CC: ', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		self.serviceable = tk.IntVar(value=0)
 		tk.Entry(f01, textvariable=self.serviceable, fg=GuiColors.WHITE, \
-			bd=0, state='readonly', font=self.fonts.FONT11B, readonlybackground=GuiColors.DARK_GREY) \
+			bd=0, state='readonly', font=self.fonts.get("FONT11B"), readonlybackground=GuiColors.DARK_GREY) \
 			.pack(side=tk.LEFT)
 
 		f04 = tk.Frame(calc_frame, bg=GuiColors.DARK_GREY)
 		f04.grid(row=1, column=1, sticky='nsew')
 		tk.Label(f04, text='Serviceable 0T: ', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		self.serviceable_0t = tk.IntVar(value=0)
 		tk.Entry(f04, textvariable=self.serviceable_0t, fg=GuiColors.WHITE, \
-			bd=0, state='readonly', font=self.fonts.FONT11B, readonlybackground=GuiColors.DARK_GREY) \
+			bd=0, state='readonly', font=self.fonts.get("FONT11B"), readonlybackground=GuiColors.DARK_GREY) \
 			.pack(side=tk.LEFT)
 		
 		f02 = tk.Frame(calc_frame, bg=GuiColors.DARK_GREY)
 		f02.grid(row=2, column=1, sticky='nsew')
 		tk.Label(f02, text='Total: ', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		self.total = tk.IntVar(value=0)
 		tk.Entry(f02, textvariable=self.total, fg=GuiColors.WHITE, \
-			bd=0, state='readonly', font=self.fonts.FONT11B, readonlybackground=GuiColors.DARK_GREY) \
+			bd=0, state='readonly', font=self.fonts.get("FONT11B"), readonlybackground=GuiColors.DARK_GREY) \
 			.pack(side=tk.LEFT)
 
 		f03 = tk.Frame(calc_frame, bg=GuiColors.DARK_GREY)
 		f03.grid(row=3, column=1, sticky='nsew')
 		tk.Label(f03, text='Saved CC: ', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		self.saved = tk.StringVar(value='0.00')
 		tk.Entry(f03, textvariable=self.saved, fg=GuiColors.WHITE, \
-			bd=0, state='readonly', font=self.fonts.FONT11B, readonlybackground=GuiColors.DARK_GREY) \
+			bd=0, state='readonly', font=self.fonts.get("FONT11B"), readonlybackground=GuiColors.DARK_GREY) \
 			.pack(side=tk.LEFT)
 
 		f04 = tk.Frame(calc_frame, bg=GuiColors.DARK_GREY)
 		f04.grid(row=4, column=1, sticky='nsew')
 		tk.Label(f04, text='Saved 0T: ', bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		self.saved_0t = tk.StringVar(value='0.00')
 		tk.Entry(f04, textvariable=self.saved_0t, fg=GuiColors.WHITE, \
-			bd=0, state='readonly', font=self.fonts.FONT11B, readonlybackground=GuiColors.DARK_GREY) \
+			bd=0, state='readonly', font=self.fonts.get("FONT11B"), readonlybackground=GuiColors.DARK_GREY) \
 			.pack(side=tk.LEFT)
 
 	def _currentOrArchiveHit(self):
