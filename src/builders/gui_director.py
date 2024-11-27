@@ -22,9 +22,6 @@ if TYPE_CHECKING:
 	from lib.gui import Root
 
 class GuiDirector:
-	###########################################################################
-	# implements Builder pattern as Director								  #
-	###########################################################################
 
 	__slots__ = ('builders', 'window_mngr', 'logic')
 
