@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
 	from lib.gui import Root, TkFonts
 
-class ReportGenerator:
+class ReportGeneratorModal:
 
 	def __init__(self, root: Root, master_method: function, fonts: TkFonts):
 		self.root = root

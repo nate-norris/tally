@@ -17,7 +17,7 @@ from ._abstract_builder import AbsFrameBuilder
 from lib.gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, \
 	GuiColors
 from widgets import ReportSelectionTable
-from modals import ReportGenerator
+from modals import ReportGeneratorModal
 from report_strategy import Report
 from lib.tk_scrolling_table import TableSettings
 
@@ -42,7 +42,7 @@ class MainBuilder(AbsFrameBuilder):
 		"""
 		self.table = None # instantiated in frameWidgets
 		self.master_path = tk.StringVar(value="")
-		self.generator = ReportGenerator(self.root, self.refreshGenerator, 
+		self.generator = ReportGeneratorModal(self.root, self.refreshGenerator, 
 			self.fonts)
 
 	def frameWidgets(self):
