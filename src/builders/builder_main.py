@@ -1,6 +1,8 @@
 """
 Builder object inheritting from AbsFrameBuilder.
 Generates main GUI portion of Tally.
+Displays table of report selections, sets path to master_path for data access,
+and assists in initiating generation of reports.
 
 Created on 7 Dec 2020
 
@@ -20,8 +22,12 @@ from modals import ReportGeneratorModal
 from report_strategy import Report
 from lib.tk_scrolling_table import TableSettings
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+	from lib.tk_scrolling_table import ScrollingTable
+
 class MainBuilder(AbsFrameBuilder):
-	__slots__ = ("generator", "master_path", "icon", 'frame', 'table')
+	__slots__ = ("generator", "master_path", "frame", "table")
 
 	def frameGridLayout(self):
 		"""ABSTRACT METHOD
@@ -36,23 +42,29 @@ class MainBuilder(AbsFrameBuilder):
 		"""ABSTRACT METHOD
 		Create any additional class parameters, traced vars, method calls
 		"""
-		self.table = None # instantiated in frameWidgets
-		self.master_path = tk.StringVar(value="")
-		self.generator = ReportGeneratorModal(self.root, self._refreshGenerator, 
-			self.fonts)
+		self.table: ScrollingTable = None # instantiated in frameWidgets
+		self.master_path: tk.StringVar = tk.StringVar(value="")
+		self.generator: ReportGeneratorModal = ReportGeneratorModal(self.root, 
+			self._refreshGenerator, self.fonts)
 
 	def frameWidgets(self):
 		"""ABSTRACT METHOD
 		Widgets initialized in parent frame.
 		"""
-		def placeReportTable(parent):
-			settings = TableSettings(
+		def placeReportTable(parent: tk.Frame):
+			"""Inner function to handle ReportSelectionTable placement.
+
+			:param parent: Frame table will be placed in
+			:type parent: tk.Frame
+			"""
+			settings: TableSettings = TableSettings(
 				("Title", "Description", "Start Year", "End Year", "Include"), \
 				(20, 55, 10, 10, 5),
 				wrap_indexes=(0, 1,))
-			self.table =ReportSelectionTable(frm1_1, settings)
+			self.table = ReportSelectionTable(parent, settings)
 			for report_member in Report.allReports():
-				self.table.addRow(report_member.report_num, report_member.title, report_member.description)
+				self.table.addRow(report_member.report_num, report_member.title,
+					report_member.description)
 
 		# tally icon vars
 		tal_p = 10
