@@ -10,8 +10,8 @@ Created on 9 March 2021
 from __future__ import annotations
 
 from lib.gui import TkMenuBuilder, MenuCommand, MenuCascade, Root
-from modals.proc_help import ProcurementHelpModal
-from modals.planned_errors import PlannedErrorsModal
+from modals import ProcurementHelpModal
+from modals import PlannedErrorsModal
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
