@@ -1,3 +1,4 @@
+from __future__ import annotations
 import os
 import copy
 from tkinter.filedialog import askopenfilename
@@ -5,19 +6,24 @@ import tkinter as tk
 from tkinter import ttk as ttk
 import pandas as pd
 
-from lib.gui import GuiColors, GuiFonts
+from lib.gui import GuiColors, TkFonts
 from file_access.presets import MetricsPresets
 from report_strategy._enum_yearlabels import YearLabels
 from lib.tk_stdout import TkStdOut
 
-class PlannedErrorsModal(object):
+
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+	from lib.gui import Root
+class PlannedErrorsModal:
 	#############################################################################
 	# Display possible issues with planned assessments from metrics master      #
 	#																			#
 	#############################################################################
 
-	def __init__(self, root):
+	def __init__(self, root: Root):
 		'''initialize variables and creates modal GUI '''
+
 		def setFYVariables():
 			''' set GUI variables for fiscal year selections and options 
 			setting an initial selection ensures methods can be run on startup
@@ -37,7 +43,7 @@ class PlannedErrorsModal(object):
 			self._consec_var.set(self._fy_consec_selection[0]+' - '+\
 				self._fy_consec_selection[-1])
 			
-		self.fonts = GuiFonts(root)
+		self.fonts = TkFonts(root)
 		self.top = tk.Toplevel(root)
 		self.top.title('Planned Assessments Analyzer')
 		geo_string = "{}x{}+{}+{}".format(900, 700, 200, 200)
@@ -96,10 +102,10 @@ class PlannedErrorsModal(object):
 		master_frame.grid(row=0, column=0, columnspan=2, sticky="nsew")
 		# upload master
 		tk.Button(master_frame, text='Upload Metrics Master', command=self._setMaster, \
-			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT11B)\
+			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.get("FONT11B"))\
 			.pack(side=tk.LEFT, pady=(0,20), padx=(40,0))
 		tk.Label(master_frame, textvariable=self._m_val, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).pack(side=tk.LEFT, padx=(20,0), pady=(0,20))
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).pack(side=tk.LEFT, padx=(20,0), pady=(0,20))
 		
 		# calculate issues by range
 		#   displays on left side of screen
@@ -116,12 +122,12 @@ class PlannedErrorsModal(object):
 		fy_frame.grid_propagate(False)
 		# title
 		tk.Label(fy_frame, text='Assessment Analyzed By Range.', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT12B).grid(row=0, column=0, sticky='nsew')
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT12B")).grid(row=0, column=0, sticky='nsew')
 		# description
 		fy_frame.update() # wraplength requires parent refresh otherwise returns 0
 		desc_range = 'Display any assessments that have same assessment type, reporting FY and shared DODICs.'
 		tk.Label(fy_frame, text=desc_range, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT10, wraplength=fy_frame.winfo_width()-25).grid(row=1, column=0, sticky='nsew')
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT10"), wraplength=fy_frame.winfo_width()-25).grid(row=1, column=0, sticky='nsew')
 		# outputs should or should not include repeats
 		fy_frame1 = tk.Frame(fy_frame, bg=GuiColors.DARK_GREY)
 		fy_frame1.grid(row=2, column=0, sticky="nsew")
@@ -129,24 +135,24 @@ class PlannedErrorsModal(object):
 			bg=GuiColors.DARK_GREY, activebackground=GuiColors.DARK_GREY)\
 			.pack(side=tk.LEFT)
 		tk.Label(fy_frame1, text='Include Repeat References?', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		# fy range selection	
 		fy_frame2 = tk.Frame(fy_frame, bg=GuiColors.DARK_GREY)
 		fy_frame2.grid(row=3, column=0, sticky="nsew")
 		tk.Label(fy_frame2, text='Start', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		ttk.OptionMenu(fy_frame2, self.__start_range_var, self._fy_range_selection[0], *self._fy_options)\
 			.pack(side=tk.LEFT, padx=(5,0))
 		tk.Label(fy_frame2, text='End', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).pack(side=tk.LEFT, padx=(10,0))
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).pack(side=tk.LEFT, padx=(10,0))
 		ttk.OptionMenu(fy_frame2, self.__end_range_var, self._fy_range_selection[len(self._fy_range_selection)-1], *self._fy_options)\
 			.pack(side=tk.LEFT, padx=(5,0))
 		tk.Button(fy_frame2, text='Update Range', command=self._confirmFYsRange, \
-			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.FONT11B)\
+			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.get("FONT11B"))\
 			.pack(side=tk.LEFT, padx=(15,0))
 		# error in range
 		tk.Label(fy_frame, textvariable=self._error_range_var, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.RED, font=self.fonts.FONT11B).grid(row=4, column=0)
+			fg=GuiColors.RED, font=self.fonts.get("FONT11B")).grid(row=4, column=0)
 		# run calculation and fy range
 		fy_frame4 = tk.Frame(fy_frame, bg=GuiColors.DARK_GREY)
 		fy_frame4.grid(row=5, column=0, sticky="nsew")
@@ -155,9 +161,9 @@ class PlannedErrorsModal(object):
 		fy_frame4.grid_columnconfigure(1, weight=60, pad=0, uniform='column')
 		fy_frame4.grid_propagate(False)
 		tk.Label(fy_frame4, textvariable=self._range_var, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=0, column=0, sticky='nse')
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=0, column=0, sticky='nse')
 		self._r_button = tk.Button(fy_frame4, text='Run Diagnostics', command=self._displayPossibleRepeatsByReportingFY, \
-			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT11B)
+			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.get("FONT11B"))
 		self._r_button.grid(row=0, column=1)
 		self._r_button.configure(state=tk.DISABLED) #store button to disable and enable
 		
@@ -176,30 +182,30 @@ class PlannedErrorsModal(object):
 		back_frame.grid_propagate(False)
 		# title
 		tk.Label(back_frame, text='Assessments Consecutive To Base Selection.', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT12B).grid(row=0, column=0, sticky='nsew')
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT12B")).grid(row=0, column=0, sticky='nsew')
 		# description
 		back_frame.update() # wraplength requires parent refresh otherwise returns 0
 		desc_cons = 'Display assessments that have same assessment type and shared DODICs from base FY to prior FYs. '+\
 			'Reporting FY is not considered in the repeated assessments.'
 		tk.Label(back_frame, text=desc_cons, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT10, wraplength=fy_frame.winfo_width()-25).grid(row=1, column=0, sticky='nsew')
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT10"), wraplength=fy_frame.winfo_width()-25).grid(row=1, column=0, sticky='nsew')
 		# fy range selection	
 		back_frame2 = tk.Frame(back_frame, bg=GuiColors.DARK_GREY)
 		back_frame2.grid(row=3, column=0, sticky="nsew")
 		tk.Label(back_frame2, text='Base FY', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).pack(side=tk.LEFT)
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).pack(side=tk.LEFT)
 		ttk.OptionMenu(back_frame2, self.__start_consec_var, self._fy_consec_selection[len(self._fy_consec_selection)-1], *self._fy_options)\
 			.pack(side=tk.LEFT, padx=(5,0))
 		tk.Label(back_frame2, text='Prior FY', bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).pack(side=tk.LEFT, padx=(10,0))
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).pack(side=tk.LEFT, padx=(10,0))
 		ttk.OptionMenu(back_frame2, self.__end_consec_var, self._fy_consec_selection[0], *self._fy_options)\
 			.pack(side=tk.LEFT, padx=(5,0))
 		tk.Button(back_frame2, text='Update Range', command=self._confirmFYsConsec, \
-			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.FONT11B)\
+			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.get("FONT11B"))\
 			.pack(side=tk.LEFT, padx=(15,0))
 		# error in range
 		tk.Label(back_frame, textvariable=self._error_consec_var, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.RED, font=self.fonts.FONT11B).grid(row=4, column=0)
+			fg=GuiColors.RED, font=self.fonts.get("FONT11B")).grid(row=4, column=0)
 		# run calculation and fy range
 		back_frame4 = tk.Frame(back_frame, bg=GuiColors.DARK_GREY)
 		back_frame4.grid(row=5, column=0, sticky="nsew")
@@ -208,9 +214,9 @@ class PlannedErrorsModal(object):
 		back_frame4.grid_columnconfigure(1, weight=60, pad=0, uniform='column')
 		back_frame4.grid_propagate(False)
 		tk.Label(back_frame4, textvariable=self._consec_var, bg=GuiColors.DARK_GREY, \
-			fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=0, column=0, sticky='nse')
+			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=0, column=0, sticky='nse')
 		self._c_button = tk.Button(back_frame4, text='Run Diagnostics', command=self._displayConsecutiveGroupsBasedOffFY, \
-			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.FONT11B)
+			bg=GuiColors.AMBER, fg=GuiColors.WHITE, font=self.fonts.get("FONT11B"))
 		self._c_button.grid(row=0, column=1)
 		self._c_button.configure(state=tk.DISABLED)
 		
@@ -224,7 +230,7 @@ class PlannedErrorsModal(object):
 		
 		# reset logger
 		tk.Button(f00, text='Clear', command=self._logger.reset, \
-			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.FONT11B).grid(row=4, column=1, sticky='e')
+			bg=GuiColors.GREY_BLUE, fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=4, column=1, sticky='e')
 		
 	def _setMaster(self):
 		''' upload master file and store planned assements dictionaries
