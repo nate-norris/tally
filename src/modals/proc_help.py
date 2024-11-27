@@ -225,13 +225,13 @@ class ProcurementHelpModal:
 			fg=GuiColors.WHITE, font=self.fonts.get("FONT11B")).grid(row=2, column=2)
 		# report id
 		self._report = tk.StringVar(value='')
-		self._report.trace('w', lambda var, blank, trace_mode: self._updateStrataOptions())
+		self._report.trace_add("write", self._updateStrataOptions)
 		self.report_entry = tk.Entry(auto_frame, relief=tk.SUNKEN, width=10, justify=tk.CENTER, \
 			font=self.fonts.get("FONT14"), textvariable=self._report, bg=GuiColors.WHITE)
 		self.report_entry.grid(row=3, column=0)
 		# dodic
 		self._dodic = tk.StringVar(value='')
-		self._dodic.trace('w', lambda var, blank, trace_mode: self._dodicModified())
+		self._dodic.trace_add("write", self._dodicModified)
 		self.dodic_entry = tk.Entry(auto_frame, relief=tk.SUNKEN, width=10, justify=tk.CENTER, \
 			font=self.fonts.get("FONT14"), textvariable=self._dodic, \
 			bg=GuiColors.WHITE)
