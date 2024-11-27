@@ -16,12 +16,11 @@ from ._tuple_weights import Weights
 from ._tuple_window_details import WindowDetails
 
 from .fonts import TkFonts
-from .images import iconPhoto, iconPilImageTk, placeCanvasIconInParent
+from .images import ImageUtil
 from .message_box import MessageBox
 from .tkinter_menu import TkMenuBuilder, MenuCommand, MenuCascade
 
-__all__ = ["GuiColors", "TkFonts", "FrameGrid", "Geo", "iconPhoto", 
-    "iconPilImageTk", "placeCanvasIconInParent", "MessageBox", 
-    "Root", "TkMenuBuilder", "MenuCommand", "MenuCascade", "Weights", 
-    "WindowDetails"]
+__all__ = ["GuiColors", "TkFonts", "FrameGrid", "Geo", "ImageUtil", 
+    "MessageBox", "Root", "TkMenuBuilder", "MenuCommand", "MenuCascade", 
+    "Weights", "WindowDetails"]
 

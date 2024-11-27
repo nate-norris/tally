@@ -14,18 +14,14 @@ from tkinter import ttk as ttk
 from tkinter.filedialog import askopenfilename
 
 from ._abstract_builder import AbsFrameBuilder
-from lib.gui import iconPilImageTk, placeCanvasIconInParent, MessageBox, \
-	GuiColors
+from lib.gui import MessageBox, GuiColors, ImageUtil
 from widgets import ReportSelectionTable
 from modals import ReportGeneratorModal
 from report_strategy import Report
 from lib.tk_scrolling_table import TableSettings
 
 class MainBuilder(AbsFrameBuilder):
-	###########################################################################
-	# builder pattern implemented for Tally                                   #
-	###########################################################################
-	__slots__ = ('frame', 'table', 'master_path', 'generator', 'img')
+	__slots__ = ("generator", "master_path", "icon", 'frame', 'table')
 
 	def frameGridLayout(self):
 		"""ABSTRACT METHOD
@@ -55,7 +51,6 @@ class MainBuilder(AbsFrameBuilder):
 				(20, 55, 10, 10, 5),
 				wrap_indexes=(0, 1,))
 			self.table =ReportSelectionTable(frm1_1, settings)
-			#TODO work through these one at a time
 			for report_member in Report.allReports():
 				self.table.addRow(report_member.report_num, report_member.title, report_member.description)
 
@@ -94,8 +89,8 @@ class MainBuilder(AbsFrameBuilder):
 		frm0_2_base.pack(fill=tk.Y)
 		frm0_2_1 = tk.Frame(frm0_2_base)
 		frm0_2_1.pack(side=tk.LEFT)
-		self.img = iconPilImageTk(tally_height, tally_height)
-		placeCanvasIconInParent(frm0_2_1, self.img, self.BG, tally_height, 
+		img = ImageUtil.iconPilImageTk(tally_height, tally_height)
+		ImageUtil.placeCanvasIconInParent(frm0_2_1, img, self.BG, tally_height, 
 			tally_height)
 
 		# tally text

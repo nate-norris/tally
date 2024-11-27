@@ -13,7 +13,7 @@ import logging
 
 from ttkthemes import ThemedTk
 
-from lib.gui import iconPhoto, Weights, FrameGrid, GuiColors
+from lib.gui import Weights, FrameGrid, GuiColors, ImageUtil
 from widgets import getMenuFromRoot
 from builders import GuiDirector, MainBuilder
 
@@ -31,7 +31,7 @@ if __name__ == "__main__":
 		) # row and column weights for builders
 
 		# director in builder pattern to create portions of window
-		gui = GuiDirector(root, TITLE, icon=iconPhoto, 
+		gui = GuiDirector(root, TITLE, icon=ImageUtil.iconPhoto, 
 			menuCreate=getMenuFromRoot, weights=w)
 		
 		# build Frames within main root window
