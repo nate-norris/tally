@@ -13,7 +13,7 @@ from tkinter import ttk as ttk
 from tkinter.filedialog import askdirectory
 
 from lib import FileUtils
-from lib.gui import GuiColors, GuiFonts, MessageBox
+from lib.gui import GuiColors, MessageBox
 # report
 from file_access.metrics_master import MetricsMaster
 from file_access.presets import MetricsPresets
@@ -24,17 +24,11 @@ from report_strategy.metric_outputs import MetricOutputs
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	from lib.gui import Root
+	from lib.gui import Root, TkFonts
 
 class ReportGenerator:
 
-	def __init__(self, root: Root, master_method, fonts: GuiFonts):
-		'''
-		Param:
-			root - ttk.ThemedTk
-			master_method - modal caller method to refresh the generator
-			gui.GuiFonts
-		'''
+	def __init__(self, root: Root, master_method: function, fonts: TkFonts):
 		self.root = root
 		#create top window
 		self.top = tk.Toplevel(root)
@@ -66,7 +60,7 @@ class ReportGenerator:
 		self.last_job = None
 		# self.thread_dots = worker.Timer(0.5, self.runThread, args=(self.status,), daemon=True)
 		self.status_label = tk.Label(frm0_1, bg=GuiColors.DARK_GREY, fg=GuiColors.WHITE, \
-			font=fonts.FONT12B, textvariable=self.status)
+			font=fonts.get("FONT12B"), textvariable=self.status)
 		self.status_label.pack(side=tk.LEFT, padx=(30,0))
 
 		frm1 = tk.Frame(frm, bg=GuiColors.DARK_GREY)
