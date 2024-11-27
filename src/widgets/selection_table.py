@@ -8,7 +8,7 @@ Created on 26 Mar 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Dict
 from functools import partial
 from itertools import dropwhile
 from dataclasses import dataclass
@@ -25,10 +25,13 @@ class CurrentSelections:
 	""" hold current selection information for reports table """
 	start: tk.StringVar
 	end: tk.StringVar
-	menu: ttk.OptionMenu
+	# end year menu stored for update when start is modified
+	menu: ttk.OptionMenu 
 	frame: tk.Frame
+	include: tk.BooleanVar
 
 class ReportSelectionTable(ScrollingTable):
+	__slots__ = ["selections"]
 
 	YEAR_SELECTIONS: tuple = YearLabels.allLabels()
 	
@@ -41,7 +44,8 @@ class ReportSelectionTable(ScrollingTable):
 		:type settings: TableSettings
 		"""
 		super().__init__(parent, settings)
-		self.selections = dict() # selections for reports
+		# selections for reports
+		self.selections: Dict[RowKey, CurrentSelections] = dict() 
 
 	def _addRow(self, row_frame: tk.Frame, *args, row_key: 
 		Optional[RowKey]=None, **kwarg) \
@@ -62,7 +66,7 @@ class ReportSelectionTable(ScrollingTable):
 		reference. Widget with heighest height for height update reference.
 		:rtype: Tuple[Widgets, Bindings|None, AnyWidget]
 		"""
-		id_, title, description = args[0], args[1], args[2]
+		title, description = args[0], args[1], args[2]
 
 		# title
 		l1 = tk.Label(row_frame, text=title, bg=self.current_bg)
@@ -103,10 +107,12 @@ class ReportSelectionTable(ScrollingTable):
 		
 		# include as part of report or not
 		var1 = tk.BooleanVar(value=False)
-		include = tk.Checkbutton(row_frame, text='', variable=var1, bg=self.current_bg)
+		include = tk.Checkbutton(row_frame, text='', variable=var1, 
+			bg=self.current_bg)
 		include.grid(row=0, column=4, sticky='nsew')
 
-		self.selections[id_] = CurrentSelections(start, end, optionEnd, f2_1)
+		self.selections[row_key] = CurrentSelections(start, end, optionEnd, 
+			f2_1, var1)
 
 		widgets = (l1, l2, optionStart, optionEnd, include)
 		bindings = ()
