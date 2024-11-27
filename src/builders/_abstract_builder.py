@@ -15,7 +15,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 import tkinter as tk
 
-from lib.gui import GuiFonts
+from lib.gui import TkFonts
 
 # imports only for type hinting
 from typing import TYPE_CHECKING
@@ -42,7 +42,7 @@ class AbsFrameBuilder(ABC):
 		:type logic: GuiLogic
 		"""
 		self.root = root
-		self.fonts = GuiFonts(self.root)
+		self.fonts = TkFonts(self.root)
 		self.BG = background_color
 		self.FG = foreground_color
 		self.logic = logic # cross builder functional reference
