@@ -191,7 +191,7 @@ class ScrollingTable(ABC):
 			
 	@abstractmethod
 	def _addRow(self, row_frame: tk.Frame, *args, 
-		row_key: Optional[RowKey]=None, **kwargs) \
+		row_key: RowKey, **kwargs) \
 		-> Tuple[Widgets, Bindings|None, AnyWidget]:
 		"""ABSTRACT METHOD
 		Implement to add any and all custom widgets within a concrete table
@@ -199,9 +199,9 @@ class ScrollingTable(ABC):
 
 		:param row_frame: the frame for the row to reside in
 		:type row_frame: tk.Frame
-		:param row_key: frame supplied for row widgets to reside in, 
-		defaults to None
-		:type row_key: Optional[RowKey], optional
+		:param row_key: unique id for this row, 
+		will always be supplied by addRow
+		:type row_key: RowKey, optional
 		:return: widgets and event bindings, if any, to be added to row
 		reference. Widget with heighest height for height update reference.
 		:rtype: Tuple[Widgets, Bindings|None, AnyWidget]
