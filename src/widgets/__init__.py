@@ -9,6 +9,6 @@ Created on 7 Dec 2020
 """ classes needed for package export
 """
 from .tally_menu import getMenuFromRoot
-from .selection_table import ReportSelectionTable
+from .selection_table import ReportSelectionTable, SelectionsDict
 
-__all__ = ["getMenuFromRoot", "ReportSelectionTable"]
+__all__ = ["getMenuFromRoot", "ReportSelectionTable", "SelectionsDict"]
