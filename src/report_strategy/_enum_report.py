@@ -26,6 +26,7 @@ class Report(Enum):
     COST = (
         0,
         cost.CostComparisonStrategy,
+        True,
         "Cost Comparison",
         ("View if for all DODICs evaluated if the current listed price is off "
          "by 10 percent"))
@@ -33,7 +34,8 @@ class Report(Enum):
     # reclassification metrics
     RECLASS_ALL = (
         1,
-        reclass.ReclassAllStrategy, 
+        reclass.ReclassAllStrategy,
+        True,
         "Reclass Decisions Affecting Serviceable Assets",
         ("All reclassifications (serviceable, unserviceable, inspection and "
         "maintenance) and the value of serviceable assets that have been "
@@ -46,6 +48,7 @@ class Report(Enum):
     RECLASS_SERVICE = (
         2,
         reclass.ReclassServiceableStrategy(),
+        False,
         "Serviceable Reclass Affecting Serviceable Assets",
         ("Serviceable reclassifications and the value of serviceable assets "
          "that have been affected by the decision. The value is calculated as"
@@ -56,6 +59,7 @@ class Report(Enum):
     RECLASS_MAINT = (
         3,
         reclass.ReclassMaintenanceStrategy(),
+        False,
         "Maintenance Reclass Affecting Serviceable Assets",
         ("Maintenance reclassifications and the value of serviceable assets "
         "that have been affected by the decision. The value is calculated as "
@@ -66,6 +70,7 @@ class Report(Enum):
     RECLASS_SERVICE_MAINT = (
         4,
         reclass.ReclassServiceableMaintenanceStrategy(),
+        False,
         ("Reclass Decisions (Serviceable, Maintenance) Affecting Serviceable"
         " Assets"),
         ("Serviceable and maintenance reclassifications "
@@ -79,6 +84,7 @@ class Report(Enum):
     REPORT_NUM = (
          5,
         report.ReportNumberStrategy(),
+        False,
         "Assessments Funded vs. Executed",
         ("Total reports completed in FY against planned and funded reports for"
         " that FY. Reports are considered planned if included in the last 3/5 "
@@ -87,6 +93,7 @@ class Report(Enum):
     REPORT_TYPES = (
         6,
         report.ReportTypesStrategy(),
+        False,
         "Assessments Funded vs. Executed By Type",
         ("Total reports completed in FY against planned and funded reports "
         "for that FY. Reports are considered planned if included in the last " 
@@ -95,6 +102,7 @@ class Report(Enum):
     REPORT_PLAN_FUND_EXEC = (
         7,
         report.ReportPlannedVsFundedVsExecutedStrategy(),
+        True,
         "Assessments Planned vs. Funded vs. Executed",
         ("Planned reports vs funded reports vs executed reports for an FY."
         "Reports are considered planned if included in the last 3/5 year plan "
@@ -105,6 +113,7 @@ class Report(Enum):
     SLP_DECISIONS = (
         8,
         slp.SLPDecisionStrategy(),
+        True,
         "SLP Decisions Percentage",
         ("A pie chart of all past SLP decisions. Select the range you want to "
         "include in what fiscal years are accounted for. Range of years will "
@@ -114,30 +123,35 @@ class Report(Enum):
     SLP_SERVICE = (
         9,
         slp.SLPAllServiceableValueStrategy(),
+        False,
         "Value of Serviceable Assets Affected By SLP Decisions",
         ("SLP: servieceable assets affected by every SLP decision by FY. "
         "Cost is calculated as assets * unit cost."))
     SLP_TOTAL = (
         10,
         slp.SLPAllTotalValueStrategy(),
+        False,
         "Value of Total Assets Affected By SLP Decisions",
         ("SLP: total assets (serviceable and unserviceable) affected by every "
         "SLP decision by FY. Cost is calculated as assets * unit cost."))
     SLP_SERVICE_TOTAL = (
         11,
         slp.SLPAllServiceableVsTotalValueStrategy(),
+        True,
         "Value of Serviceable Vs. Total Assets Affected By SLP Decisions",
         ("SLP: servieceable vs total assets for every SLP decision by FY. "
         "Cost is calculated as assets * unit cost."))
     SLP_PROC_ORIG = (
         12,
         slp.SLPProcurementDefermentOriginalStrategy(),
+        False,
         "Procurement Deferment (original)",
         ("SLP: procurement deferement. Establish and extend SLP decisions for "
         "serviceable assets by FY. Cost is calculated as assets * unit cost."))
     SLP_PROC_YEAR = (
         13,
         slp.SLPProcurementDefermentYearExtensionStrategy(),
+        False,
         "Procurement Deferment (by year)",
         ("SLP: procurement deferement. Establish and extend SLP decisions for "
         "serviceable assets by FY. Cost is calculated as (cost / prior SLP) * "
@@ -148,6 +162,7 @@ class Report(Enum):
     SLP_PROC_ASSETS = (
         14,
         slp.SLPProcurementDefermentOffAssetsStrategy(),
+        True,
         "Procurement Deferment (by assets)",
         ("SLP: procurement deferement. Establish and extend SLP decisions for "
         "serviceable assets by FY. Cost calculated is dependent on the "
@@ -157,6 +172,7 @@ class Report(Enum):
     SLP_UNHEALTHY = (
         15,
         slp.SLPIdentifiedUnhealthyStrategy(),
+        True,
         ("Unhealthy Assets Identified: Value of Unhealthy Serviceable "
         "Assets Revoked"),
         ("SLP: revoked serviceable asset values by FY"))
@@ -165,12 +181,14 @@ class Report(Enum):
     DODIC_EVAL_REPEAT = (
         16,
         dodics.NumDodicsEvaluatedRepeatedStrategy(),
+        True,
         "DODICs Evaluated and Repeated",
         ("Unique and repeated dodics that were evaluated by FY. DODICs that "
         "repeat multiple times within a given FY will be counted as well."))
     DODIC_EVAL_PLANNED = (
         17,
         dodics.DodicsEvaluatedVsPlannedStrategy(),
+        False,
         "DODICSs Planned Vs. Evaluated",
         ("A view on DODIC coverage. this counts dodics evaluated (planned and "
         "unplanned). The executed DODICs are compare to planned dodics by FY. "
@@ -180,6 +198,7 @@ class Report(Enum):
     DODIC_COVERAGE_5YR = (
         18,
         dodics.DodicsPercentageStrategy(),
+        False,
         "DODIC Coverage (5 year plans)",
         ("Coverage: percentage of dodics covered out of planned for each FY. "
         "Shows dodics covered that were previously planned and later covered. "
@@ -192,6 +211,7 @@ class Report(Enum):
     DODIC_COVERAGE_ADD_5YR = (
         19,
         dodics.DodicsPercentageWithAdditionalStrategy(),
+        True,
         "DODIC Coverage (5 year plans) with Additional",
         ("Coverage: Includes additional dodics that were not in planned "
         "dodics. 'Additional' is DODICS that were NEVER planned in the "
@@ -199,6 +219,7 @@ class Report(Enum):
     DODIC_COVERAGE_0T = (
         20,
         dodics.DodicsPercentageRequiredStrategy(),
+        False,
         "DODIC Coverage (0T requirements)",
         ("Coverage: percentage of dodics covered out of required by 0T. Shows "
         "unique dodics covered by FY as they are executed against what is "
@@ -206,15 +227,18 @@ class Report(Enum):
         "unique DODICs at least once out of the DODICs required. Dodics that "
         "were covered and not required are not included in this graph."))
 
-    def __init__(self, report_num: int, strategy: AbsReportStrategy, title: str, 
-        description: str):
+    def __init__(self, report_num: int, strategy: AbsReportStrategy, 
+            default_include: bool, title: str, description: str):
         """ Tie added enum members to allow for named attribute access.
         Ex: DODIC_COVERAGE_0T.strategy
 
-        :param id: id of the member
-        :type id: int
+        :param report_num: id of the member
+        :type report_num: int
         :param strategy: strategy of the member
         :type strategy: AbsReportStrategy
+        :param default_include: included by default in Report selections if 
+            True, False otherwise.
+        :type default_include: bool
         :param title: title of the member
         :type title: str
         :param description: description of the member
@@ -222,6 +246,7 @@ class Report(Enum):
         """
         self.report_num = report_num
         self.strategy = strategy
+        self.default_include = default_include
         self.title = title
         self.description = description
 
@@ -255,5 +280,4 @@ class Report(Enum):
         :return: list of Report members
         :rtype: list[Report]
         """
-        # return [(e.report_num, e.strategy, e.title, e.description) for e in Report]
         return [m for m in Report]
