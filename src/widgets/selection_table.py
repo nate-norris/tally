@@ -8,7 +8,7 @@ Created on 26 Mar 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from typing import Optional, Tuple, Dict
+from typing import Tuple, Dict
 from functools import partial
 from itertools import dropwhile
 from dataclasses import dataclass
@@ -50,8 +50,7 @@ class ReportSelectionTable(ScrollingTable):
 		# selections for reports
 		self.selections: SelectionsDict = dict() 
 
-	def _addRow(self, row_frame: tk.Frame, *args, row_key: 
-		Optional[RowKey]=None, **kwarg) \
+	def _addRow(self, row_frame: tk.Frame, *args, row_key: RowKey, **kwarg) \
 		-> Tuple[Widgets, Bindings|None, AnyWidget]:
 		"""ABSTRACT METHOD
 		Implement to add any and all custom widgets within a concrete table
@@ -62,14 +61,14 @@ class ReportSelectionTable(ScrollingTable):
 		:param int args[0]: id of the report
 		:param str args[1]: title of the report
 		:param str args[2]: description of the report
-		:param row_key: frame supplied for row widgets to reside in, 
-		defaults to None
-		:type row_key: Optional[RowKey], optional
+		:param row_key: unique id for this row, 
+		will always be supplied by addRow
+		:type row_key: RowKey
 		:return: widgets and event bindings, if any, to be added to row
 		reference. Widget with heighest height for height update reference.
 		:rtype: Tuple[Widgets, Bindings|None, AnyWidget]
 		"""
-		title, description = args[0], args[1], args[2]
+		title, description, default_inclusion = args[0], args[1], args[2]
 
 		# title
 		l1 = tk.Label(row_frame, text=title, bg=self.current_bg)
@@ -91,7 +90,7 @@ class ReportSelectionTable(ScrollingTable):
 		optionStart = ttk.OptionMenu(f1_1, start, 
 			ReportSelectionTable.YEAR_SELECTIONS[0], 
 			*ReportSelectionTable.YEAR_SELECTIONS,
-			command=partial(self._updateEndYearSelectionDropdown, id_))
+			command=partial(self._updateEndYearSelectionDropdown, row_key))
 		optionStart.pack(fill=tk.X, padx=20)
 
 		# end year selection
@@ -109,7 +108,7 @@ class ReportSelectionTable(ScrollingTable):
 		optionEnd.pack(fill=tk.X, padx=20)
 		
 		# include as part of report or not
-		var1 = tk.BooleanVar(value=False)
+		var1 = tk.BooleanVar(value=default_inclusion)
 		include = tk.Checkbutton(row_frame, text='', variable=var1, 
 			bg=self.current_bg)
 		include.grid(row=0, column=4, sticky='nsew')
