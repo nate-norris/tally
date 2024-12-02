@@ -124,7 +124,7 @@ class ScrollingTable(ABC):
 		
 		self._refresh()
 
-	def addRow(self, *args, row_key: Optional[str]=None, **kwargs):
+	def addRow(self, *args, row_key: Optional[RowKey]=None, **kwargs):
 		""" Add a row to the table
 		Args and Kwargs are passed to the implemented _addRow for any
 		additional parameters.
@@ -133,7 +133,7 @@ class ScrollingTable(ABC):
 		:type row_key: Optional[str], optional
 		"""
 		# get next key availalbe if non supplied
-		if not row_key:
+		if row_key is None:
 			row_key = self._table_rows.generateNextRowKey()
 			
 		# setup row
