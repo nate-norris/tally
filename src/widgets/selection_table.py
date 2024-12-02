@@ -18,7 +18,7 @@ from tkinter import ttk
 
 from lib.tk_scrolling_table import ScrollingTable, TableSettings, RowKey, \
 	Widgets, AnyWidget, Bindings
-from report_strategy._enum_yearlabels import YearLabels
+from report_strategy import YearLabels
 
 @dataclass
 class CurrentSelections:

@@ -7,7 +7,7 @@ import matplotlib.ticker as ticker
 from report_strategy.abstract_report import AbsReportStrategy
 from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
-from report_strategy._enum_yearlabels import YearLabels
+from report_strategy import YearLabels
 from .dodic import Dodic
 
 class DodicsPercentageStrategy(AbsReportStrategy, Dodic):

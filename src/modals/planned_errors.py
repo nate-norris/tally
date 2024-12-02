@@ -8,7 +8,7 @@ import pandas as pd
 
 from lib.gui import GuiColors, TkFonts
 from file_access.presets import MetricsPresets
-from report_strategy._enum_yearlabels import YearLabels
+from report_strategy import YearLabels
 from lib.tk_stdout import TkStdOut
 
 
