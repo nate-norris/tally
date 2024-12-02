@@ -7,5 +7,6 @@ Created on 16 Feb 2024
 """
 from ._enum_report import Report
 from .report_context import ReportContext
+from ._outputs._enum_yearlabels import YearLabels
 
-__all__ = ["Report", "ReportContext"]
+__all__ = ["Report", "ReportContext", "YearLabels"]
