@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 from report_strategy.abstract_report import AbsReportStrategy
 from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
-from report_strategy import YearLabels
+from report_strategy._outputs._enum_yearlabels import YearLabels
 from .dodic import Dodic
 
 class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
