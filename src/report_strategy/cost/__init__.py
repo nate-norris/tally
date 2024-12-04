@@ -6,3 +6,5 @@ Created on 21 Nov 2024
 :license: BSD 3-Clause
 """
 from .cost import CostComparisonStrategy
+
+__all__ = ["CostComparisonStrategy"]
