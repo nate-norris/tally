@@ -8,32 +8,31 @@ Created on 7 Dec 2020
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
+from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from lib.graph import applyMatplotlibStyles
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    import pandas as pd
+    from ._outputs._data_output import StrategyOutput
+
 class AbsReportStrategy(ABC):
-    #################################################################
-    # abstract report implementing generate method                  #
-    # updates matplotlib styling for all reports                    #                
-    #       inheriting this class                                   #
-    #################################################################
+
     def __init__(self):
         applyMatplotlibStyles() # apply styling to matplotlib
- 
+
     @abstractmethod
-    def generate(self, id_, mm, mp, header, x_list):
-        ''' abstract method to generate report
-        Param:
-            id_ - (int) id of report
-            mm - file_access.MetricsMaster
-            mp - file_access.MetricsPresets
-            header = (list) containing report id, title and descrption
-            x_ list = (list) containing FYXX
-        Returns: 
-            (tuple) of length 3 containing...
-                matplotlib.figure.Figure or None
-                list for report heading [id, title, description]
-                pandas.core.frame.DataFrame
-        '''
+    def generate(self, year_labels: tuple[str], dataframes: 
+        tuple[pd.DataFrame]) -> StrategyOutput:
+        """ ABSTRACT METHOD
+
+        :param year_labels: years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: _description_
+        :type dataframes: tuple[pd.DataFrame]
+        :return: dataframe and figure needed for metric outputs.
+        :rtype: StrategyOutput
+        """
         pass
