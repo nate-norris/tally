@@ -58,9 +58,9 @@ class ReportSelectionTable(ScrollingTable):
 
 		:param row_frame: the frame for the row to reside in
 		:type row_frame: tk.Frame
-		:param int args[0]: id of the report
-		:param str args[1]: title of the report
-		:param str args[2]: description of the report
+		:param str args[0]: title of the report
+		:param str args[1]: description of the report
+		:param bool args[2]: whether to auto include report for selection
 		:param row_key: unique id for this row, 
 		will always be supplied by addRow
 		:type row_key: RowKey
