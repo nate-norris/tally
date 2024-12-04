@@ -12,11 +12,8 @@ Created on 16 Jan 2024
 """
 from __future__ import annotations
 
+import pandas as pd
 from file_access.excel_df import ExcelDataFrame
-
-from typing import TYPE_CHECKING
-if TYPE_CHECKING:
-	import pandas as pd
 
 """
 TODO
