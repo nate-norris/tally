@@ -27,12 +27,13 @@ class AbsReportStrategy(ABC):
     def generate(self, year_labels: tuple[str], dataframes: 
         tuple[pd.DataFrame]) -> StrategyOutput:
         """ ABSTRACT METHOD
+        Implement for specific strategy report generation.
 
-        :param year_labels: years selected for this report.
+        :param year_labels: Years selected for this report.
         :type year_labels: tuple[str]
-        :param dataframes: _description_
+        :param dataframes: DataFrames from metrics master to perform needed calculations.
         :type dataframes: tuple[pd.DataFrame]
-        :return: dataframe and figure needed for metric outputs.
+        :return: DataFrame and Figure needed for metric outputs.
         :rtype: StrategyOutput
         """
         pass
