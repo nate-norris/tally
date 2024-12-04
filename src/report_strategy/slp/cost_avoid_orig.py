@@ -8,6 +8,7 @@ Created on 21 Feb 2024
 Cost avoidance multiplying serviceable assets by units affected
 	by SLP decision.
 """
+from __future__ import annotations
 
 import pandas as pd
 import matplotlib.pyplot as plt

@@ -8,6 +8,7 @@ Created on 21 Feb 2024
 Cost avoidance calculated by the cost of ownership thus var multiplied by
 	assets and SLP extension years.
 """
+from __future__ import annotations
 from collections import OrderedDict
 
 import pandas as pd

@@ -8,6 +8,7 @@ Created on 21 Feb 2024
 Covers reclassification of all decisions: serviceable, unserviceable,
 	inspection, maintenance.
 """
+from __future__ import annotations
 
 import pandas as pd
 import numpy as np

@@ -7,6 +7,7 @@ Created on 21 Feb 2024
 
 SLP Decision pie chart.
 """
+from __future__ import annotations
 
 import pandas as pd
 import matplotlib.pyplot as plt

@@ -9,6 +9,7 @@ Cost avoidance calculated by the value of assets that would have required
 	repurchase had the SLP extension not occured. For DODICs that had no
 	previous SLP the current age is seen as the last year.
 """
+from __future__ import annotations
 from collections import OrderedDict
 
 import pandas as pd

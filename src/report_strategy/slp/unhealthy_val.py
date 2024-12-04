@@ -8,6 +8,8 @@ Created on 21 Feb 2024
 SLP revoke decision applied to assets.
 Displays value of assets affected by the decision.
 """
+from __future__ import annotations
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
