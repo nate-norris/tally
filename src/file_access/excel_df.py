@@ -1,7 +1,6 @@
 """
 Common methods for handling of excel files and dataframe creation
-Use of Enum for immutable sheet and column values.
-See TODO for extending for use of handling sheet data.
+Consts are meant to be overridden for specific excel sheet contexts.
 
 Created on 16 Jan 2024
 
@@ -13,50 +12,48 @@ from abc import ABC, abstractmethod
 
 import pandas as pd
 
-#TODO dynamic path to file
-# skiprows = list()  add in case used for a sheet
-# specify any dropped columns
-# specify any column data cleanup
-# provide a dataframe
-# useful renames for columns
-# any specific filters on column data
-# any sort order
-# any additional columns added with default values
+pd.set_option('display.max_rows', 500)
+pd.set_option('display.max_columns', 500)
+pd.set_option('display.width', 1000)
 
 class ExcelDataFrame(ABC):
 
-
 	SHEET: str = None #sheet name
 	COLUMNS: tuple = () #all column names
-	SKIP: tuple = () #row indexes to skip when reading excel
 	DROP: tuple = () # drop columns
 	SORT: tuple = () # column names to sort by
-	FIRST_ID = "AAAAAA"
-	LAST_ID = "ZZZZZZ"
+	SKIP: tuple = ()
 
 	def __init__(self, path: str):
-		self._path = path
+		""" initialize the path and dataframe
+
+		:param path: path to excel source for dataframe
+		:type path: str
+		:raises ValueError: class not properly implementing COLUMNS or SHEET
+		"""
+		if len(self.__class__.COLUMNS)==0 or \
+			self.__class__.SHEET is None:
+			raise ValueError
+		self._path: str = path
+		self._dataframe: pd.DataFrame = None
 
 	@property
-	@abstractmethod
 	def dataframe(self) -> pd.DataFrame:
 		# initialize dataframe columns
-		_df = pd.DataFrame(columns=ExcelDataFrame.COLUMNS)
-		print(_df)
+		_df = pd.DataFrame(columns=self.__class__.COLUMNS)
 		# read the data
-		_df = pd.read_excel(self._path, sheet_name=ExcelDataFrame.SHEET,\
-			skiprows=ExcelDataFrame.SKIP)
-		print(_df)
+		_df = pd.read_excel(self._path, sheet_name=self.__class__.SHEET,\
+			skiprows=self.__class__.SKIP)
 		# drop any unneccessary columns
 		if ExcelDataFrame._isDroppingColumns():
-			_df = _df.drop(columns=ExcelDataFrame.DROP)
-		print(_df)
+			_df = _df.drop(columns=self.__class__.DROP)
 		# sort the dataframe
 		if ExcelDataFrame._isSortingColumns():
-			_df = _df.sort_values(by=ExcelDataFrame.SORT)
-		print(_df)
+			_df = _df.sort_values(by=self.__class__.SORT, ascending=True)
+
+		self._df = _df # assign dataframe
 		
-		return ExcelDataFrame._cleanup(_df)
+		return self.__class__._cleanup(self._df)
 
 	@staticmethod
 	@abstractmethod
@@ -90,3 +87,5 @@ class ExcelDataFrame(ABC):
 		"""
 		return len(cls.SORT) > 0
 	
+	def __str__(self):
+		print(self._def.to_string(index=False))
