@@ -11,3 +11,6 @@ from .reclass_all import ReclassAllStrategy
 from .reclass_maint import ReclassMaintenanceStrategy
 from .reclass_srv import ReclassServiceableStrategy
 from .reclass_srv_maint import ReclassServiceableMaintenanceStrategy
+
+__all__ = ["ReclassAllStrategy", "ReclassMaintenanceStrategy", 
+    "ReclassServiceableStrategy", "ReclassServiceableMaintenanceStrategy"]
