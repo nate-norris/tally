@@ -15,6 +15,10 @@ from report_strategy.abstract_report import AbsReportStrategy
 from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from report_strategy._outputs import StrategyOutput
+
 class SLPDecisionStrategy(AbsReportStrategy):
 	###########################################################################
 	# SLP decisions pie chart                                                 #
@@ -23,7 +27,19 @@ class SLPDecisionStrategy(AbsReportStrategy):
 	# Decisions without a value are removed from the chart                    #
 	###########################################################################
 
-	def generate(self, id_, mm, mp, header, x_list):
+	def generate(self, year_labels: tuple[str], dataframes: 
+		tuple[pd.DataFrame]) -> StrategyOutput:
+		""" ABSTRACT METHOD
+		Implement for specific strategy report generation.
+
+		:param year_labels: Years selected for this report.
+		:type year_labels: tuple[str]
+		:param dataframes: DataFrames from metrics master to perform needed calculations.
+		:type dataframes: tuple[pd.DataFrame]
+		:return: DataFrame and Figure needed for metric outputs.
+		:rtype: StrategyOutput
+		"""
+		return
 
 		# FY, SLP Decision, Report ID, 
 		output = {'FY':list(), 'SLP_Evaluation':list(), 'Report_ID':list()}

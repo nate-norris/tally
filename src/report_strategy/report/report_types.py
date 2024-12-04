@@ -8,13 +8,18 @@ Created on 21 Feb 2024
 planned vs executed reports by report type
 5 year plan provides 'planned' reports
 """
-
+from __future__ import annotations
 import matplotlib.pyplot as plt
 
 from report_strategy.abstract_report import AbsReportStrategy
 from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
 from .report import Report
+
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    import pandas as pd
+    from report_strategy._outputs import StrategyOutput
 
 class ReportTypesStrategy(AbsReportStrategy, Report):
     ###########################################################################
@@ -31,7 +36,19 @@ class ReportTypesStrategy(AbsReportStrategy, Report):
     #       Ro or SLP                                                         #
     ###########################################################################
 
-    def generate(self, id_, mm, mp, header, x_list):
+    def generate(self, year_labels: tuple[str], dataframes: 
+        tuple[pd.DataFrame]) -> StrategyOutput:
+        """ ABSTRACT METHOD
+        Implement for specific strategy report generation.
+
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :type dataframes: tuple[pd.DataFrame]
+        :return: DataFrame and Figure needed for metric outputs.
+        :rtype: StrategyOutput
+        """
+        return
 
         #types and dodics by FY
         

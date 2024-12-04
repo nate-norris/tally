@@ -10,6 +10,10 @@ from lib.graph import GraphColors
 from report_strategy._outputs._enum_yearlabels import YearLabels
 from .dodic import Dodic
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from report_strategy._outputs import StrategyOutput
+
 class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
     ###########################################################################
     # Examines all unique dodics planned in each FY as a percentage of all    #
@@ -29,8 +33,20 @@ class DodicsPercentageStrategy(AbsReportStrategy, Dodic):
     #   DodicsPercentageWithAdditionalStrategy will use the 'additional'      #
     #   data feature.                                                         #
     ###########################################################################
+    def generate(self, year_labels: tuple[str], dataframes: 
+        tuple[pd.DataFrame], with_additional=False) -> StrategyOutput:
+        """ ABSTRACT METHOD
+        Implement for specific strategy report generation.
 
-    def generate(self, id_, mm, mp, header, x_list, with_additional=False):
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :type dataframes: tuple[pd.DataFrame]
+        :return: DataFrame and Figure needed for metric outputs.
+        :rtype: StrategyOutput
+        """
+        return
+    # def generate(self, id_, mm, mp, header, x_list, with_additional=False):
 
         def getDodicsCount(fy_dodics):
             ''' get the count of all unique dodics. will be used to

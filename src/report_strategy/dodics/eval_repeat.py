@@ -7,6 +7,10 @@ from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
 from .dodic import Dodic
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from report_strategy._outputs import StrategyOutput
+
 class NumDodicsEvaluatedRepeatedStrategy(AbsReportStrategy, Dodic):
     ###########################################################################
     # count the number of dodics evaluated and repeated within a given FY     #
@@ -14,7 +18,19 @@ class NumDodicsEvaluatedRepeatedStrategy(AbsReportStrategy, Dodic):
     #       given an Ro/SLP or is covered in any other way                    #
     # currently will count dodics that repeat multiple times                  #
     ###########################################################################
-    def generate(self, id_, mm, mp, header, x_list):
+    def generate(self, year_labels: tuple[str], dataframes: 
+        tuple[pd.DataFrame]) -> StrategyOutput:
+        """ ABSTRACT METHOD
+        Implement for specific strategy report generation.
+
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :type dataframes: tuple[pd.DataFrame]
+        :return: DataFrame and Figure needed for metric outputs.
+        :rtype: StrategyOutput
+        """
+        return
         colors = GraphColors.getColors(2)
         
         # set length of new and repeated dodics by FY

@@ -9,6 +9,10 @@ from lib.graph import GraphColors
 from report_strategy._outputs._enum_yearlabels import YearLabels
 from .dodic import Dodic
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from report_strategy._outputs import StrategyOutput
+
 class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
     ###########################################################################
     # split by current FY to show progress that has been made with            #
@@ -27,7 +31,19 @@ class DodicsEvaluatedVsPlannedStrategy(AbsReportStrategy, Dodic):
     #   that are in the present can still count their DODIC coverage progress #
     ###########################################################################
 
-    def generate(self, id_, mm, mp, header, x_list):
+    def generate(self, year_labels: tuple[str], dataframes: 
+        tuple[pd.DataFrame]) -> StrategyOutput:
+        """ ABSTRACT METHOD
+        Implement for specific strategy report generation.
+
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :type dataframes: tuple[pd.DataFrame]
+        :return: DataFrame and Figure needed for metric outputs.
+        :rtype: StrategyOutput
+        """
+        return
 
         # colors
         colors = GraphColors.getColors(3)

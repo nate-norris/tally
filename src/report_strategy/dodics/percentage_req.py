@@ -8,12 +8,27 @@ from lib.graph import GraphColors
 from report_strategy._outputs._enum_yearlabels import YearLabels
 from .dodic import Dodic
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from report_strategy._outputs import StrategyOutput
+
 class DodicsPercentageRequiredStrategy(AbsReportStrategy, Dodic):
     #############################################################################
     # Calculates DODIC coverage based off total DODICS in ESED requirements     #
     #############################################################################
+    def generate(self, year_labels: tuple[str], dataframes: 
+        tuple[pd.DataFrame]) -> StrategyOutput:
+        """ ABSTRACT METHOD
+        Implement for specific strategy report generation.
 
-    def generate(self, id_, mm, mp, header, x_list):
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :type dataframes: tuple[pd.DataFrame]
+        :return: DataFrame and Figure needed for metric outputs.
+        :rtype: StrategyOutput
+        """
+        return
 
         def getDodicCoverageData(master, presets, fy_list):
             ''' retrieve all data for dodic coverage for graphs and output

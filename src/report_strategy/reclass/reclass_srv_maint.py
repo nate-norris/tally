@@ -18,13 +18,28 @@ from lib.graph import FigureHelper as fh
 from lib.graph import GraphColors
 from .reclass import Reclass
 
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from report_strategy._outputs import StrategyOutput
+
 class ReclassServiceableMaintenanceStrategy(AbsReportStrategy, Reclass):
     ###########################################################################
     # reclassification of DODICs including serviceable, and maintenance       #
     # cost calculated is serviceable assets * unit cost                       #
     ###########################################################################
-    
-    def generate(self, id_, mm, mp, header, x_list):
+    def generate(self, year_labels: tuple[str], dataframes: 
+        tuple[pd.DataFrame]) -> StrategyOutput:
+        """ ABSTRACT METHOD
+        Implement for specific strategy report generation.
+
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :type dataframes: tuple[pd.DataFrame]
+        :return: DataFrame and Figure needed for metric outputs.
+        :rtype: StrategyOutput
+        """
+        return
 
         category_keys = ['serviceable', 'maintenance']
         colors = GraphColors.getColors(len(category_keys))
