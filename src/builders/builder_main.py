@@ -25,6 +25,7 @@ from lib.tk_scrolling_table import TableSettings
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
 	from lib.tk_scrolling_table import ScrollingTable
+	from widgets import SelectionsDict
 
 class MainBuilder(AbsFrameBuilder):
 	__slots__ = ("generator", "master_path", "frame", "table")
@@ -63,8 +64,10 @@ class MainBuilder(AbsFrameBuilder):
 				wrap_indexes=(0, 1,))
 			self.table = ReportSelectionTable(parent, settings)
 			for report_member in Report.allReports():
-				self.table.addRow(report_member.report_num, report_member.title,
-					report_member.description)
+				self.table.addRow(report_member.title, 
+					report_member.description, report_member.default_include, 
+					row_key=report_member.report_num)
+				break #TODO working dont need to constantly rerender gui
 
 		# tally icon vars
 		tal_p = 10
@@ -167,7 +170,7 @@ class MainBuilder(AbsFrameBuilder):
 			height=1,
 			font=self.fonts.get("FONT14"),
 		)
-		generate_button.configure(command=self.generateReports)
+		generate_button.configure(command=self._initiateGenerator)
 		generate_button.pack(side=tk.RIGHT, anchor="s", padx=(0, 20))
 
 	def _setMasterFile(self):
@@ -186,72 +189,91 @@ class MainBuilder(AbsFrameBuilder):
 		as needed after completion.
 		"""
 		self.generator.destroy()
-		#TODO remove fonts shouldnt be needed
-		self.generator = ReportGeneratorModal(self.root, self._refreshGenerator, self.fonts)
+		self.generator = ReportGeneratorModal(self.root, 
+			self._refreshGenerator, self.fonts)
 
-	def generateReports(self):
-		"""setup for user selections in generating reports
-		will pass a directory path to master and a dictionary of report ids
-				to fy lists when completed
-		calls generator.ReportGenerator to complete execution
-		"""
+	def _initiateGenerator(self):
+		current_selection_dict: SelectionsDict = self.table.includedSelections()
 
-		def getAlteredTitle(t):
-			"""remove all characters not allowed in pdf title, jpegs, excel sheets
-			Param:
-					t - (str) title
-			Returns:
-					(str) with all problematic characters removed
-			"""
-
-			# replace all characters not allowed
-			bad_chars = ["*", "?", "/", "\\", "[", "]"]
-			for char in bad_chars:
-				t = t.replace(char, "")
-			t = t.replace(":", "\uA789")  # replace with printable colon
-
-			return t
-
-		out = list()  # all info for creating reports and supporting data
-		# data = [id_, start, end, end_menu, f4_1, var1, var2, title, description]
-		for report_id, data in self.table.selections.items():
-			if data[5].get() == True:  # include report
-				# create list of fys for report
-				start = int(data[1].get()[2:4])
-				end_sel = data[2].get()
-				if end_sel != "N/A":
-					end = int(end_sel[2:4])  # going span of fy
-				else:
-					end = start  # only covering single year
-
-				fy_list = list()
-				for i in range(start, end + 1):  # include last FY
-					fy_list.append("FY" + str(i))
-
-				# [id, title, description]
-				header = [report_id, getAlteredTitle(data[7]), data[8]]
-
-				# split up reports if desired
-				if data[6].get() == True:
-					for fy in fy_list:
-						fl = [
-							fy,
-						]  # list of single fy
-						out.append({"id": report_id, "fys": fl, "header": header})
-				else:
-					out.append({"id": report_id, "fys": fy_list, "header": header})
+		if not current_selection_dict:
+			MessageBox(self.root).display("Error", "Please make a report selection.", "warning")
+			return
 
 		if self.master_path.get() == "":
-			message = "Please select the most recent metrics master file."
-			MessageBox(self.root).display('Error', message, 'warning')
+			MessageBox(self.root).display("Error", "Please select the most recent metrics master file.", "warning")
 			return
-		elif len(out) == 0:
-			message = 'Please make a report selection in the "Include" column.'
-			MessageBox(self.root).display('Error', message, 'warning')
-			return
-		else:
-			self.generator.unhide()
-			self.generator.generate(self.master_path.get(), out)
+
+		# Proceed with the generation
+		selected_reports: list[Report] = \
+			Report.getReportsByIDs(current_selection_dict.keys())
+		self.generator.produceOutputs(self.master_path.get(), selected_reports,\
+			current_selection_dict)
+		
+
+	# def generateReports(self):
+	# TODO remove once implement title cleanup
+	# 	"""setup for user selections in generating reports
+	# 	will pass a directory path to master and a dictionary of report ids
+	# 			to fy lists when completed
+	# 	calls generator.ReportGenerator to complete execution
+	# 	"""
+
+	# 	def getAlteredTitle(t):
+	# 		"""remove all characters not allowed in pdf title, jpegs, excel sheets
+	# 		Param:
+	# 				t - (str) title
+	# 		Returns:
+	# 				(str) with all problematic characters removed
+	# 		"""
+
+	# 		# replace all characters not allowed
+	# 		bad_chars = ["*", "?", "/", "\\", "[", "]"]
+	# 		for char in bad_chars:
+	# 			t = t.replace(char, "")
+	# 		t = t.replace(":", "\uA789")  # replace with printable colon
+
+	# 		return t
+
+	# 	out = list()  # all info for creating reports and supporting data
+	# 	# data = [id_, start, end, end_menu, f4_1, var1, var2, title, description]
+	# 	for report_id, data in self.table.selections.items():
+	# 		if data[5].get() == True:  # include report
+	# 			# create list of fys for report
+	# 			start = int(data[1].get()[2:4])
+	# 			end_sel = data[2].get()
+	# 			if end_sel != "N/A":
+	# 				end = int(end_sel[2:4])  # going span of fy
+	# 			else:
+	# 				end = start  # only covering single year
+
+	# 			fy_list = list()
+	# 			for i in range(start, end + 1):  # include last FY
+	# 				fy_list.append("FY" + str(i))
+
+	# 			# [id, title, description]
+	# 			header = [report_id, getAlteredTitle(data[7]), data[8]]
+
+	# 			# split up reports if desired
+	# 			if data[6].get() == True:
+	# 				for fy in fy_list:
+	# 					fl = [
+	# 						fy,
+	# 					]  # list of single fy
+	# 					out.append({"id": report_id, "fys": fl, "header": header})
+	# 			else:
+	# 				out.append({"id": report_id, "fys": fy_list, "header": header})
+
+	# 	if self.master_path.get() == "":
+	# 		message = "Please select the most recent metrics master file."
+	# 		MessageBox(self.root).display('Error', message, 'warning')
+	# 		return
+	# 	elif len(out) == 0:
+	# 		message = 'Please make a report selection in the "Include" column.'
+	# 		MessageBox(self.root).display('Error', message, 'warning')
+	# 		return
+	# 	else:
+	# 		self.generator.unhide()
+	# 		self.generator.generate(self.master_path.get(), out)
 
 	def cleanup(self):
 		"""ABSTRACT METHOD
