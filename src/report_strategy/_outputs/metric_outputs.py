@@ -36,7 +36,6 @@ class MetricOutputs:
 		# add datetime stamp to path
 		base_path = FileUtils.joinPath(base_path, DateUtils.dateTimeString())
 		FileUtils.makePath(base_path) #make base off report output
-
 		# make jpeg path
 		self._jpg_path: str = FileUtils.makePath(FileUtils.joinPath(base_path, 
 			MetricOutputs.JPEG_DIR))
@@ -92,12 +91,10 @@ class MetricOutputs:
 			figs - (list) of matplotlib.figure.Figure
 			headers - (list) for report heading [id, title, description]
 		'''
-
-		for i in range(0, len(figs)):
-			name = headers[i][1]
-			fig = figs[i]
+		for i, fig in enumerate(figs):
 			if fig == None:
 				continue
+			name = headers[i][1]
 			jpg_name = str(counts[i])+"_"+name+".jpg"
 			fig.savefig(FileUtils.joinPath(self._jpg_path, jpg_name))
 
