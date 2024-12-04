@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .abstract_report import AbsReportStrategy
     import pandas as pd
-    from ._outputs._data_output import StrategyOutput
+    from ._outputs import StrategyOutput
 class ReportContext:
     
     def __init__(self, strategy: AbsReportStrategy):
