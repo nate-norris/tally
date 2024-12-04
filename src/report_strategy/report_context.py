@@ -15,6 +15,7 @@ if TYPE_CHECKING:
     import pandas as pd
     from ._outputs._data_output import StrategyOutput
 class ReportContext:
+    
     def __init__(self, strategy: AbsReportStrategy):
         """ Set the strategy that will be used within this context
 
