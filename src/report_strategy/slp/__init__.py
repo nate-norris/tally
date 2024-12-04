@@ -15,3 +15,10 @@ from .serviceable_val import SLPAllServiceableValueStrategy
 from .serviceable_vs_total_val import SLPAllServiceableVsTotalValueStrategy
 from .total_val import SLPAllTotalValueStrategy
 from .unhealthy_val import SLPIdentifiedUnhealthyStrategy
+
+__all__ = ["SLPProcurementDefermentOffAssetsStrategy", 
+    "SLPProcurementDefermentOriginalStrategy", 
+    "SLPProcurementDefermentYearExtensionStrategy",
+    "SLPDecisionStrategy", "SLPAllServiceableValueStrategy", 
+    "SLPAllServiceableVsTotalValueStrategy", 
+    "SLPAllTotalValueStrategy", "SLPIdentifiedUnhealthyStrategy"]
