@@ -16,7 +16,7 @@ from lib.graph import applyMatplotlibStyles
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     import pandas as pd
-    from ._outputs._data_output import StrategyOutput
+    from ._outputs import StrategyOutput
 
 class AbsReportStrategy(ABC):
 
