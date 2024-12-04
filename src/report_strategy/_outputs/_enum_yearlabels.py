@@ -108,7 +108,7 @@ class YearLabels(IntEnum):
 		return cls.standardLabels()[-5:]
 	
 	@classmethod
-	def fromRangeLabels(cls, start: str, end: str) -> tuple:
+	def fromRangeLabels(cls, start: str, end: str) -> tuple[str]:
 		""" Get labels based off start and end values. 
 
 		:param start: The start value in the YearLabels
