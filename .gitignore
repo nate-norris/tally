@@ -10,4 +10,5 @@ _packaged/**
 .coverage
 .DS_Store
 bin/frozen/**
+*.joblib
 todo.txt
