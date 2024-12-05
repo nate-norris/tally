@@ -23,10 +23,10 @@ from file_access import StrategyToSheetManager
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
-	# import pandas as pd
+	import pandas as pd
 	from lib.gui import Root, TkFonts
 	from widgets import SelectionsDict, CurrentSelections
-	from report_strategy import Output
+	from report_strategy import StrategyOutput
 
 class ReportGeneratorModal:
 
@@ -156,10 +156,9 @@ class ReportGeneratorModal:
 				current_selection.start.get(), current_selection.end.get()
 			)
 			# get needed dataframes for this strategy
-			df_args = sheet_manager.getDataFramesByStrategy(report.strategy)
+			df_args: tuple[pd.DataFrame] = sheet_manager.getDataFramesByStrategy(report.strategy)
 			# call the render of the strategy
-			#TODO create return object
-			output: Output = ReportContext(report.strategy).render(labels, df_args)
+			output: StrategyOutput = ReportContext(report.strategy).render(labels, df_args)
 
 			# update progress bar to new percentage
 			start_progress += percentage_increase
