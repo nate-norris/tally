@@ -48,7 +48,6 @@ class TestTable(ScrollingTable):
 		reference. Widget with heighest height for height update reference.
 		:rtype: Tuple[Widgets, Bindings|None, AnyWidget]
 		"""
-		# print('add row private')
 		a1, a2, a3, a4, a5 = args 
 		l1 = tk.Label(row_frame, text=str(a1), bg=self.current_bg)
 		l1.grid(row=0, column=0, sticky='nsew')
