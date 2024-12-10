@@ -13,7 +13,7 @@ from __future__ import annotations
 import pandas as pd
 
 from report_strategy.abstract_report import AbsReportStrategy
-from report_strategy import StrategyOutput
+from report_strategy._outputs._data_output import StrategyOutput
 
 class CostComparisonStrategy(AbsReportStrategy):
 
@@ -30,24 +30,27 @@ class CostComparisonStrategy(AbsReportStrategy):
         :rtype: StrategyOutput
         """
         eval_df, cost_df = dataframes # unpack used dataframes
-        
+
         # custom dataframe needed for this strategy
         eval_df_copy = eval_df[["Year_indv", "ID_indv", "DODIC", "Strata", 
             "Cost_indv"]].copy()
-        # Year Project_ID DODIC Strata Cost_Report
+        #remove not needed year rows
+        eval_df_copy = eval_df_copy[eval_df_copy["Year_indv"].isin(year_labels)]
+        # align pricing from cost_df dataframe to eval_df_copy
+        #   shows current 0T pricing
         eval_df_copy = eval_df_copy.merge(cost_df[["DODIC", "Price"]], 
             on="DODIC", how="left")
-        # Fill missing values in 'ColumnB' with a default value
+        # Fill missing values with a default value of 0
         eval_df_copy['Price'] = eval_df_copy['Price'].fillna(0)
+        # determine if above or below 10 percent threshold
+        eval_df_copy["Price_Off_10%"] = eval_df_copy.apply(lambda x: 
+            "NA" if x["Price"]==0.00  else 
+            "YES" if ((x["Cost_indv"]<=x["Price"]-(x["Price"]*.1)) or 
+            (x["Cost_indv"] >=x["Price"]+(x["Price"]*.1))) 
+            else "NO", axis=1)
         # rename columns
         eval_df_copy.rename(columns={"Year_indv": "Year", "ID_indv": 
             "Project_ID", "Cost_indv": "Cost_Report", "Price": "0T_Price"}, 
             inplace=True)
-        # determine if above or below 10 percent threshold
-        eval_df_copy["Price_Off_10%"] = eval_df_copy.apply(lambda x: 
-            "NA" if x["0T_Price"]==0.00  else 
-            "YES" if ((x["Cost_Report"]<=x["Price"]-(x["Price"]*.1)) or 
-            (x["Cost_Report"] >=x["Price"]+(x["Price"]*.1))) 
-            else "NO", axis=1)
-
+    
         return StrategyOutput(eval_df_copy, None) # no figure
