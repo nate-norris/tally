@@ -20,7 +20,7 @@ class ExcelDataFrame(ABC):
 
 	SHEET: str = None #sheet name
 	COLUMNS: tuple = () #all column names
-	DROP: tuple = () # drop columns
+	DROP: list = [] # drop columns
 	SORT: tuple = () # column names to sort by
 	SKIP: tuple = ()
 
@@ -32,7 +32,8 @@ class ExcelDataFrame(ABC):
 		:raises ValueError: class not properly implementing COLUMNS or SHEET
 		"""
 		if len(self.__class__.COLUMNS)==0 or \
-			self.__class__.SHEET is None:
+			self.__class__.SHEET is None or \
+			self.__class__.DROP is tuple:
 			raise ValueError
 		self._path: str = path
 		self._dataframe: pd.DataFrame = None
