@@ -10,7 +10,7 @@ Created on 4 Dec 2024
 :license: BSD 3-Clause
 """
 from __future__ import annotations
-from enum import Enum
+from enum import Enum, StrEnum
 
 # alias to align back to base condition code as value
 ALIASES = {
@@ -19,8 +19,16 @@ ALIASES = {
     "B-Training": "B-Restricted",
 }
 
+# overarching categories for each condition code
+class ConditionCategory(StrEnum):
+    SERVICEABLE: str = "Serviceable"
+    UNSERVICEABLE: str = "Unserviceable"
+    INSPECTION: str = "Inspection"
+    MAINTENANCE: str = "Maintenance"
+
 class ConditionCode(Enum):
 
+    # individual condition codes
     A: str = "A-Issuable"
     B: str = "B-Restricted"
     C: str = "C-Priority Issue"
@@ -72,12 +80,12 @@ class ConditionCode(Enum):
         """
         resolved = cls._fromAlias(code).value
         if resolved in cls.SERVICEABLE.value:
-            return "Serviceable"
+            return ConditionCategory.SERVICEABLE.value
         elif resolved in cls.UNSERVICEABLE.value:
-            return "Unserviceable"
+            return ConditionCategory.UNSERVICEABLE.value
         elif resolved in cls.INSPECTION.value:
-            return "Inspection"
+            return ConditionCategory.INSPECTION.value
         elif resolved in cls.MAINTENANCE.value:
-            return "Maintenance"
+            return ConditionCategory.MAINTENANCE.value
         else: 
             raise ValueError("Improper condition code supplied.")
