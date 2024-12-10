@@ -12,3 +12,4 @@ _packaged/**
 bin/frozen/**
 *.joblib
 todo.txt
+tests/temp_test.py
