@@ -1,5 +1,7 @@
 """
 Service Code categories for ammunition.
+Will return proper catagorization based off provide condition code or any
+known aliases.
 
 Created on 4 Dec 2024
 
@@ -7,6 +9,7 @@ Created on 4 Dec 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
+from __future__ import annotations
 from enum import Enum
 
 # alias to align back to base condition code as value
@@ -21,7 +24,7 @@ class ConditionCode(Enum):
     A: str = "A-Issuable"
     B: str = "B-Restricted"
     C: str = "C-Priority Issue"
-    D: str = "D-Test/Modif"
+    D: str = "D-Test/Modif."
     E: str = "E-Limited Restoration"
     F: str = "F-Repairable"
     G: str = "G-Incmplt"
@@ -35,21 +38,21 @@ class ConditionCode(Enum):
     
     # sets containing alignment to condition code type
     SERVICEABLE: set = {"A-Issuable", "B-Restricted", "C-Priority Issue", 
-        "D-Test/Modif", "N-Emergency"}
+        "D-Test/Modif.", "N-Emergency"}
     UNSERVICEABLE: set = {"H-Condemned", "P-Reclamation", "V-Waste"}
     INSPECTION: set = {"J-In Stock", "L-Litigation"}
     MAINTENANCE: set = {"M-In Work", "E-Limited Restoration", "F-Repairable", 
         "G-Incmplt"}
 
     @classmethod
-    def _fromAlias(cls, alias: str) -> str:
+    def _fromAlias(cls, alias: str) -> ConditionCode:
         """ Resolve an alias or result to primary name of the condition code.
 
         :param alias: Alias aligning to condition code
         :type alias: str
         :raises ValueError: No value within class Enum for alias.
-        :return: Base Enum
-        :rtype: str
+        :return: specific base code enum from str including aliases.
+        :rtype: ConditionCode
         """        
         value = ALIASES.get(alias, alias)  # Fallback to alias as name
         try:
@@ -61,10 +64,10 @@ class ConditionCode(Enum):
     def getCategory(cls, code: str) -> str:
         """Category of condition code as saved in sets
 
-        :param code: code to retrieve category from
+        :param code: code to retrieve category from enum.
         :type code: str
         :raises ValueError: No code available or no category for code.
-        :return: _description_
+        :return: Determined category type for the condition code.
         :rtype: str
         """
         resolved = cls._fromAlias(code).value
