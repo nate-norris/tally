@@ -23,7 +23,7 @@ class GraphColors(StrEnum):
     CYAN = "#2DE3E6"
     
     @staticmethod
-    def getColors(count: int) -> list[str]:
+    def getColors(count: int) -> tuple[str]:
         """ Retrieve a list of colors from the enum starting from the first
         available color.
 
@@ -31,9 +31,9 @@ class GraphColors(StrEnum):
         :type count: int
         :raises ValueError: count exceeds the colors available.
         :return: A list of hex color values
-        :rtype: list[str]
+        :rtype: tuple[str]
         """
         colors = list(GraphColors)
         if count > len(colors):
             raise ValueError(f"Requested {count} colors, but only {len(colors)} are available.")
-        return [color.value for color in colors[:count]]
+        return tuple([color.value for color in colors[:count]])
