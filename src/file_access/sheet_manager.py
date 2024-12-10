@@ -52,7 +52,12 @@ class StrategyToSheetManager:
 		:return: all DataFrames for strategy arguments
 		:rtype: tuple[pd.DataFrame]
 		"""
+		# strategy_type = type(strategy)
+		#TODO once built out see if you want this or dict or other implementation
+		#	possibly enum with strategy mapping
 		if strategy is CostComparisonStrategy:
 			return (self._eval_df, self._cost_df)
+		elif strategy is ReclassServiceableStrategy:
+			return (self._reclass_df, )
 		else:
 			return ()
