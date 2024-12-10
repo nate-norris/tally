@@ -22,8 +22,39 @@ import matplotlib.pyplot as plt
 # format numbers for user view, return graph colors, add graph  #
 #   labels, table objects, etc                                  #
 #################################################################
+#TODO go through this entire class and fix
 
 class FigureHelper:
+
+    @staticmethod
+    def generateSummarizedPlotDataFrame(x_axis_column: str, y_axis_column: str, 
+        sum_column: str, seek_df: pd.DataFrame) -> pd.DataFrame:
+        """ Generate a summary DataFrame based off the supplied one. Will
+        swap axis based off provied ones and gain a summed total of the
+        specified column.
+
+        :param x_axis_column: Column name for x axis alignment
+        :type x_axis_column: str
+        :param y_axis_column: Column name for y axis alignment
+        :type y_axis_column: str
+        :param sum_column: Column name to generate sum of
+        :type sum_column: str
+        :param seek_df: Provided DataFrame to generate summary from
+        :type seek_df: pd.DataFrame
+        :return: Summarized DataFrame with new axis alignment.
+        :rtype: pd.DataFrame
+        """
+        # group x and y provided columns into a table with a summarized column
+        result_df = seek_df.groupby([y_axis_column, x_axis_column], as_index=False)[sum_column].sum()
+        # reorganize table where y and x axis are aligned in a new table
+        pivot_df = result_df.pivot(index=y_axis_column, columns=x_axis_column, values=sum_column)
+        # add indexes
+        pivot_df = pivot_df.reset_index()
+        # remove index label
+        pivot_df.columns.name = None
+        # set any missing values
+        pivot_df = pivot_df.fillna(0)
+        return pivot_df
 
     def addThousandSeparators(number):
         ''' adds thousand place comma separators
@@ -116,6 +147,7 @@ class FigureHelper:
                         textcoords="offset points",
                         ha='center', va='bottom', fontsize=font)
             index += 1
+
 
     def getXInitial(category_keys, x_list, initial=0):
         ''' initial values for x axes rectangles
