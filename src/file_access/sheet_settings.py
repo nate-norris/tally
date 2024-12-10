@@ -28,7 +28,7 @@ class ReportSheet(ExcelDataFrame):
 	SHEET: str = "Report"
 	COLUMNS: tuple = ("Year", "ID_report", "DODIC(s)", "Description", 
 				  "Type", "Phase", "Due", "Published/Executed")
-	DROP: tuple = ("FY_main",) #TODO just get rid of column
+	DROP: list = ["FY_main",] #TODO just get rid of column
 	
 	@staticmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
@@ -82,10 +82,10 @@ class ReclassSheet(ExcelDataFrame):
 	"Reclass" tab.
 	"""
 	SHEET: str = "Reclass"
-	COLUMNS: tuple = ("Year_rcl", "ID_rcl", "DODIC_rcl", "Cost_rcl", 
-		"Cost2_rcl", "Initial_CC", "Recommended_CC", "Assets_Affected", 
+	COLUMNS: tuple = ("Year", "ID", "DODIC", "Cost", 
+		"Cost_Manual", "Initial_CC", "Recommended_CC", "Assets_Affected", 
 		"Description")
-	DROP: tuple = ("Description")
+	DROP: list = ["Description", ] #TODO ensure works
 	
 	@staticmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
@@ -99,7 +99,10 @@ class ReclassSheet(ExcelDataFrame):
 		:return: cleaned dataframe
 		:rtype: pd.DataFrame
 		"""
-		df = df[(df['Year_rcl'].notna())]
+		df = df[(df['Year'].notna())]
+		# in case assets were calculated from percentage and resulted in
+		# 	a float convert to int
+		df["Assets_Affected"] = df["Assets_Affected"].astype(int)
 		#self._reclass['FY_rcl'] = self._reclass['FY_rcl'].astype(int)
 		#TODO remove FY2_rcl
 		return df
