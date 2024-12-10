@@ -47,8 +47,8 @@ class Report(Enum):
         "(J,L), maintenance: (M,E,F,G)"))
     RECLASS_SERVICE = (
         2,
-        reclass.ReclassServiceableStrategy(),
-        False,
+        reclass.ReclassServiceableStrategy,
+        True, #False
         "Serviceable Reclass Affecting Serviceable Assets",
         ("Serviceable reclassifications and the value of serviceable assets "
          "that have been affected by the decision. The value is calculated as"
@@ -58,7 +58,7 @@ class Report(Enum):
          " (A,B,C,D,N)"))
     RECLASS_MAINT = (
         3,
-        reclass.ReclassMaintenanceStrategy(),
+        reclass.ReclassMaintenanceStrategy,
         False,
         "Maintenance Reclass Affecting Serviceable Assets",
         ("Maintenance reclassifications and the value of serviceable assets "
@@ -69,7 +69,7 @@ class Report(Enum):
         "maintenance: (M,E,F,G)"))
     RECLASS_SERVICE_MAINT = (
         4,
-        reclass.ReclassServiceableMaintenanceStrategy(),
+        reclass.ReclassServiceableMaintenanceStrategy,
         False,
         ("Reclass Decisions (Serviceable, Maintenance) Affecting Serviceable"
         " Assets"),
@@ -83,7 +83,7 @@ class Report(Enum):
     # report metrics
     REPORT_NUM = (
          5,
-        report.ReportNumberStrategy(),
+        report.ReportNumberStrategy,
         False,
         "Assessments Funded vs. Executed",
         ("Total reports completed in FY against planned and funded reports for"
@@ -92,7 +92,7 @@ class Report(Enum):
         "number planned."))
     REPORT_TYPES = (
         6,
-        report.ReportTypesStrategy(),
+        report.ReportTypesStrategy,
         False,
         "Assessments Funded vs. Executed By Type",
         ("Total reports completed in FY against planned and funded reports "
@@ -101,7 +101,7 @@ class Report(Enum):
         "it will be seen as an Ro/SLP Report."))
     REPORT_PLAN_FUND_EXEC = (
         7,
-        report.ReportPlannedVsFundedVsExecutedStrategy(),
+        report.ReportPlannedVsFundedVsExecutedStrategy,
         True,
         "Assessments Planned vs. Funded vs. Executed",
         ("Planned reports vs funded reports vs executed reports for an FY."
@@ -112,7 +112,7 @@ class Report(Enum):
     #SLP metrics
     SLP_DECISIONS = (
         8,
-        slp.SLPDecisionStrategy(),
+        slp.SLPDecisionStrategy,
         True,
         "SLP Decisions Percentage",
         ("A pie chart of all past SLP decisions. Select the range you want to "
@@ -122,35 +122,35 @@ class Report(Enum):
         "will be included in supporting data but not in the chart."))
     SLP_SERVICE = (
         9,
-        slp.SLPAllServiceableValueStrategy(),
+        slp.SLPAllServiceableValueStrategy,
         False,
         "Value of Serviceable Assets Affected By SLP Decisions",
         ("SLP: servieceable assets affected by every SLP decision by FY. "
         "Cost is calculated as assets * unit cost."))
     SLP_TOTAL = (
         10,
-        slp.SLPAllTotalValueStrategy(),
+        slp.SLPAllTotalValueStrategy,
         False,
         "Value of Total Assets Affected By SLP Decisions",
         ("SLP: total assets (serviceable and unserviceable) affected by every "
         "SLP decision by FY. Cost is calculated as assets * unit cost."))
     SLP_SERVICE_TOTAL = (
         11,
-        slp.SLPAllServiceableVsTotalValueStrategy(),
+        slp.SLPAllServiceableVsTotalValueStrategy,
         True,
         "Value of Serviceable Vs. Total Assets Affected By SLP Decisions",
         ("SLP: servieceable vs total assets for every SLP decision by FY. "
         "Cost is calculated as assets * unit cost."))
     SLP_PROC_ORIG = (
         12,
-        slp.SLPProcurementDefermentOriginalStrategy(),
+        slp.SLPProcurementDefermentOriginalStrategy,
         False,
         "Procurement Deferment (original)",
         ("SLP: procurement deferement. Establish and extend SLP decisions for "
         "serviceable assets by FY. Cost is calculated as assets * unit cost."))
     SLP_PROC_YEAR = (
         13,
-        slp.SLPProcurementDefermentYearExtensionStrategy(),
+        slp.SLPProcurementDefermentYearExtensionStrategy,
         False,
         "Procurement Deferment (by year)",
         ("SLP: procurement deferement. Establish and extend SLP decisions for "
@@ -161,7 +161,7 @@ class Report(Enum):
         "will be applied for a faked prior SLP"))
     SLP_PROC_ASSETS = (
         14,
-        slp.SLPProcurementDefermentOffAssetsStrategy(),
+        slp.SLPProcurementDefermentOffAssetsStrategy,
         True,
         "Procurement Deferment (by assets)",
         ("SLP: procurement deferement. Establish and extend SLP decisions for "
@@ -171,7 +171,7 @@ class Report(Enum):
     #   fix this description
     SLP_UNHEALTHY = (
         15,
-        slp.SLPIdentifiedUnhealthyStrategy(),
+        slp.SLPIdentifiedUnhealthyStrategy,
         True,
         ("Unhealthy Assets Identified: Value of Unhealthy Serviceable "
         "Assets Revoked"),
@@ -180,14 +180,14 @@ class Report(Enum):
     # DODIC metrics
     DODIC_EVAL_REPEAT = (
         16,
-        dodics.NumDodicsEvaluatedRepeatedStrategy(),
+        dodics.NumDodicsEvaluatedRepeatedStrategy,
         True,
         "DODICs Evaluated and Repeated",
         ("Unique and repeated dodics that were evaluated by FY. DODICs that "
         "repeat multiple times within a given FY will be counted as well."))
     DODIC_EVAL_PLANNED = (
         17,
-        dodics.DodicsEvaluatedVsPlannedStrategy(),
+        dodics.DodicsEvaluatedVsPlannedStrategy,
         False,
         "DODICSs Planned Vs. Evaluated",
         ("A view on DODIC coverage. this counts dodics evaluated (planned and "
@@ -197,7 +197,7 @@ class Report(Enum):
         "FY."))
     DODIC_COVERAGE_5YR = (
         18,
-        dodics.DodicsPercentageStrategy(),
+        dodics.DodicsPercentageStrategy,
         False,
         "DODIC Coverage (5 year plans)",
         ("Coverage: percentage of dodics covered out of planned for each FY. "
@@ -210,7 +210,7 @@ class Report(Enum):
         "this graph."))
     DODIC_COVERAGE_ADD_5YR = (
         19,
-        dodics.DodicsPercentageWithAdditionalStrategy(),
+        dodics.DodicsPercentageWithAdditionalStrategy,
         True,
         "DODIC Coverage (5 year plans) with Additional",
         ("Coverage: Includes additional dodics that were not in planned "
@@ -218,7 +218,7 @@ class Report(Enum):
         "selected time frame and executed."))
     DODIC_COVERAGE_0T = (
         20,
-        dodics.DodicsPercentageRequiredStrategy(),
+        dodics.DodicsPercentageRequiredStrategy,
         False,
         "DODIC Coverage (0T requirements)",
         ("Coverage: percentage of dodics covered out of required by 0T. Shows "
