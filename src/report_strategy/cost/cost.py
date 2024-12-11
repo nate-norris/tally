@@ -29,9 +29,29 @@ class CostComparisonStrategy(AbsReportStrategy):
         :return: DataFrame and Figure needed for metric outputs.
         :rtype: StrategyOutput
         """
-        eval_df, cost_df = dataframes # unpack used dataframes
+        eval_df_copy = CostComparisonStrategy._configureOutputDataFrame(year_labels, dataframes)
+    
+        return StrategyOutput(eval_df_copy, None) # no figure
+    
+    @staticmethod
+    def _configureOutputDataFrame(year_labels: tuple[str], dataframes: \
+        tuple[pd.DataFrame]) -> pd.DataFrame:
+        """ ABSTRACT METHOD
+        Implement to configure the DataFrame that will be used for supporting
+        data for each report metric. Call within implemented generate method.
 
-        # custom dataframe needed for this strategy
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :param dataframes: Original sheet DataFrames. NOTE Original DataFrames 
+        should be copied and never modified directly to avoid issues with how 
+        different strategies access the data.
+        :type dataframes: tuple[pd.DataFrame]
+        
+        :return: The DataFrame ready for output.
+        :rtype: pd.DataFrame
+        """
+        eval_df, cost_df = dataframes # unpack used dataframes
+         # custom dataframe needed for this strategy
         eval_df_copy = eval_df[["Year_indv", "ID_indv", "DODIC", "Strata", 
             "Cost_indv"]].copy()
         #remove not needed year rows
@@ -52,5 +72,5 @@ class CostComparisonStrategy(AbsReportStrategy):
         eval_df_copy.rename(columns={"Year_indv": "Year", "ID_indv": 
             "Project_ID", "Cost_indv": "Cost_Report", "Price": "0T_Price"}, 
             inplace=True)
-    
-        return StrategyOutput(eval_df_copy, None) # no figure
+        
+        return eval_df_copy
