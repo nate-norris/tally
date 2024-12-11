@@ -13,7 +13,7 @@ Created on 16 Jan 2024
 from __future__ import annotations
 
 import pandas as pd
-from file_access.excel_df import ExcelDataFrame
+from file_access._excel_df import ExcelDataFrame
 
 """
 TODO
@@ -58,7 +58,7 @@ class EvaluationSheet(ExcelDataFrame):
 		"Ro", "Ro_Placement", "SLP_Initial", "SLP_Evaluation", "SLP", 
 		"SLP_Saved", "Planned_0T_Samples", "Tested_Samples", 
 		"Sufficient_Samples")
-	SORT: tuple = ("DODIC", "Year_indv")
+	SORT: list = ["DODIC", "Year_indv"]
 	
 	@staticmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
@@ -86,6 +86,7 @@ class ReclassSheet(ExcelDataFrame):
 		"Cost_Manual", "Initial_CC", "Recommended_CC", "Assets_Affected", 
 		"Description")
 	DROP: list = ["Description", ] #TODO ensure works
+	SORT: list = ["Year", "DODIC"]
 	
 	@staticmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
