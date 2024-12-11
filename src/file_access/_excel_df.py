@@ -21,7 +21,7 @@ class ExcelDataFrame(ABC):
 	SHEET: str = None #sheet name
 	COLUMNS: tuple = () #all column names
 	DROP: list = [] # drop columns
-	SORT: tuple = () # column names to sort by
+	SORT: list = [] # column names to sort by
 	SKIP: tuple = ()
 
 	def __init__(self, path: str):
