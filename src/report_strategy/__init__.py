@@ -8,7 +8,7 @@ Created on 16 Feb 2024
 from .abstract_report import AbsReportStrategy
 from ._enum_report import Report
 from .report_context import ReportContext
-from ._outputs._enum_yearlabels import YearLabels
+from ._enum_yearlabels import YearLabels
 from ._outputs.metric_outputs import MetricOutputs
 from ._outputs import StrategyOutput
 
