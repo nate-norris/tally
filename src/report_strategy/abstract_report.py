@@ -37,3 +37,22 @@ class AbsReportStrategy(ABC):
         :rtype: StrategyOutput
         """
         pass
+
+    @abstractmethod
+    @staticmethod
+    def _configureOutputDataFrame(df_orig: pd.DataFrame, year_labels: \
+        tuple[str]) -> pd.DataFrame:
+        """ ABSTRACT METHOD
+        Implement to configure the DataFrame that will be used for supporting
+        data for each report metric. Call within implemented generate method.
+
+        :param df_orig: Original sheet DataFrame. NOTE df_orig should be copied
+        and never modified directly to avoid issues with how different 
+        strategies access the data.
+        :type df_orig: pd.DataFrame
+        :param year_labels: Years selected for this report.
+        :type year_labels: tuple[str]
+        :return: The DataFrame ready for output.
+        :rtype: pd.DataFrame
+        """
+        pass
