@@ -38,8 +38,8 @@ class AbsReportStrategy(ABC):
         """
         pass
 
-    @abstractmethod
     @staticmethod
+    @abstractmethod
     def _configureOutputDataFrame(year_labels: tuple[str], dataframes: \
         tuple[pd.DataFrame]) -> pd.DataFrame:
         """ ABSTRACT METHOD
