@@ -11,5 +11,6 @@ _packaged/**
 .DS_Store
 bin/frozen/**
 *.joblib
+*.pkl
 todo.txt
 tests/temp_test.py
