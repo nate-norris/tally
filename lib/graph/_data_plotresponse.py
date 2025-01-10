@@ -10,7 +10,7 @@ Created on 11 Dec 2024
 """
 from __future__ import annotations
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 if TYPE_CHECKING:
 	from matplotlib.figure import Figure
 	from matplotlib.axes import Axes
@@ -19,4 +19,4 @@ if TYPE_CHECKING:
 class PlotResponse:
 	figure: Figure
 	axes: Axes
-	x_list: list # list of column axes labels
+	x_list: List[int] # list of column axes labels
