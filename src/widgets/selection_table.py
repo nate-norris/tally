@@ -132,15 +132,18 @@ class ReportSelectionTable(ScrollingTable):
 		"""
 		raise NotImplementedError
 	
-	def _updateEndYearSelectionDropdown(self, report_id: int):
+	def _updateEndYearSelectionDropdown(self, report_id: int, _: str):
 		""" Unpacks and repacks end year selections  with the new year ranges
 		after start year has been selected.
 
 		:param report_id: The id of the report. Can pull selection details in
 		CurrentSelection object.
 		:type report_id: int
+		:param _: The selected value as passed from ttk.OptionMenu. Not used
+		since selections are all stored in CurrentSelections.
+		:type _: str
 		"""
-		current_selections = self.selections[report_id]
+		current_selections: CurrentSelections = self.selections[report_id]
 
 		# all items after and including current start selected year
 		after_start_selections = ["N/A", ] + list(dropwhile(lambda x: x != 
