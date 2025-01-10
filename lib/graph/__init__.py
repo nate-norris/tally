@@ -11,5 +11,6 @@ Created on 21 Nov 2024
 from .enum_colors import GraphColors
 from .matplotlib_styles import applyMatplotlibStyles
 from .figure_helper import FigureHelper
+from ._data_plotresponse import PlotResponse
 
-__all__ = ["GraphColors", "applyMatplotlibStyles", "FigureHelper"]
+__all__ = ["GraphColors", "applyMatplotlibStyles", "FigureHelper", "PlotResponse"]
