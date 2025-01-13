@@ -48,7 +48,7 @@ class Report(Enum):
     RECLASS_SERVICE = (
         2,
         reclass.ReclassServiceableStrategy,
-        True, #False
+        False,
         "Serviceable Reclass Affecting Serviceable Assets",
         ("Serviceable reclassifications and the value of serviceable assets "
          "that have been affected by the decision. The value is calculated as"
