@@ -39,4 +39,4 @@ class ReportContext:
         :return: DataFrame and Figure needed for metric outputs.
         :rtype: StrategyOutput
         """
-        return self._strategy.generate(year_labels, dataframes)
+        return self._strategy.generate(year_labels, dataframes, title)
