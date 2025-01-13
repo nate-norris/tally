@@ -25,14 +25,17 @@ class ReportContext:
         # assign instantiated strategy and apply styling
         self._strategy = strategy() 
 
-    def render(self, year_labels: tuple[str], dataframes: tuple[pd.DataFrame]) \
-        -> StrategyOutput:
+    def render(self, year_labels: tuple[str], dataframes: tuple[pd.DataFrame], 
+        title: str) -> StrategyOutput:
         """ Call generate on current strategy.
 
         :param year_labels: Years selected for this report.
         :type year_labels: tuple[str]
-        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :param dataframes: DataFrames from metrics master to perform needed 
+            calculations.
         :type dataframes: tuple[pd.DataFrame]
+        :param title: title of this strategy
+        :type title: str
         :return: DataFrame and Figure needed for metric outputs.
         :rtype: StrategyOutput
         """
