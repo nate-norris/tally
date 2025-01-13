@@ -31,7 +31,8 @@ class AbsReportStrategy(ABC):
 
         :param year_labels: Years selected for this report.
         :type year_labels: tuple[str]
-        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :param dataframes: DataFrames from metrics master to perform needed 
+        calculations.
         :type dataframes: tuple[pd.DataFrame]
         :param title: title of this strategy
         :type title: str
