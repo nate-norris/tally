@@ -25,7 +25,7 @@ class AbsReportStrategy(ABC):
 
     @abstractmethod
     def generate(self, year_labels: tuple[str], dataframes: 
-        tuple[pd.DataFrame]) -> StrategyOutput:
+        tuple[pd.DataFrame], title: str) -> StrategyOutput:
         """ ABSTRACT METHOD
         Implement for specific strategy report generation.
 
@@ -33,6 +33,8 @@ class AbsReportStrategy(ABC):
         :type year_labels: tuple[str]
         :param dataframes: DataFrames from metrics master to perform needed calculations.
         :type dataframes: tuple[pd.DataFrame]
+        :param title: title of this strategy
+        :type title: str
         :return: DataFrame and Figure needed for metric outputs.
         :rtype: StrategyOutput
         """
@@ -52,7 +54,6 @@ class AbsReportStrategy(ABC):
         should be copied and never modified directly to avoid issues with how 
         different strategies access the data.
         :type dataframes: tuple[pd.DataFrame]
-        
         :return: The DataFrame ready for output.
         :rtype: pd.DataFrame
         """
