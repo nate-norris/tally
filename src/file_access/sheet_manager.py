@@ -57,7 +57,10 @@ class StrategyToSheetManager:
 		#	possibly enum with strategy mapping
 		if strategy is CostComparisonStrategy:
 			return (self._eval_df, self._cost_df)
-		elif strategy is ReclassServiceableStrategy:
+		elif strategy is ReclassServiceableStrategy or \
+			strategy is ReclassMaintenanceStrategy or \
+			strategy is ReclassServiceableMaintenanceStrategy or \
+			strategy is ReclassAllStrategy:
 			return (self._reclass_df, )
 		else:
 			return ()
