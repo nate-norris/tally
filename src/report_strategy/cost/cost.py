@@ -13,7 +13,7 @@ from __future__ import annotations
 import pandas as pd
 
 from report_strategy.abstract_report import AbsReportStrategy
-from report_strategy._outputs._data_output import StrategyOutput
+from report_strategy._outputs import StrategyOutput
 
 class CostComparisonStrategy(AbsReportStrategy):
 
