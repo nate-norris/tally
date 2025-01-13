@@ -18,18 +18,22 @@ from report_strategy._outputs import StrategyOutput
 class CostComparisonStrategy(AbsReportStrategy):
 
     def generate(self, year_labels: tuple[str], dataframes: 
-        tuple[pd.DataFrame]) -> StrategyOutput:
+        tuple[pd.DataFrame], title: str) -> StrategyOutput:
         """ ABSTRACT METHOD
         Implement for specific strategy report generation.
 
         :param year_labels: Years selected for this report.
         :type year_labels: tuple[str]
-        :param dataframes: DataFrames from metrics master to perform needed calculations.
+        :param dataframes: DataFrames from metrics master to perform needed 
+            calculations.
         :type dataframes: tuple[pd.DataFrame]
+        :param title: title of this strategy
+        :type title: str
         :return: DataFrame and Figure needed for metric outputs.
         :rtype: StrategyOutput
         """
-        eval_df_copy = CostComparisonStrategy._configureOutputDataFrame(year_labels, dataframes)
+        eval_df_copy = CostComparisonStrategy.\
+            _configureOutputDataFrame(year_labels, dataframes)
     
         return StrategyOutput(eval_df_copy, None) # no figure
     
