@@ -11,12 +11,13 @@ Created on 4 Dec 2024
 from __future__ import annotations
 from dataclasses import dataclass
 
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING, Optional, Union, List
 if TYPE_CHECKING:
 	import pandas as pd
 	from matplotlib.figure import Figure
 
+DataFrameOrDataFrames = Union[pd.DataFrame, List[pd.DataFrame]]
 @dataclass
 class StrategyOutput:
-	dataframe: pd.DataFrame
+	dataframe: DataFrameOrDataFrames
 	figure: Optional[Figure] = None
