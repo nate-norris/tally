@@ -61,6 +61,8 @@ class StrategyToSheetManager:
 			strategy is ReclassMaintenanceStrategy or \
 			strategy is ReclassServiceableMaintenanceStrategy or \
 			strategy is ReclassAllStrategy:
-			return (self._reclass_df, )
+			return (self._reclass_df, )	
+		elif strategy is ReportNumberStrategy:
+			return (self._report_df, self._fiveyear_df)
 		else:
 			return ()
