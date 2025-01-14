@@ -29,6 +29,7 @@ class ReportSheet(ExcelDataFrame):
 	COLUMNS: tuple = ("Year", "ID_report", "DODIC(s)", "Description", 
 				  "Type", "Phase", "Due", "Published/Executed")
 	DROP: list = ["FY_main",] #TODO just get rid of column
+	SORT: list = ["Year", "Type"]
 	
 	@staticmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
@@ -86,7 +87,7 @@ class ReclassSheet(ExcelDataFrame):
 		"Cost_Manual", "Initial_CC", "Recommended_CC", "Assets_Affected", 
 		"Description")
 	DROP: list = ["Description", ] #TODO ensure works
-	SORT: list = ["Year", "DODIC"]
+	# SORT: list = ["Year", "DODIC"]
 	
 	@staticmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
@@ -158,6 +159,7 @@ class Dodic5YearPlanSheet(ExcelDataFrame):
 	TEST_TYPES_APPROVED = ("JST", "IST", "DM", "FMI", "SI", "AAT", "SAR", "HS", 
 		"IA", "SSRA", "CO")
 	OVERWRITE_TEST = "Ro/SLP"
+	SORT: list = ["Year", "Reporting_Year"]
 
 	@staticmethod
 	def _cleanup(df: pd.DataFrame) -> pd.DataFrame:
