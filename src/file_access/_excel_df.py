@@ -40,16 +40,18 @@ class ExcelDataFrame(ABC):
 
 	@property
 	def dataframe(self) -> pd.DataFrame:
+		print('checking dataframe')
+		print(self.__class__.DROP)
 		# initialize dataframe columns
 		_df = pd.DataFrame(columns=self.__class__.COLUMNS)
 		# read the data
 		_df = pd.read_excel(self._path, sheet_name=self.__class__.SHEET,\
 			skiprows=self.__class__.SKIP)
 		# drop any unneccessary columns
-		if ExcelDataFrame._isDroppingColumns():
+		if self.__class__._isDroppingColumns():
 			_df = _df.drop(columns=self.__class__.DROP)
 		# sort the dataframe
-		if ExcelDataFrame._isSortingColumns():
+		if self.__class__._isSortingColumns():
 			_df = _df.sort_values(by=self.__class__.SORT, ascending=True)
 
 		self._df = _df # assign dataframe
