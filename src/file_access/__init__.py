@@ -7,10 +7,8 @@ Created on 30 Sept 2024
 :copyright: Expeditionary Systems Engineering Division © 2024
 :license: BSD 3-Clause
 """
-from .sheet_settings import ReportSheet, EvaluationSheet, ReclassSheet, \
-    YearBreakoutSheet, DodicsRequiredSheet, Dodic5YearPlanSheet, DodicCostsSheet
-from .sheet_manager import StrategyToSheetManager
 
-__all__ = ["StrategyToSheetManager", "ReportSheet", "EvaluationSheet", "ReclassSheet", 
-    "YearBreakoutSheet", "DodicsRequiredSheet", "Dodic5YearPlanSheet", 
-    "DodicCostsSheet"]
+from .sheet_manager import StrategyToSheetManager
+from .approved_assessments import ApprovedAssessments
+
+__all__ = ["StrategyToSheetManager", "ApprovedAssessments"]
