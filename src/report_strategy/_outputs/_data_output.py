@@ -10,14 +10,13 @@ Created on 4 Dec 2024
 """
 from __future__ import annotations
 from dataclasses import dataclass
-import pandas as pd
 
-from typing import TYPE_CHECKING, Optional, Union, List
+import pandas as pd
+from typing import TYPE_CHECKING, Optional, Dict
 if TYPE_CHECKING:
 	from matplotlib.figure import Figure
 
-DataFrameOrDataFrames = Union[pd.DataFrame, List[pd.DataFrame]]
 @dataclass
 class StrategyOutput:
-	dataframe: DataFrameOrDataFrames
+	titled_dataframes: Dict[str, pd.DataFrame]
 	figure: Optional[Figure] = None
