@@ -10,10 +10,10 @@ Created on 4 Dec 2024
 """
 from __future__ import annotations
 from dataclasses import dataclass
+import pandas as pd
 
 from typing import TYPE_CHECKING, Optional, Union, List
 if TYPE_CHECKING:
-	import pandas as pd
 	from matplotlib.figure import Figure
 
 DataFrameOrDataFrames = Union[pd.DataFrame, List[pd.DataFrame]]
