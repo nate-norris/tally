@@ -9,7 +9,7 @@ Created on 21 Feb 2024
 # find objects within package scope
 from .report_fund_vs_exec import ReportPlannedVsFundedVsExecutedStrategy
 from .report_num import ReportNumberStrategy
-from .report_types import ReportTypesStrategy
+from .report_types import ReportsByTypesStrategy
 
-__all__ = ["ReportNumberStrategy", "ReportTypesStrategy", 
+__all__ = ["ReportNumberStrategy", "ReportsByTypesStrategy", 
     "ReportPlannedVsFundedVsExecutedStrategy"]
