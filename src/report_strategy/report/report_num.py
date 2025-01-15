@@ -19,13 +19,10 @@ from lib.graph import FloatPrecisionFormat, FigureFontProperties, \
     GraphColors
 from report_strategy.abstract_report import AbsReportStrategy
 from report_strategy._outputs import StrategyOutput
-from report_strategy._enum_yearlabels import YearLabels
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from lib.graph import PlotResponse
-
-import joblib
 
 class ReportNumberStrategy(AbsReportStrategy):
     
