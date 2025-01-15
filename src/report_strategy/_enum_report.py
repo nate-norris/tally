@@ -92,7 +92,7 @@ class Report(Enum):
         "number planned."))
     REPORT_TYPES = (
         6,
-        report.ReportTypesStrategy,
+        report.ReportsByTypesStrategy,
         False,
         "Assessments Funded vs. Executed By Type",
         ("Total reports completed in FY against planned and funded reports "
