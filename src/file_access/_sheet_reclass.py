@@ -11,7 +11,7 @@ Created on 15 Jan 2025
 """
 from __future__ import annotations
 
-from file_access._excel_df import ExcelDataFrame
+from ._excel_df import ExcelDataFrame
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -22,7 +22,7 @@ class ReclassSheet(ExcelDataFrame):
 	COLUMNS: tuple = ("Year", "ID", "DODIC", "Cost", 
 		"Cost_Manual", "Initial_CC", "Recommended_CC", "Assets_Affected", 
 		"Description")
-	DROP: list = ["Description", "FY2_rcl"] #TODO remove FY2_rcl from sheet
+	DROP: list = ["Description", "FY_rcl"] #TODO remove FY2_rcl from sheet
 	SORT: list = ["Year", "ID"]
 	
 	@staticmethod

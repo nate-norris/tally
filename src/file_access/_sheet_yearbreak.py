@@ -12,7 +12,7 @@ Created on 15 Jan 2025
 """
 from __future__ import annotations
 
-from file_access._excel_df import ExcelDataFrame
+from ._excel_df import ExcelDataFrame
 
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
