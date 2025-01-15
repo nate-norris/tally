@@ -68,7 +68,8 @@ class StrategyToSheetManager:
 			strategy is ReclassAllStrategy:
 			return (self._reclass_df, )	
 		elif strategy is ReportNumberStrategy or \
-			strategy is ReportTypesStrategy:
+			strategy is ReportPlannedVsFundedVsExecutedStrategy or \
+			strategy is ReportsByTypesStrategy:
 			return (self._report_df, self._fiveyear_df)
 		else:
 			return ()
