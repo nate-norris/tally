@@ -35,7 +35,7 @@ class CostComparisonStrategy(AbsReportStrategy):
         eval_df_copy = CostComparisonStrategy.\
             _configureOutputDataFrame(year_labels, dataframes)
     
-        return StrategyOutput(eval_df_copy, None) # no figure
+        return StrategyOutput({"Current to 0T Price Comparision": eval_df_copy}, None) # no figure
     
     @staticmethod
     def _configureOutputDataFrame(year_labels: tuple[str], dataframes: tuple[pd.DataFrame]) \

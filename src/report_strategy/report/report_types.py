@@ -101,7 +101,8 @@ class ReportsByTypesStrategy(AbsReportStrategy):
         fh.addNoRepeatLegend(plt)
         plt.tight_layout(rect=[0,0,1,.97])
 
-        return StrategyOutput([exec_count_df, funded_count_df], new_plt.figure)
+        return StrategyOutput({"Funded Assessments": funded_count_df, 
+            "Executed Assessments":exec_count_df}, new_plt.figure)
     
     @staticmethod
     def _configureOutputDataFrame(year_labels: tuple[str], dataframes: \
@@ -125,7 +126,7 @@ class ReportsByTypesStrategy(AbsReportStrategy):
 
         # boolean mask return only those projects that were funded
         funded_df = planned_df[planned_df["Funded"]]
-        funded_df  = funded_df .drop(columns="Funded")
+        funded_df  = funded_df.drop(columns="Funded")
         # only those projects who are reporting in one of the selected years
         funded_df = funded_df [funded_df ["Reporting_Year"].\
             isin(year_labels)]

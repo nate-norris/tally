@@ -45,17 +45,23 @@ class ReportNumberStrategy(AbsReportStrategy):
         colors: tuple = GraphColors.getColors(len(category_keys))
 
         # configured dataframe for excel supporting data output
-        exec_count_df, funded_count_df = ReportNumberStrategy._configureOutputDataFrame(year_labels, dataframes)
+        exec_count_df, funded_count_df = ReportNumberStrategy.\
+            _configureOutputDataFrame(year_labels, dataframes)
 
         # setup figure
-        new_plt: PlotResponse = fh.newPlot(exec_count_df) #figure, axes, and x_list
+        #   figure, axes, and x_list
+        new_plt: PlotResponse = fh.newPlot(exec_count_df) 
         # info needed for labeling the figure
         #   bar_width, column_sums, and column_indexes
-        funded_bar_info = fh.addXYPlot(new_plt.axes, funded_count_df, colors[1:2], sub_column_index=0, sub_column_count=2, space=True)
-        exec_bar_info = fh.addXYPlot(new_plt.axes, exec_count_df, colors[:1], sub_column_index=1, sub_column_count=2, space=True)
+        funded_bar_info = fh.addXYPlot(new_plt.axes, funded_count_df, 
+            colors[1:2], sub_column_index=0, sub_column_count=2, space=True)
+        exec_bar_info = fh.addXYPlot(new_plt.axes, exec_count_df, colors[:1], 
+            sub_column_index=1, sub_column_count=2, space=True)
         # add labels to bars
-        fh.autoLabel(new_plt.axes, exec_bar_info, precision=FloatPrecisionFormat.ZERO, font=FigureFontProperties.SMALL)
-        fh.autoLabel(new_plt.axes, funded_bar_info, precision=FloatPrecisionFormat.ZERO, font=FigureFontProperties.SMALL)
+        fh.autoLabel(new_plt.axes, exec_bar_info, precision=\
+            FloatPrecisionFormat.ZERO, font=FigureFontProperties.SMALL)
+        fh.autoLabel(new_plt.axes, funded_bar_info, precision=\
+            FloatPrecisionFormat.ZERO, font=FigureFontProperties.SMALL)
 
         # format rest of figure
         new_plt.axes.set_ylabel("# Reports")
@@ -67,7 +73,8 @@ class ReportNumberStrategy(AbsReportStrategy):
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0,0,1,.97])
 
-        return StrategyOutput([exec_count_df, funded_count_df], new_plt.figure)
+        return StrategyOutput({"Funded Assessments": funded_count_df, 
+            "Executed Assessments":exec_count_df}, new_plt.figure)
     
     @staticmethod
     def _configureOutputDataFrame(year_labels: tuple[str], dataframes: \
@@ -96,7 +103,8 @@ class ReportNumberStrategy(AbsReportStrategy):
         funded_df = funded_df[funded_df["Reporting_Year"].\
             isin(year_labels)]
         # ensure custom order followed for years
-        funded_df["Reporting_Year"] = pd.Categorical(funded_df["Reporting_Year"], categories=year_labels, ordered=True)
+        funded_df["Reporting_Year"] = pd.Categorical(funded_df["Reporting_Year"]
+            , categories=year_labels, ordered=True)
         # apply the sort and respect custom order
         funded_df = funded_df.sort_values(by=["Reporting_Year", "Test_Type"])
         # all planned (funded) reports by planned reporting year
@@ -113,7 +121,8 @@ class ReportNumberStrategy(AbsReportStrategy):
         # only executed reports within selected years
         exec_df = exec_df[exec_df["Year"].isin(year_labels)]
         # ensure custom order followed for years
-        exec_df["Year"] = pd.Categorical(exec_df["Year"], categories=year_labels, ordered=True)
+        exec_df["Year"] = pd.Categorical(exec_df["Year"], categories=year_labels
+            , ordered=True)
         # apply the sort and respect custom order
         exec_df = exec_df.sort_values(by=["Year", "Type"])
         # all executed reports counts

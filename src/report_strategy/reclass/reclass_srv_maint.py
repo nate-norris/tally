@@ -83,7 +83,9 @@ class ReclassServiceableMaintenanceStrategy(AbsReportStrategy):
         plt.subplots_adjust(bottom=0.3)
         plt.title(title)
 
-        return StrategyOutput(df, new_plt.figure)
+        return StrategyOutput({
+            "Reclassification CC Serviceable and Maintenace": df}, 
+            new_plt.figure)
 
     @staticmethod
     def _configureOutputDataFrame(year_labels: tuple[str], dataframes: tuple[pd.DataFrame]) \

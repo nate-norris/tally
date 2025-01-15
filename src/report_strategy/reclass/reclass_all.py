@@ -69,7 +69,8 @@ class ReclassAllStrategy(AbsReportStrategy):
         fh.autoLabel(new_plt.axes, bar_info, label_format=formatter, 
             precision=FloatPrecisionFormat.TWO, 
             font=FigureFontProperties.XXSMALL)
-        fh.addTable(df, colors, label_format=formatter, precision=FloatPrecisionFormat.TWO)
+        fh.addTable(df, colors, label_format=formatter, 
+            precision=FloatPrecisionFormat.TWO)
 
         # format rest of figure
         new_plt.axes.yaxis.set_major_formatter(ticker.FuncFormatter(lambda 
@@ -85,11 +86,11 @@ class ReclassAllStrategy(AbsReportStrategy):
         plt.subplots_adjust(bottom=0.3)
         plt.title(title)
 
-        return StrategyOutput(df, new_plt.figure)
+        return StrategyOutput({"All Reclassifications":df}, new_plt.figure)
 
     @staticmethod
-    def _configureOutputDataFrame(year_labels: tuple[str], dataframes: tuple[pd.DataFrame]) \
-        -> pd.DataFrame|tuple[pd.DataFrame]:
+    def _configureOutputDataFrame(year_labels: tuple[str], dataframes: \
+        tuple[pd.DataFrame]) -> pd.DataFrame|tuple[pd.DataFrame]:
         """ ABSTRACT METHOD
         Implement to configure the DataFrame that will be used for supporting
         data for each report metric. Call within implemented generate method.
@@ -118,7 +119,8 @@ class ReclassAllStrategy(AbsReportStrategy):
             ConditionCategory.UNSERVICEABLE.value,
             ConditionCategory.INSPECTION.value,
             ConditionCategory.MAINTENANCE.value])]
-        # merge cost when not pulled provided from evaluation (manual cost entered)
+        # merge cost when not pulled provided from evaluation 
+        #   (manual cost entered)
         df["Unit_Cost"] = df["Cost"].fillna(df["Cost_Manual"]).round(2)
         # calculate total asset cost for each row
         df["Total_Cost"] = df.apply(lambda x: round(x["Unit_Cost"] * 
