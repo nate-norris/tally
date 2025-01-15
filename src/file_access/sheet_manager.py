@@ -1,4 +1,5 @@
 """
+#TODO name change to master sheet manager since does not handle age charts and such
 Access to specific sheet dataframes. Will return appropriate dataframes
 based off the calling AbsReportStrategy.
 
@@ -10,8 +11,14 @@ Created on 3 Dec 2024
 """
 from __future__ import annotations
 
-from .sheet_settings import ReportSheet, EvaluationSheet, ReclassSheet, \
-	YearBreakoutSheet, DodicsRequiredSheet, Dodic5YearPlanSheet, DodicCostsSheet
+# individual sheet dataframe
+from ._sheet_dodiccost import DodicCostsSheet
+from ._sheet_report import ReportSheet
+from ._sheet_evaluation import EvaluationSheet
+from ._sheet_reclass import ReclassSheet
+from ._sheet_fiveyear import Dodic5YearPlanSheet
+from ._sheet_dodicsreq import DodicsRequiredSheet
+from ._sheet_yearbreak import YearBreakoutSheet
 # comparison to caller in order to return proper dataframes
 from report_strategy.cost import *
 from report_strategy.dodics import *
@@ -32,15 +39,15 @@ class StrategyToSheetManager:
 		:param master_path: file path to metrics master
 		:type master_path: str
 		"""
+		self._cost_df: pd.DataFrame = DodicCostsSheet(master_path).dataframe
 		self._report_df: pd.DataFrame = ReportSheet(master_path).dataframe
 		self._eval_df: pd.DataFrame = EvaluationSheet(master_path).dataframe
 		self._reclass_df: pd.DataFrame = ReclassSheet(master_path).dataframe
-		self._year_df: pd.DataFrame = YearBreakoutSheet(master_path).dataframe
-		self._dodics0T_df: pd.DataFrame = \
-			DodicsRequiredSheet(master_path).dataframe
 		self._fiveyear_df: pd.DataFrame = \
 			Dodic5YearPlanSheet(master_path).dataframe
-		self._cost_df: pd.DataFrame = DodicCostsSheet(master_path).dataframe
+		self._dodics0T_df: pd.DataFrame = \
+			DodicsRequiredSheet(master_path).dataframe
+		self._year_df: pd.DataFrame = YearBreakoutSheet(master_path).dataframe
 
 	def getDataFramesByStrategy(self, strategy: AbsReportStrategy) -> \
 		tuple[pd.DataFrame]:
@@ -52,9 +59,7 @@ class StrategyToSheetManager:
 		:return: all DataFrames for strategy arguments
 		:rtype: tuple[pd.DataFrame]
 		"""
-		# strategy_type = type(strategy)
-		#TODO once built out see if you want this or dict or other implementation
-		#	possibly enum with strategy mapping
+		#TODO add all needing tuples for each type of caller strategy
 		if strategy is CostComparisonStrategy:
 			return (self._eval_df, self._cost_df)
 		elif strategy is ReclassServiceableStrategy or \
@@ -62,7 +67,8 @@ class StrategyToSheetManager:
 			strategy is ReclassServiceableMaintenanceStrategy or \
 			strategy is ReclassAllStrategy:
 			return (self._reclass_df, )	
-		elif strategy is ReportNumberStrategy:
+		elif strategy is ReportNumberStrategy or \
+			strategy is ReportTypesStrategy:
 			return (self._report_df, self._fiveyear_df)
 		else:
 			return ()
