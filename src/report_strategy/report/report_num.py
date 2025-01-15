@@ -45,7 +45,7 @@ class ReportNumberStrategy(AbsReportStrategy):
         colors: tuple = GraphColors.getColors(len(category_keys))
 
         # configured dataframe for excel supporting data output
-        exec_df, planned_df = ReportNumberStrategy._configureOutputDataFrame(year_labels, dataframes)
+        exec_df, funded_df = ReportNumberStrategy._configureOutputDataFrame(year_labels, dataframes)
 
         # all executed reports counts
         # count occurances of tests in a year
@@ -60,22 +60,22 @@ class ReportNumberStrategy(AbsReportStrategy):
         exec_count_df.insert(0, "Category", "Executed")
 
         # all planned (funded) reports by planned reporting year
-        planned_count_df = planned_df["Reporting_Year"].value_counts().sort_index()
+        funded_count_df = funded_df["Reporting_Year"].value_counts().sort_index()
         # reshape into dataframe with single row for year counts
-        planned_count_df = pd.DataFrame(planned_count_df).T
+        funded_count_df = pd.DataFrame(funded_count_df).T
         # drop unwanted count row
-        planned_count_df = planned_count_df.reset_index(drop=True)
+        funded_count_df = funded_count_df.reset_index(drop=True)
         # remove column header at row start index
-        planned_count_df.columns.name = None
+        funded_count_df.columns.name = None
         # Add a new column as the first column with a default value
-        planned_count_df.insert(0, "Category", "Funded")
+        funded_count_df.insert(0, "Category", "Funded")
 
         # setup figure
         new_plt: PlotResponse = fh.newPlot(exec_count_df) #figure, axes, and x_list
         # info needed for labeling the figure
         #   bar_width, column_sums, and column_indexes
         exec_bar_info = fh.addXYPlot(new_plt.axes, exec_count_df, colors[:1], sub_column_index=0, sub_column_count=2, space=True)
-        planned_bar_info = fh.addXYPlot(new_plt.axes, planned_count_df, colors[1:2], sub_column_index=1, sub_column_count=2, space=True) 
+        planned_bar_info = fh.addXYPlot(new_plt.axes, funded_count_df, colors[1:2], sub_column_index=1, sub_column_count=2, space=True) 
         # add labels to bars
         fh.autoLabel(new_plt.axes, exec_bar_info, precision=FloatPrecisionFormat.ZERO, font=FigureFontProperties.XXSMALL)
         fh.autoLabel(new_plt.axes, planned_bar_info, precision=FloatPrecisionFormat.ZERO, font=FigureFontProperties.XXSMALL)
@@ -90,7 +90,7 @@ class ReportNumberStrategy(AbsReportStrategy):
         plt.legend(bbox_to_anchor=(1.0,1), loc="upper left")
         plt.tight_layout(rect=[0,0,1,.97])
 
-        return StrategyOutput([ exec_df, planned_df], new_plt.figure)
+        return StrategyOutput([ exec_df, funded_count_df], new_plt.figure)
     
     @staticmethod
     def _configureOutputDataFrame(year_labels: tuple[str], dataframes: \
@@ -113,15 +113,15 @@ class ReportNumberStrategy(AbsReportStrategy):
         planned_df: pd.DataFrame = dataframes[1].copy()
 
         # boolean mask return only those projects that were funded
-        planned_df = planned_df[planned_df["Funded"]]
-        planned_df = planned_df.drop(columns="Funded")
+        funded_df = planned_df[planned_df["Funded"]]
+        funded_df = funded_df.drop(columns="Funded")
         # only those projects who are reporting in one of the selected years
-        planned_df = planned_df[planned_df["Reporting_Year"].\
+        funded_df = funded_df[funded_df["Reporting_Year"].\
             isin(year_labels)]
         # ensure custom order followed for years
-        planned_df["Reporting_Year"] = pd.Categorical(planned_df["Reporting_Year"], categories=year_labels, ordered=True)
+        funded_df["Reporting_Year"] = pd.Categorical(funded_df["Reporting_Year"], categories=year_labels, ordered=True)
         # apply the sort and respect custom order
-        planned_df = planned_df.sort_values(by=["Reporting_Year", "Test_Type"])
+        funded_df = funded_df.sort_values(by=["Reporting_Year", "Test_Type"])
 
         # only executed reports within selected years
         exec_df = exec_df[exec_df["Year"].isin(year_labels)]
@@ -130,4 +130,4 @@ class ReportNumberStrategy(AbsReportStrategy):
         # apply the sort and respect custom order
         exec_df = exec_df.sort_values(by=["Year", "Type"])
  
-        return (exec_df, planned_df)
+        return (exec_df, funded_df)
