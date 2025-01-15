@@ -13,7 +13,7 @@ Created on 16 Jan 2024
 from __future__ import annotations
 
 import pandas as pd
-from file_access._excel_df import ExcelDataFrame
+from ._excel_df import ExcelDataFrame
 
 """
 TODO
