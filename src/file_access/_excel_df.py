@@ -40,8 +40,6 @@ class ExcelDataFrame(ABC):
 
 	@property
 	def dataframe(self) -> pd.DataFrame:
-		print('checking dataframe')
-		print(self.__class__.DROP)
 		# initialize dataframe columns
 		_df = pd.DataFrame(columns=self.__class__.COLUMNS)
 		# read the data
