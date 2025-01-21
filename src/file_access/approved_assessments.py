@@ -47,8 +47,10 @@ class ApprovedAssessments:
 		:rtype: list
 		"""
 
-		all_ordered_assessments = (ApprovedAssessments.OVERWRITE,) + ApprovedAssessments.TYPES_APPROVED
+		all_ordered_assessments = (ApprovedAssessments.OVERWRITE,) + \
+			ApprovedAssessments.TYPES_APPROVED
 		unique_values: np.ndarray = pd.concat(search_series).unique()
-		sorted_unique_values = [val for val in all_ordered_assessments if val in unique_values]
+		sorted_unique_values = [val for val in all_ordered_assessments \
+			if val in unique_values]
 
 		return sorted_unique_values
