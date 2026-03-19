@@ -63,11 +63,21 @@ class MainBuilder(AbsFrameBuilder):
 				(20, 55, 10, 10, 5),
 				wrap_indexes=(0, 1,))
 			self.table = ReportSelectionTable(parent, settings)
+			i = 0
+			start = 7
 			for report_member in Report.allReports():
+				if i <= start:
+					i +=1
+					continue
 				self.table.addRow(report_member.title, 
 					report_member.description, report_member.default_include, 
 					row_key=report_member.report_num)
-				break #TODO working dont need to constantly rerender gui
+				
+				if i == 15:
+					break #TODO working dont need to constantly rerender gui
+				i += 1
+				
+				
 
 		# tally icon vars
 		tal_p = 10
@@ -206,6 +216,8 @@ class MainBuilder(AbsFrameBuilder):
 		# Proceed with the generation
 		selected_reports: list[Report] = \
 			Report.getReportsByIDs(current_selection_dict.keys())
+		selected_reports = Report.getReportsByIDs((8,)) #TODO remove after testing
+		print('selected reports: ', selected_reports)
 		self.generator.produceOutputs(self.master_path.get(), selected_reports,\
 			current_selection_dict)
 		
