@@ -8,7 +8,7 @@ Created on 07 Dec 2020
 :license: BSD 3-Clause
 """
 import pandas as pd
-from file_access.sheet_settings import Report, Evaluation, Reclass
+# from file_access.sheet_settings import ReportSheet, Evaluation, Reclass
 
 class MetricsMaster(object):
 	###########################################################################
@@ -22,8 +22,9 @@ class MetricsMaster(object):
 		:param path: _description_
 		:type path: _type_
 		"""
+		raise NotImplementedError
 		#initialize dataframes
-		self._main = Report(path).dataframe
+		self._main = ReportSheet(path).dataframe
 		self._indv = Evaluation(path).dataframe
 		self._reclass = Reclass(path).dataframe
 

@@ -10,9 +10,9 @@ class MetricsPresets(object):
     #   required dodics                                             #
     #################################################################
     
-
 	# gui table columns
-    REPORT_PRESET_COLUMNS = ["ID", "Report_Title", "Report_Description", "Start_FY", "End_FY", "Include"]
+    REPORT_PRESET_COLUMNS = ["ID", "Report_Title", "Report_Description", 
+        "Start_FY", "End_FY", "Include"]
     
 	# metric outputs and sheets
     FY_PRESET_COLUMNS = ["FY", "Observations", "Funding"]
