@@ -15,7 +15,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-from src.file_access import ApprovedAssessments
+from metric_utils import ApprovedAssessments
 from lib.graph import FigureHelper as fh
 from lib.graph import FloatPrecisionFormat, FigureFontProperties, \
     GraphColors

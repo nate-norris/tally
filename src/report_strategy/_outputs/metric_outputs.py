@@ -6,6 +6,8 @@ import pandas as pd
 
 from lib import FileUtils, DateUtils
 
+#TODO this should probably be a util. 
+#	its not very specific to Tally. may combine with figure util possibly on some things.
 class MetricOutputs:
 	#################################################################
 	# produce all deliverables for metrics                          #

@@ -1,7 +1,7 @@
 """
 Provides pandas DataFrame for all planned assessments that will occurr in 
 metrics master excel sheet. Pulls approved assessment types from 
-file_access.ApprovedAssessments utility class. Inherits from ExcelDataFrame 
+metric_utils.ApprovedAssessments utility class. Inherits from ExcelDataFrame 
 that handles primary DataFrame creation and additional processing logic.
 
 Created on 15 Jan 2025
@@ -15,7 +15,7 @@ from __future__ import annotations
 import pandas as pd
 
 from ._excel_df import ExcelDataFrame
-from .approved_assessments import ApprovedAssessments
+from metric_utils import ApprovedAssessments
 
 class Dodic5YearPlanSheet(ExcelDataFrame):
 	SHEET: str = "5Year_Plan"

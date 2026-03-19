@@ -9,6 +9,5 @@ Created on 30 Sept 2024
 """
 
 from .sheet_manager import StrategyToSheetManager
-from .approved_assessments import ApprovedAssessments
 
-__all__ = ["StrategyToSheetManager", "ApprovedAssessments"]
+__all__ = ["StrategyToSheetManager", ]

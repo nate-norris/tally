@@ -100,11 +100,12 @@ class ReportGeneratorModal:
 		@wraps(func)
 		def _callOutputProduce(self, *args, **kwargs):
 			try:
+				print('9')
 				return func(self, *args, **kwargs)
 			except Exception as e:
 				import traceback
 				traceback.print_stack()
-				# print(e)
+				print(e)
 				details = ("There appears to be an issue with the uploaded "
 					"file. It's possible there are missing columns or "
 					"data. Please verify all entries and try again."
@@ -130,7 +131,7 @@ class ReportGeneratorModal:
 			and include (tk.BooleanVar)
 		:type selections: SelectionsDict [RowKey, CurrentSelections]
 		"""
-		###--------------- working below TODO
+		###--------------- TODO reimplement once prompt user for save path
 		# save_to: str = self._savePathPrompt()
 		# if not save_to:
 		# 	return
@@ -147,22 +148,27 @@ class ReportGeneratorModal:
 		self._updateProgressBar(start_progress)
 		percentage_increase = int(tot_progress/len(reports))
 
-		# Iterate all Reports that have been selected
-		for report in reports: 
+		try:
 
-			# generate x axis labels (year labels)
-			current_selection: CurrentSelections = selections[report.report_num]
-			labels: tuple[str] = YearLabels.fromRangeLabels(
-				current_selection.start.get(), current_selection.end.get()
-			)
-			# get needed dataframes for this strategy
-			df_args: tuple[pd.DataFrame] = sheet_manager.getDataFramesByStrategy(report.strategy)
-			# call the render of the strategy
-			output: StrategyOutput = ReportContext(report.strategy).render(labels, df_args)
-
-			# update progress bar to new percentage
-			start_progress += percentage_increase
-			self._updateProgressBar(start_progress)
+			# Iterate all Reports that have been selected
+			for report in reports: 
+				# current gui selections for this report
+				current_selection: CurrentSelections = selections[report.report_num]
+				# generate x axis labels (year labels)
+				labels: tuple[str] = YearLabels.fromRangeLabels(
+					current_selection.start.get(), current_selection.end.get()
+				)
+				# get needed excel sheet dataframes for this strategy
+				df_args: tuple[pd.DataFrame] = sheet_manager.getDataFramesByStrategy(report.strategy)
+				# call the render of the strategy
+				#	output contains dataframe and figure if available
+				output: StrategyOutput = ReportContext(report.strategy).render(labels, df_args, report.title)
+				print('6')
+				# update progress bar to new percentage
+				start_progress += percentage_increase
+				self._updateProgressBar(start_progress)
+		except Exception as e:
+			print("failed", e)
 
 			# sheet (header, the dataframe), the image figure
 			# what is count in dict outputs['count']

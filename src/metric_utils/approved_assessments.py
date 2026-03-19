@@ -30,7 +30,7 @@ class ApprovedAssessments:
 		:type series: pd.Series
 		:return: The modified Series with any non recognized assessments
 		containing the default value.
-		:rtype: pd.Series
+		:rtype: pd.Series a
 		"""
 		return series.apply(lambda x: x if x in 
 			ApprovedAssessments.TYPES_APPROVED else 

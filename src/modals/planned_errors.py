@@ -7,7 +7,7 @@ from tkinter import ttk as ttk
 import pandas as pd
 
 from lib.gui import GuiColors, TkFonts
-from file_access.presets import MetricsPresets
+# from file_access.presets import MetricsPresets
 from report_strategy import YearLabels
 from lib.tk_stdout import TkStdOut
 
@@ -246,7 +246,8 @@ class PlannedErrorsModal:
 			self._m_val.set(os.path.basename(self._master_path))
 			
 			# fy_range_selection will always be provided correctly
-			self._mp = MetricsPresets(self._master_path)
+			# self._mp = MetricsPresets(self._master_path)
+			self._mp = None # TODO obviously along with everything else
 			self._assessmentsRange = self._mp.getTestsAndDodicsByFY(self._fy_range_selection)
 			self._assessmentsConsecutive = self._mp.getTestsAndDodicsByFY(self._fy_consec_selection)
 			

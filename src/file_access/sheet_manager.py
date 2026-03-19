@@ -60,6 +60,7 @@ class StrategyToSheetManager:
 		:rtype: tuple[pd.DataFrame]
 		"""
 		#TODO add all needing tuples for each type of caller strategy
+		#	may be able to use just parent class
 		if strategy is CostComparisonStrategy:
 			return (self._eval_df, self._cost_df)
 		elif strategy is ReclassServiceableStrategy or \
@@ -71,5 +72,7 @@ class StrategyToSheetManager:
 			strategy is ReportPlannedVsFundedVsExecutedStrategy or \
 			strategy is ReportsByTypesStrategy:
 			return (self._report_df, self._fiveyear_df)
+		elif strategy is SLPDecisionStrategy:
+			return (self._eval_df, )
 		else:
 			return ()
