@@ -33,6 +33,7 @@ extendable-enum = "^1.0.1"
 pytest = "^8.3.3"
 pyinstaller = "^6.11.1"
 joblib = "^1.4.2"
+pipdeptree = "^2.24.0"
 
 [build-system]
 requires = ["poetry-core"]
