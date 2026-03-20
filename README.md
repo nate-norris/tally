@@ -14,6 +14,10 @@ The application processes structured Excel inputs and evaluates testing executio
 > ⚠️ This repository represents the application architecture and design only.  
 > Operational datasets and outputs are intentionally excluded due to sensitive program information.
 
+<p align="center">
+  <img src="./docs/gui.png" alt="Tally GUI Screenshot" width="600"/>
+</p>
+
 ---
 
 ## Overview
